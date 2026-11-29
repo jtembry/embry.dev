@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.5.2",
+    "date": "2026-11-28",
+    "title": "Google for every assistant, and shorter replies",
+    "notes": [
+      "Claude, Codex, Grok and Gemini can read your Gmail and Google Calendar through HomeADE's own Google sign-in. They can read, not send, delete or change.",
+      "Settings → Chats → Summary only shows each reply's summary and what is left, with Show more for the rest.",
+      "Chat cards turn yellow when something is left to do, and warn when the chat's own edits are not yet committed, pushed or shipped.",
+      "Built from committed code only, on Mac and Windows."
+    ]
+  },
+  {
     "version": "0.5.1",
     "date": "2026-11-28",
     "title": "One version for Mac and Windows, Gemini, and agents",
