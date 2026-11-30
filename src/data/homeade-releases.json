@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.6",
+    "date": "2026-11-30",
+    "title": "Updates that finish on Windows",
+    "notes": [
+      "On some Windows machines an update stopped at \"Installing\" and never finished. It now runs on company laptops whose policy blocks unsigned scripts.",
+      "If an update still cannot finish, HomeADE says so after a few minutes and shows why, instead of waiting forever."
+    ]
+  },
+  {
     "version": "0.5.4",
     "date": "2026-11-30",
     "title": "WSL switch back in Settings",
