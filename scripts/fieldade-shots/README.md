@@ -7,7 +7,7 @@ Made 2026-10-15. Redone 2026-10-29 for the FieldADE app (Mission Control is the 
 | File | Shows |
 | --- | --- |
 | `fieldade.png` / `fieldade-dos.png` | A Claude chat with the Allow / Deny card for a file edit |
-| `fieldade-list.png` / `fieldade-list-dos.png` | Agents: FIELD ADE wordmark, usage strip, open chats |
+| `fieldade-list.png` / `fieldade-list-dos.png` | Sessions: search box above the open chats (tag chips only when a sample chat has a tag) |
 | `mission-control.png` / `mission-control-dos.png` | Today: calendar and what's due |
 | `mission-control-email.png` / `mission-control-email-dos.png` | Email: unread messages |
 
@@ -125,6 +125,9 @@ done
 
 ## Gotchas
 
+- The app reopens the last chat at launch (`restore.chat`, 2026-11-24), so `-demoSection` alone lands in a chat after the first look's run. In the /tmp copy, have the `-demoSection` hook clear `restore.chat` before the app restores its screen (2026-11-30).
+- Before the second look, reinstall the app, set its defaults again and restart `server.mjs`. Otherwise an "Allow …" banner from the first run shows on the second look's shots.
+- The stand-in plays its scripted chat once per server start. Restart `server.mjs` before each chat shot, retries included, or the chat shows only "Working…".
 - Today no longer lists Ingest or Next (both moved to their own sections on 2026-10-25), so the Today shot shows calendar and Due only.
 - The reply frame must start with the user's own text; the phone drops a reply that does not echo its send.
 - `defaults write` through `simctl spawn` needs one key per call; a quoted "key value" pair is read as one argument. (In zsh, `set -- $kv` does not split either.)
