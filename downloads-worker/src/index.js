@@ -3,6 +3,8 @@
 // A download counts once: a full GET (200, or a 206 that starts at byte 0 and covers the file), not HEAD,
 // not a bot, not a partial range. Stored per day, file and source (web or brew); no IP address, no user agent.
 const NAME = /^[A-Za-z0-9._-]+\.(dmg|exe)$/;
+// homeade-latest.json (2026-11-29): the version file HomeADE's startup update check reads. Not counted, not cached.
+const MANIFEST = "homeade-latest.json";
 const BOT = /bot|crawl|spider|slurp|preview|monitor|scan|check|facebookexternalhit/i;
 
 export default {
@@ -11,7 +13,8 @@ export default {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
     const key = decodeURIComponent(new URL(request.url).pathname.slice(1));
-    if (!NAME.test(key)) return new Response("Not found", { status: 404 });
+    const manifest = key === MANIFEST;
+    if (!manifest && !NAME.test(key)) return new Response("Not found", { status: 404 });
 
     const object = await env.BUCKET.get(key, { range: request.headers, onlyIf: request.headers });
     if (!object) return new Response("Not found", { status: 404 });
@@ -20,6 +23,11 @@ export default {
     object.writeHttpMetadata(headers);
     headers.set("etag", object.httpEtag);
     headers.set("accept-ranges", "bytes");
+    if (manifest) {
+      headers.set("cache-control", "no-cache");
+      headers.set("content-type", "application/json");
+      return new Response(request.method === "HEAD" ? null : object.body, { headers });
+    }
     headers.set("content-disposition", `attachment; filename="${key}"`);
     headers.set("cache-control", "public, max-age=300");
 
