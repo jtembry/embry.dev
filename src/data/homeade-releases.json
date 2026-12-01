@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.5.12",
+    "date": "2026-12-01",
+    "title": "Tickets link to their chats",
+    "notes": [
+      "A ticket you have started shows its chat. Click the ticket to open that chat, or click New chat to start another.",
+      "Tickets has fewer filters: Project, Swim lanes, Developer and Fix version. Type a fix version to find it.",
+      "In a chat, /mcp login followed by a server name signs you in to that server without a terminal."
+    ]
+  },
+  {
     "version": "0.5.11",
     "date": "2026-12-01",
     "title": "Chat names on Windows",
