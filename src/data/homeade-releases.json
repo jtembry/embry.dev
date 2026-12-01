@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.10",
+    "date": "2026-12-01",
+    "title": "Sign in with Google works",
+    "notes": [
+      "Sign in with Google now works on any computer. Earlier versions showed the button but could not finish the sign-in.",
+      "While a version cannot sign in, the Google row says so and shows no button."
+    ]
+  },
+  {
     "version": "0.5.8",
     "date": "2026-12-01",
     "title": "Windows updates, take two",
