@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.5.11",
+    "date": "2026-12-01",
+    "title": "Chat names on Windows",
+    "notes": [
+      "Name from context works on Windows again. It failed when Windows held the temporary folder open."
+    ]
+  },
+  {
     "version": "0.5.10",
     "date": "2026-12-01",
     "title": "Sign in with Google works",
