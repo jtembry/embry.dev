@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.8",
+    "date": "2026-12-01",
+    "title": "Windows updates, take two",
+    "notes": [
+      "On some company laptops the 0.5.7 update stopped at once and left the old version running. The update no longer uses PowerShell, so those policies do not stop it.",
+      "From this version on, updates on Windows install themselves. To get to 0.5.8 from an older version, download and run the installer once by hand."
+    ]
+  },
+  {
     "version": "0.5.7",
     "date": "2026-11-30",
     "title": "Sign in with Google on this computer",
