@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.5.13",
+    "date": "2026-12-01",
+    "title": "Talk key stops Windows voice typing",
+    "notes": [
+      "On Windows, with Dictation set to System, a tap on the Talk key now stops voice typing. Before, it stopped and then started again."
+    ]
+  },
+  {
     "version": "0.5.12",
     "date": "2026-12-01",
     "title": "Tickets link to their chats",
