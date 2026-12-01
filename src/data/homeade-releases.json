@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.5.15",
+    "date": "2026-12-01",
+    "title": "Tickets load in about a second",
+    "notes": [
+      "Tickets reads Jira directly with the Atlassian token your agent-orch setup already holds, instead of asking an AI connector. If that fails, it falls back to the connector.",
+      "A chat with a title and a project tag gets a card on that project's board, and the card moves as the chat lands and is released.",
+      "Notifications from another machine open the right chat."
+    ]
+  },
+  {
     "version": "0.5.14",
     "date": "2026-12-01",
     "title": "Unfinished work shows in orange",
