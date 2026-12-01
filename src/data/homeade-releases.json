@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.5.14",
+    "date": "2026-12-01",
+    "title": "Unfinished work shows in orange",
+    "notes": [
+      "In the chat list, a chat with changes not yet shipped, or with work left to do, shows that line in orange.",
+      "Tickets: Swim lanes match the columns on the SKY board, and tickets are grouped by lane.",
+      "Tickets: the Developer filter shows your Jira name instead of Me, and the Everyone list no longer times out.",
+      "Back is a single arrow again; the breadcrumb trail is gone."
+    ]
+  },
+  {
     "version": "0.5.13",
     "date": "2026-12-01",
     "title": "Talk key stops Windows voice typing",
