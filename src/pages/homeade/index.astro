@@ -6,9 +6,10 @@ import releases from '../../data/homeade-releases.json';
 import site from '../../data/site.json';
 const latest = releases[0];
 ---
-<Base title="HomeADE" description="HomeADE is the desk on your computer where your agents work. It files what comes in as plain notes, and every later chat reads those notes, so nothing is explained twice." image="/work/homebase.png">
+<Base title="HomeADE" description="Project manager and memory for Claude, Codex and Grok. Plain notes you own, every chat on one board, nothing explained twice." image="/work/homebase.png">
   <Hero variant="graph" seed={13} eyebrow="Agentic development environment" title="HomeADE">
-    <p class="lede">HomeADE is the desk on your computer where your agents work. Claude, Codex, and Grok still do the writing, the same tools you would open in a terminal. HomeADE files what comes in as plain notes, and every later chat reads those notes. It also lists every chat, skill, and model on the machine. It runs on its own.</p>
+    <p class="lede">HomeADE is a project manager and a memory for your AI agents, in one app on your computer. Every project is a folder of plain notes. Every chat on that project reads the notes first, so you stop explaining it again. The same screen lists each chat, what is due, and which model is working. Claude, Codex, and Grok do the writing. Your notes stay in a folder you own.</p>
+    <p class="tagline">Plan the work. Keep the record. Let the agents read it.</p>
     <Fragment slot="actions">
       <a class="btn btn-secondary" href="/homeade/setup">Setup guide</a>
       <a class="btn btn-secondary" href="https://wiki.embry.dev/homeade/">Wiki</a>
@@ -28,14 +29,18 @@ const latest = releases[0];
       <h2>How it works</h2>
       <p>Something comes in: a mail, a scan, a note you paste, a loose file. HomeADE proposes where it belongs. You confirm. It becomes a plain note under a project or an area. The next chat on that project reads the note before it answers. That is the whole loop. The rest of this page is detail.</p>
 
-      <h2>The notes are the memory</h2>
+      <h2>Who it is for</h2>
+      <p>You run several clients, jobs, or a household through Claude, Codex, or Grok, and you lose the thread between chats. HomeADE keeps that thread in one folder and puts every chat on one board.</p>
+
+      <h2>One folder is both the plan and the memory</h2>
+      <p>A project note holds the brief, the open items, and the decisions. That makes it the plan and the agent's memory at once.</p>
       <p>A project is a folder of plain Markdown notes about one piece of work. An area is the same for something ongoing: a client, a house, a team. Together they are the second brain. The project note holds the brief. The area note holds the standing context. When you start a chat on a project, the agent reads that folder first. You do not paste the brief again. You do not hope a chat app remembered the right client.</p>
       <p>This is why the system grows in value. Every mail you file, every scan, every decision becomes part of what the next chat knows. On day one the agent asks you questions. A few months in, it already has the answers, because you filed them once. The folder is yours. Open any note and see exactly what the agent is working from. Closed chats stay searchable too, with their titles, tags, and models. Last week's decision is a note or a chat you can open, not a scrollback you lost.</p>
 
       <h2>Ingest: file it once</h2>
       <p>Ingest is the inbox of the notes. Mail, a note you paste, a scan, and a loose file land there. For each item HomeADE proposes a home: which project or area, and what the note should say. You confirm, and it is filed. Send a mail thread into a chat and the agent drafts a reply from the whole conversation. Add to Calendar reads that thread and shows you the event before it writes anything. Nothing is filed unseen.</p>
 
-      <h2>Run the agents like a project</h2>
+      <h2>A board for your agents</h2>
       <p>A terminal shows one session. A chat app shows one chat. The rest, the open threads, the due dates, the model on each chat, sits in your head. HomeADE lists every chat. You filter, rename, tag, and search them, including the ones you closed. Each row names its model. Today shows what is due. A follow-up an agent schedules stays on that chat and shows on Today and on the calendar.</p>
       <p>Two chats can work on two branches of the same repo, so one agent does not overwrite the other's files. When this computer is connected to a ticket queue, you start a chat from a ticket in the folder you choose. The ticket, the branch, and the notes stay attached to that chat.</p>
 
@@ -65,6 +70,7 @@ const latest = releases[0];
   .product-shots { margin: 0 0 1.5rem; }
   .shot-wide { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
   .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .5rem 0; }
+  .tagline { font-weight: 600; margin-top: .75rem; }
   .fine { font-size: .85rem; color: var(--muted); margin: 0 0 1rem; }
   .back { margin-top: 2.5rem; }
 </style>
