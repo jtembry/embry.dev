@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.5.16",
+    "date": "2026-12-02",
+    "title": "Chat rows show the swim lane",
+    "notes": [
+      "Each chat row shows its project tags and the swim lane its board card is in, or its Jira column. The shipped, Left, folder and token lines are gone.",
+      "Board cards: bigger text. Swipe or use the buttons to start a card, move it to the next lane, rename it or send it to AI.",
+      "A chat started from a board card begins with its project's summary, plan and other open cards.",
+      "Settings → Shortcuts: every action can have its own key.",
+      "The chat list's Folder button picks where a new chat or terminal opens."
+    ]
+  },
+  {
     "version": "0.5.15",
     "date": "2026-12-01",
     "title": "Tickets load in about a second",
