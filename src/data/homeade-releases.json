@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.5.21",
+    "date": "2026-12-04",
+    "title": "Distill and triage a chat",
+    "notes": [
+      "A new Distill & triage action on a chat (swipe on the phone, the HomeADE menu, or ⋯ on the web) shows a plan to approve, add context to, or redo, then files the chat's notes with that plan.",
+      "The night run shows as one chat, Night <date>. Its helper chats stay hidden and close when each task ends.",
+      "The end-to-end key can come from 1Password, and the relay retries when a connection drops.",
+      "A malformed web address or microphone header now gets a clear error instead of no answer."
+    ]
+  },
+  {
     "version": "0.5.20",
     "date": "2026-12-03",
     "title": "Cards carry ticket IDs",
