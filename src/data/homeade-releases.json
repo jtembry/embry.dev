@@ -1,5 +1,46 @@
 [
   {
+    "version": "0.5.20",
+    "date": "2026-12-03",
+    "title": "Cards carry ticket IDs",
+    "notes": [
+      "Every chat tagged to a project with a board gets a card. Cards carry a ticket ID, such as FA-142, shown on chat rows and on the board.",
+      "Closing a chat asks whether its card goes to Done or stays where it is.",
+      "Harness is one screen per machine, with Services, Programs (Claude, Codex, Grok) and Jobs, on the web and the phone.",
+      "Triage turns to-dos for a project with a board into Ready for Grooming tickets. Dated to-dos stay in Ingest."
+    ]
+  },
+  {
+    "version": "0.5.19",
+    "date": "2026-12-03",
+    "title": "Same as 0.5.18",
+    "notes": [
+      "No changes. Rebuilt so the Mac and Windows apps carry the same version number."
+    ]
+  },
+  {
+    "version": "0.5.18",
+    "date": "2026-12-03",
+    "title": "Areas have no boards",
+    "notes": [
+      "Only Projects have boards. A chat in an Area gets no card, and an Area's page shows no board.",
+      "Web chat list: titles sit on the left again, and the ⋯ button is a small button on the right.",
+      "TERMINAL on a chat whose folder was removed opens in the nearest folder that still exists, instead of failing."
+    ]
+  },
+  {
+    "version": "0.5.17",
+    "date": "2026-12-02",
+    "title": "Two-key shortcuts",
+    "notes": [
+      "Settings → Shortcuts: any action except Talk can use two keys, or two macro buttons, pressed together.",
+      "Project boards: + Add puts a new card in Ready for Grooming, on the phone and the web.",
+      "A chat linked to a Jira ticket shows the ticket's new column soon after it moves.",
+      "A chat that lands before it has a card: the card made later goes straight to Pending Release.",
+      "Phone: long notes, such as Ingest transcripts, show in full."
+    ]
+  },
+  {
     "version": "0.5.16",
     "date": "2026-12-02",
     "title": "Chat rows show the swim lane",
