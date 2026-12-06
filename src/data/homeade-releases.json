@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.5.24",
+    "date": "2026-12-06",
+    "title": "COPY buttons work on plain http",
+    "notes": [
+      "COPY buttons on the web page now work when HomeADE is opened over plain http, such as from another machine on your network. If a copy fails, the button says so."
+    ]
+  },
+  {
+    "version": "0.5.23",
+    "date": "2026-12-06",
+    "title": "Safer internal requests",
+    "notes": [
+      "HomeADE refuses oversized requests to its internal follow-up, board and permission routes.",
+      "The Night chat no longer repeats the list of other chats in its log."
+    ]
+  },
+  {
+    "version": "0.5.22",
+    "date": "2026-12-04",
+    "title": "No doubled replies",
+    "notes": [
+      "When you send a message while a reply is still coming in, the reply stays above your message and no longer shows a second copy below it.",
+      "The Outbox lists .txt drafts as well as notes.",
+      "HomeADE checks daily for new Claude models and adds them to the model picker."
+    ]
+  },
+  {
     "version": "0.5.21",
     "date": "2026-12-04",
     "title": "Distill and triage a chat",
