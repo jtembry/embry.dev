@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.25",
+    "date": "2026-12-06",
+    "title": "The night run reads your boards",
+    "notes": [
+      "The night run picks its work from Ready for Dev and Ready for Grooming cards on every project board and from notes in Ingest. When its list runs out, it looks again, up to three more times.",
+      "Windows builds no longer pile up in storage, which had held back the Windows update."
+    ]
+  },
+  {
     "version": "0.5.24",
     "date": "2026-12-06",
     "title": "COPY buttons work on plain http",
