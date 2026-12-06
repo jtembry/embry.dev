@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.26",
+    "date": "2026-12-06",
+    "title": "Release chats turn green when done",
+    "notes": [
+      "A chat that ships an update or a release turns green when the update has finished installing. If the install fails, it stays yellow.",
+      "Distill & triage works on a HomeADE machine without the vault's own scripts, such as a work laptop. It files each approved ticket, to-do, note, concept and quote itself."
+    ]
+  },
+  {
     "version": "0.5.25",
     "date": "2026-12-06",
     "title": "The night run reads your boards",
