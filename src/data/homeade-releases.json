@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.5.27",
+    "date": "2026-12-06",
+    "title": "Release numbers on every board",
+    "notes": [
+      "Each project board has a release number. Every card that is not done is in the current release, and chat rows show it after the lane, such as FA-142 · In Progress · R3.",
+      "Release on the Project page moves the cards in Pending Release to Done and starts the next release. A done card keeps the release it went out in.",
+      "A chat started on a Jira ticket shows the ticket's fix version.",
+      "Ready for Release replaces Built last night: it lists night builds and landed chat work, with Release all. Waiting builds are re-checked every hour, and a stale one cannot be released.",
+      "Auto-kaizen pauses after three discards in a row and stops at a daily token cap.",
+      "Email rows show the subject and a clean preview. Today keeps Next actions and shows who is waiting. Sessions opens at the top and no longer flashes No Sessions."
+    ]
+  },
+  {
     "version": "0.5.26",
     "date": "2026-12-06",
     "title": "Release chats turn green when done",
