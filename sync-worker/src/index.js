@@ -32,7 +32,8 @@ export default {
       const changes = Array.isArray(body.changes) ? body.changes.slice(0, 200) : [];
       const stmts = [];
       for (const c of changes) {
-        const id = Number(c?.id), t = Number(c?.t);
+        if (!c || typeof c !== "object" || Array.isArray(c)) continue;
+        const id = Number(c.id), t = Number(c.t);
         if (!Number.isInteger(id) || id <= 0 || !Number.isFinite(t)) continue;
         if (c.field === "pri" && (PRI.has(c.value) || /^t\d{1,4}$/.test(c.value || ""))) {   // "t<minutes>": a meal time
           stmts.push(env.DB.prepare(
