@@ -12,7 +12,12 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
-    const key = decodeURIComponent(new URL(request.url).pathname.slice(1));
+    let key;
+    try {
+      key = decodeURIComponent(new URL(request.url).pathname.slice(1));
+    } catch {
+      return new Response("Not found", { status: 404 }); // bad % escape
+    }
     const manifest = key === MANIFEST;
     if (!manifest && !NAME.test(key)) return new Response("Not found", { status: 404 });
 
