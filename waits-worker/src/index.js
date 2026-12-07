@@ -17,10 +17,12 @@ export default {
 
     const upstream = await fetch(SOURCE, { cf: { cacheTtl: 60, cacheEverything: true } });
     if (!upstream.ok) return new Response(JSON.stringify({ error: "upstream " + upstream.status }), { status: 502, headers });
-    const data = await upstream.json();
+    let data;
+    try { data = await upstream.json(); } catch {}
+    if (!data || typeof data !== "object") return new Response(JSON.stringify({ error: "upstream not json" }), { status: 502, headers });
     // Flatten to {rides: [{id, wait, open, updated}]} so the page stays small.
     const rides = [];
-    for (const land of data.lands || []) for (const r of land.rides) rides.push(r);
+    for (const land of data.lands || []) for (const r of land?.rides || []) rides.push(r);
     for (const r of data.rides || []) rides.push(r);
     const body = rides.map((r) => ({ id: r.id, wait: r.wait_time, open: r.is_open, updated: r.last_updated }));
     return new Response(JSON.stringify({ rides: body }), { headers });

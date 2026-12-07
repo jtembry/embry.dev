@@ -26,10 +26,13 @@ export default {
     if (request.method === "POST") {
       let body;
       try { body = await request.json(); } catch { return new Response(JSON.stringify({ error: "bad json" }), { status: 400, headers }); }
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return new Response(JSON.stringify({ error: "bad json" }), { status: 400, headers });
+      }
       const changes = Array.isArray(body.changes) ? body.changes.slice(0, 200) : [];
       const stmts = [];
       for (const c of changes) {
-        const id = Number(c.id), t = Number(c.t);
+        const id = Number(c?.id), t = Number(c?.t);
         if (!Number.isInteger(id) || id <= 0 || !Number.isFinite(t)) continue;
         if (c.field === "pri" && (PRI.has(c.value) || /^t\d{1,4}$/.test(c.value || ""))) {   // "t<minutes>": a meal time
           stmts.push(env.DB.prepare(
@@ -56,6 +59,8 @@ export default {
     const rides = {};
     for (const r of results) rides[r.id] = { pri: r.pri, pt: r.pt, done: r.done, dt: r.dt };
     const t = await env.DB.prepare("SELECT meta,mt FROM trips WHERE trip=?1").bind(trip).first();
-    return new Response(JSON.stringify({ rides, meta: t ? JSON.parse(t.meta) : null, mt: t ? t.mt : 0 }), { headers });
+    let meta = null;
+    try { if (t) meta = JSON.parse(t.meta); } catch {}
+    return new Response(JSON.stringify({ rides, meta, mt: t ? t.mt : 0 }), { headers });
   },
 };
