@@ -1,5 +1,5 @@
 // node test/access.test.mjs : checks verifyAccess with a locally generated key (no network).
-import { verifyAccess } from "../src/access.js";
+import { verifyAccess, teamKeys } from "../src/access.js";
 import assert from "node:assert/strict";
 const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const { publicKey, privateKey } = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
@@ -24,4 +24,26 @@ const other = (await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modu
 assert.equal((await verifyAccess(req(await token({}, other)), env, keys)).ok, false, "forged signature refused");
 const t = await token(); const [a, b, c] = t.split(".");
 assert.equal((await verifyAccess(req(`${a}.${enc({ aud: ["aud123"], iss: "https://team.cloudflareaccess.com", exp: 9999999999, email: "joel@example.com" })}.${c}`), env, keys)).ok, false, "tampered payload refused");
+assert.equal((await verifyAccess(req(await token({ email: undefined })), { ...env, ADMIN_EMAILS: "a@b.com," }, keys)).ok, false, "no email refused despite trailing comma");
+
+// Key rotation, through the real teamKeys cache with a fake certs endpoint and clock.
+let now = Date.now(), published = [], fetches = 0;
+Date.now = () => now;
+const certs = async () => { fetches++; return Response.json({ keys: published }); };
+const cached = (e, _fetcher, force) => teamKeys(e, certs, force);
+await teamKeys(env, certs); // cache the old list, without k1
+published = [jwk];
+assert.equal((await verifyAccess(req(await token()), env, cached)).ok, true, "kid that appears after a refetch passes");
+assert.equal(fetches, 2, "one refetch");
+published = [];
+now += 3600_000; // cache expired and the minute is over
+await teamKeys(env, certs);
+fetches = 0;
+assert.equal((await verifyAccess(req(await token()), env, cached)).ok, false, "unknown kid still refused");
+assert.equal(fetches, 1, "after one refetch");
+assert.equal((await verifyAccess(req(await token()), env, cached)).ok, false);
+assert.equal(fetches, 1, "no second refetch within a minute");
+now += 60_000;
+await verifyAccess(req(await token()), env, cached);
+assert.equal(fetches, 2, "refetch allowed again after a minute");
 console.log("access: all checks passed");
