@@ -9,7 +9,7 @@
 // GET /wiki/       the private engineering wiki (static files from map-dist/wiki, built from ~/Projects/embry-wiki-internal
 //                  by build-assets.sh; 2026-11-21, JT: "build the private site, make it accessible from the admin site")
 import { verifyAccess } from "./access.js";
-import { esc, num, cards, table, bars, lastDays, shell } from "./layout.js";
+import { esc, num, cards, table, bars, lastDays, failed, shell } from "./layout.js";
 import { traffic, trafficPage } from "./traffic.js";
 import { prints, printsPage } from "./prints.js";
 
@@ -28,7 +28,8 @@ async function downloads(env) {
 }
 
 async function downloadsPage(env) {
-  const d = await downloads(env);
+  let d;
+  try { d = await downloads(env); } catch (e) { return failed("Downloads", e.message); }
   const rows = (list, key) => table(list.map((r) => [esc(r[key]), num(r.n)]), null, [1]);
   return `<h2>Installers</h2>
 <p><a href="https://downloads.embry.dev/HomeADE-latest.dmg">HomeADE for Mac (.dmg)</a> &middot; <a href="https://downloads.embry.dev/HomeADE-latest-windows-x64-setup.exe">HomeADE for Windows beta (.exe)</a></p>
@@ -73,7 +74,9 @@ export default {
       return out;
     }
     if (url.pathname === "/api/stats") {
-      return new Response(JSON.stringify({ downloads: await downloads(env) }), { headers: { ...hdr, "Content-Type": "application/json; charset=utf-8" } });
+      let body, status = 200;
+      try { body = { downloads: await downloads(env) }; } catch (e) { body = { error: e.message }; status = 502; }
+      return new Response(JSON.stringify(body), { status, headers: { ...hdr, "Content-Type": "application/json; charset=utf-8" } });
     }
     const page = PAGES[url.pathname];
     if (!page) return new Response("Not found", { status: 404, headers: hdr });

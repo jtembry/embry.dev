@@ -1,0 +1,25 @@
+// node test/downloads.test.mjs : a failed D1 read shows the error box on /downloads and a 502 on /api/stats (no network).
+import worker from "../src/index.js";
+import assert from "node:assert/strict";
+const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+const { publicKey, privateKey } = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+const jwk = { ...(await crypto.subtle.exportKey("jwk", publicKey)), kid: "k1" };
+globalThis.fetch = async () => Response.json({ keys: [jwk] }); // the Access key list
+const DB = { prepare: () => ({ all: async () => { throw new Error("D1 <down>"); } }) };
+const env = { TEAM_DOMAIN: "team.cloudflareaccess.com", POLICY_AUD: "aud123", ADMIN_EMAILS: "joel@example.com", DB };
+const h = enc({ alg: "RS256", kid: "k1" });
+const p = enc({ aud: ["aud123"], iss: "https://team.cloudflareaccess.com", exp: Math.floor(Date.now() / 1000) + 600, email: "joel@example.com" });
+const sig = Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", privateKey, new TextEncoder().encode(`${h}.${p}`))).toString("base64url");
+const get = (path) => worker.fetch(new Request(`https://x${path}`, { headers: { "Cf-Access-Jwt-Assertion": `${h}.${p}.${sig}` } }), env);
+
+const page = await get("/downloads");
+assert.equal(page.status, 200, "downloads page still renders");
+assert.match(page.headers.get("Content-Type"), /text\/html/);
+assert.match(await page.text(), /<b>Downloads could not load\.<\/b> <span class="dim">D1 &lt;down&gt;<\/span>/, "failed box, error escaped");
+
+const api = await get("/api/stats");
+assert.equal(api.status, 502, "stats answers 502");
+assert.match(api.headers.get("Content-Type"), /application\/json/);
+assert.equal(api.headers.get("Cache-Control"), "no-store");
+assert.deepEqual(await api.json(), { error: "D1 <down>" });
+console.log("downloads: all checks passed");
