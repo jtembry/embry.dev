@@ -1,5 +1,35 @@
 [
   {
+    "version": "0.5.31",
+    "date": "2026-12-07",
+    "title": "Auto-kaizen builds one fix at a time",
+    "notes": [
+      "Auto-kaizen builds one fix, then waits until you release or discard it before it starts the next. There is no daily limit.",
+      "A new Night-swarm mode switch under Auto-kaizen in Settings brings back the old rule: several fixes at once, up to 12 a day, without waiting.",
+      "The Ready for Release line reads \"Auto-kaizen on · 3 today\", or says which build it is waiting on."
+    ]
+  },
+  {
+    "version": "0.5.30",
+    "date": "2026-12-07",
+    "title": "A fix to the 0.5.29 release",
+    "notes": [
+      "The same changes as 0.5.29, shipped again to finish the Mac and Windows builds."
+    ]
+  },
+  {
+    "version": "0.5.29",
+    "date": "2026-12-07",
+    "title": "Edit Ingest notes and use a macro pad",
+    "notes": [
+      "Edit an Ingest note's text from the web page's note sheet.",
+      "A new Project can skip its board and keep a plain checklist.",
+      "The MK321 macro pad drives chats on the iPhone: previous and next chat, talk, send, clear and new chat.",
+      "The phone hides the Get started row once every step is done.",
+      "Faster: scan pages, text photos and the web page's own files load once and are reused."
+    ]
+  },
+  {
     "version": "0.5.28",
     "date": "2026-12-06",
     "title": "Board releases match the app version",
