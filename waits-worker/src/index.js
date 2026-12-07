@@ -2,6 +2,9 @@
 const SOURCE = "https://queue-times.com/parks/6/queue_times.json";
 const ORIGINS = [/^https:\/\/(www\.)?embry\.dev$/, /^http:\/\/localhost:\d+$/];
 
+// The feed's lists, minus anything that isn't an object.
+const objects = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object" && !Array.isArray(x)) : []);
+
 export default {
   async fetch(request) {
     const origin = request.headers.get("Origin") || "";
@@ -17,11 +20,13 @@ export default {
 
     const upstream = await fetch(SOURCE, { cf: { cacheTtl: 60, cacheEverything: true } });
     if (!upstream.ok) return new Response(JSON.stringify({ error: "upstream " + upstream.status }), { status: 502, headers });
-    const data = await upstream.json();
+    let data;
+    try { data = await upstream.json(); } catch {}
+    if (!data || typeof data !== "object") return new Response(JSON.stringify({ error: "upstream not json" }), { status: 502, headers });
     // Flatten to {rides: [{id, wait, open, updated}]} so the page stays small.
     const rides = [];
-    for (const land of data.lands || []) for (const r of land.rides) rides.push(r);
-    for (const r of data.rides || []) rides.push(r);
+    for (const land of objects(data.lands)) for (const r of objects(land.rides)) rides.push(r);
+    for (const r of objects(data.rides)) rides.push(r);
     const body = rides.map((r) => ({ id: r.id, wait: r.wait_time, open: r.is_open, updated: r.last_updated }));
     return new Response(JSON.stringify({ rides: body }), { headers });
   },
