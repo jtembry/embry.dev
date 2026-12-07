@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.5.28",
+    "date": "2026-12-06",
+    "title": "Board releases match the app version",
+    "notes": [
+      "The FieldAde and HomeADE boards use HomeADE's own version as their release number. Open cards show the next version, and a shipped card shows the version it went out in. Other boards keep a plain count."
+    ]
+  },
+  {
     "version": "0.5.27",
     "date": "2026-12-06",
     "title": "Release numbers on every board",
