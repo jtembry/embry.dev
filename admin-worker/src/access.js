@@ -5,8 +5,12 @@ const b64 = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").
 const json = (s) => JSON.parse(new TextDecoder().decode(b64(s)));
 
 let keyCache = { at: 0, keys: null };
-export async function teamKeys(env, fetcher = fetch) {
-  if (keyCache.keys && Date.now() - keyCache.at < 3600_000) return keyCache.keys;
+let forcedAt = 0;
+export async function teamKeys(env, fetcher = fetch, force = false) {
+  // A forced refetch skips the cache, at most once a minute, so bad tokens cannot flood the certs endpoint.
+  if (force && Date.now() - forcedAt < 60_000) force = false;
+  if (!force && keyCache.keys && Date.now() - keyCache.at < 3600_000) return keyCache.keys;
+  if (force) forcedAt = Date.now();
   const res = await fetcher(`https://${env.TEAM_DOMAIN}/cdn-cgi/access/certs`);
   if (!res.ok) throw new Error("could not load Access keys");
   keyCache = { at: Date.now(), keys: (await res.json()).keys };
@@ -22,7 +26,9 @@ export async function verifyAccess(request, env, getKeys = teamKeys) {
     const [h, p, s] = token.split(".");
     const header = json(h), payload = json(p);
     if (header.alg !== "RS256") throw new Error("alg");
-    const jwk = (await getKeys(env)).find((k) => k.kid === header.kid);
+    const match = (k) => k.kid === header.kid;
+    // No match can mean Access rotated its keys since we cached them: look once more before refusing.
+    const jwk = (await getKeys(env)).find(match) || (await getKeys(env, undefined, true)).find(match);
     if (!jwk) throw new Error("kid");
     const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
     const good = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64(s), new TextEncoder().encode(`${h}.${p}`));
@@ -32,8 +38,8 @@ export async function verifyAccess(request, env, getKeys = teamKeys) {
     if (payload.iss !== `https://${env.TEAM_DOMAIN}`) throw new Error("iss");
     if (!payload.exp || payload.exp * 1000 < Date.now()) throw new Error("exp");
     const email = String(payload.email || "").toLowerCase();
-    const allowed = env.ADMIN_EMAILS.toLowerCase().split(",").map((e) => e.trim());
-    if (!allowed.includes(email)) throw new Error("email");
+    const allowed = env.ADMIN_EMAILS.toLowerCase().split(",").map((e) => e.trim()).filter(Boolean);
+    if (!email || !allowed.includes(email)) throw new Error("email");
     return { ok: true, email };
   } catch {
     return { ok: false, status: 403, why: "Not allowed." };
