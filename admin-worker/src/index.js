@@ -4,6 +4,7 @@
 // GET /prints      print stats from the brainpi database       prints.js
 // GET /downloads   HomeADE installer links + download counts (D1, downloads-worker). The public site has no download
 //                  links since 2026-11-24 (JT: "turn off the public facing download links ... but allow it in admin").
+// GET /live        the printer camera (live.embry.dev)                live.js
 // GET /api/stats   download numbers as JSON
 // GET /map/        the private LikeC4 system map (static files from map-dist/map, built by build-assets.sh)
 // GET /wiki/       the private engineering wiki (static files from map-dist/wiki, built from ~/Projects/embry-wiki-internal
@@ -12,6 +13,7 @@ import { verifyAccess } from "./access.js";
 import { esc, num, cards, table, bars, lastDays, failed, shell } from "./layout.js";
 import { traffic, trafficPage } from "./traffic.js";
 import { prints, printsPage } from "./prints.js";
+import { livePage, LIVE_JS, LIVE_CSP } from "./live.js";
 
 async function downloads(env) {
   const one = async (sql) => (await env.DB.prepare(sql).all()).results;
@@ -50,13 +52,14 @@ async function overviewPage(env) {
     [v(t, (x) => num(x.views7)), "Page views, last 7 days", "/traffic"],
     [v(p, (x) => num(x.totals.finished)), "Prints finished", "/prints"],
     [v(d, (x) => num(x.total)), "Home Base downloads", "/downloads"],
+    ["Live", "Printer camera", "/live"],
     ["Map", "Private system map", "/map/"],
     ["Wiki", "Private engineering wiki", "/wiki/"],
   ])}
 <p class="note">A dash means that source did not answer. Open the card for details.</p>`;
 }
 
-const PAGES = { "/": ["Overview", overviewPage], "/traffic": ["Traffic", trafficPage], "/prints": ["Prints", printsPage], "/downloads": ["Downloads", downloadsPage] };
+const PAGES = { "/": ["Overview", overviewPage], "/traffic": ["Traffic", trafficPage], "/prints": ["Prints", printsPage], "/downloads": ["Downloads", downloadsPage], "/live": ["Live", livePage] };
 
 export default {
   async fetch(request, env) {
@@ -78,9 +81,10 @@ export default {
       try { body = { downloads: await downloads(env) }; } catch (e) { body = { error: e.message }; status = 502; }
       return new Response(JSON.stringify(body), { status, headers: { ...hdr, "Content-Type": "application/json; charset=utf-8" } });
     }
+    if (url.pathname === "/live.js") return new Response(LIVE_JS, { headers: { ...hdr, "Content-Type": "text/javascript; charset=utf-8" } });
     const page = PAGES[url.pathname];
     if (!page) return new Response("Not found", { status: 404, headers: hdr });
     const [title, render] = page;
-    return new Response(shell(url.pathname, title, auth.email, await render(env)), { headers: { ...hdr, "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" } });
+    return new Response(shell(url.pathname, title, auth.email, await render(env)), { headers: { ...hdr, "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": url.pathname === "/live" ? LIVE_CSP : "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" } });
   },
 };

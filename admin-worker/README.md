@@ -13,4 +13,5 @@ Test the login check: `node test/access.test.mjs`.
 ## Pages (2026-11-17)
 
 - `/` overview, one number per section. `/traffic` Cloudflare Web Analytics via GraphQL (`traffic.js`, live per page load; secret `CF_API_TOKEN` = account token with Account Analytics Read, no expiry; `CF_SITE_TAG` is the Web Analytics site tag, not the beacon token). `/prints` snapshot in D1 `admin_blobs` (`schema.sql`), pushed by `~/Documents/3d_printing/db/export_admin.py`, which `print_cost.py --save` runs after every print. `/downloads` the old stats page. `/map/` private system map.
+- `/live` (2026-12-07) the printer camera: same go2rtc feed as embry.dev/printing/live, player in `live.js` served as `/live.js` so the page CSP stays `script-src 'self'`. Nothing on the Pi changed (go2rtc already allows any origin).
 - A page with no snapshot yet says which script to run.
