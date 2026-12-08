@@ -1,5 +1,31 @@
 [
   {
+    "version": "0.5.46",
+    "date": "2026-12-08",
+    "title": "New chat sits left of Back",
+    "notes": [
+      "On the phone's Sessions page, the New chat button (+) now sits to the left of the Back button.",
+      "The night swarm no longer opens a Kaizen log chat each morning. Its record stays in the vault note and on the board."
+    ]
+  },
+  {
+    "version": "0.5.45",
+    "date": "2026-12-08",
+    "title": "A repeat of 0.5.44",
+    "notes": [
+      "The same build as 0.5.44, shipped again. Nothing you can see changed."
+    ]
+  },
+  {
+    "version": "0.5.44",
+    "date": "2026-12-08",
+    "title": "Folding a chat keeps the facts",
+    "notes": [
+      "Folding a chat now writes a handoff that keeps exact facts, uses the same headings each time and links to the full transcript.",
+      "On the phone, Settings → Shortcuts has a Pad keys page: the key each pad button sends, then what one press, two presses and each chord do. Keyboard-only shortcuts moved to their own page."
+    ]
+  },
+  {
     "version": "0.5.43",
     "date": "2026-12-08",
     "title": "The pad's center key can send Control twice",
