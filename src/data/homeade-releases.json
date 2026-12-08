@@ -1,5 +1,109 @@
 [
   {
+    "version": "0.5.43",
+    "date": "2026-12-08",
+    "title": "The pad's center key can send Control twice",
+    "notes": [
+      "Control twice is the iOS dictation key, so the macro pad's center key can now send it and still work everywhere. On the phone, FieldADE counts one Control-Control click as one press of the center key: one click turns the mic on or off, two clicks send, and with the side keys it makes chords.",
+      "On the phone, Settings → Shortcuts sets what each chord does: Center + Left, Center + Right, Left + Right and all three.",
+      "Right Control is no longer a Talk key in HomeADE. A pad that sends Control twice would have sent the message on every click."
+    ]
+  },
+  {
+    "version": "0.5.42",
+    "date": "2026-12-08",
+    "title": "Right Control as a Talk key",
+    "notes": [
+      "Right Control worked as the pad's Talk key: hold to talk, press twice to send, and use it in chords with Previous and Next. 0.5.43 took this back out."
+    ]
+  },
+  {
+    "version": "0.5.41",
+    "date": "2026-12-07",
+    "title": "A fix to the 0.5.40 release",
+    "notes": [
+      "The same changes as 0.5.40, shipped again to finish the Mac and Windows builds."
+    ]
+  },
+  {
+    "version": "0.5.40",
+    "date": "2026-12-07",
+    "title": "Shortcuts of up to three keys",
+    "notes": [
+      "A shortcut can be up to three keys pressed together. The read-only \"Press together\" list is gone.",
+      "Closing a chat moves its board card to Pending Release, not Done. Only a release moves a card to Done."
+    ]
+  },
+  {
+    "version": "0.5.39",
+    "date": "2026-12-07",
+    "title": "Two-key scrolling",
+    "notes": [
+      "Scroll up and Scroll down can take a two-key shortcut. It keeps scrolling while either key is held."
+    ]
+  },
+  {
+    "version": "0.5.38",
+    "date": "2026-12-07",
+    "title": "A fix to the 0.5.37 release",
+    "notes": [
+      "The same changes as 0.5.37, shipped again to finish the Mac and Windows builds."
+    ]
+  },
+  {
+    "version": "0.5.37",
+    "date": "2026-12-07",
+    "title": "Scroll speed and a model for drafts",
+    "notes": [
+      "Settings → Shortcuts has a Scroll speed slider, from 40% to 200%, for the pad's held scroll.",
+      "Drafts can use any model, chosen per machine under Models for tasks → Drafts.",
+      "Agents can send one email from your Gmail inbox through the same Google sign-in, and replies stay in their thread."
+    ]
+  },
+  {
+    "version": "0.5.36",
+    "date": "2026-12-07",
+    "title": "Smooth scrolling and tables that fit",
+    "notes": [
+      "The pad scrolls smoothly: it starts slow and speeds up, instead of jumping.",
+      "Settings → Shortcuts has Scroll up and Scroll down rows. Hold the key to keep scrolling.",
+      "Wide tables in chats show as one card per row, so they never scroll sideways."
+    ]
+  },
+  {
+    "version": "0.5.35",
+    "date": "2026-12-07",
+    "title": "Scrolling with one key held",
+    "notes": [
+      "A pad scroll keeps going while either key of the chord is held."
+    ]
+  },
+  {
+    "version": "0.5.34",
+    "date": "2026-12-07",
+    "title": "Scroll from the pad",
+    "notes": [
+      "Hold Talk + Previous to scroll up and Talk + Next to scroll down. A quick press still clears the box or acts as Esc.",
+      "The night swarm runs from midnight to 6:00, builds up to 12 fixes a night, and stops once it has used a quarter of the week's Claude allowance."
+    ]
+  },
+  {
+    "version": "0.5.33",
+    "date": "2026-12-07",
+    "title": "Safer ticket links",
+    "notes": [
+      "The Tickets screen opens only http and https Jira links."
+    ]
+  },
+  {
+    "version": "0.5.32",
+    "date": "2026-12-07",
+    "title": "F22, F23 and F24 on the macro pad",
+    "notes": [
+      "F22, F23 and F24 work as Previous, Talk and Next. iOS takes Ctrl+Shift+D for itself, so the pad now sends these keys instead."
+    ]
+  },
+  {
     "version": "0.5.31",
     "date": "2026-12-07",
     "title": "Auto-kaizen builds one fix at a time",
