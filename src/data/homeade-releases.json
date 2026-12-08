@@ -1,517 +1,517 @@
 [
- {
-  "version": "0.5.48",
-  "date": "2026-12-08",
-  "title": "A fix to the 0.5.47 release",
-  "notes": [
-   "The same changes as 0.5.47, shipped again to finish the builds."
-  ]
- },
- {
-  "version": "0.5.47",
-  "date": "2026-12-08",
-  "title": "Pick the dictation engine",
-  "notes": [
-   "On the phone, Settings → Dictation lets you choose Apple or Whisper (on the chat's Mac) for the chat mic.",
-   "HomeADE's Shortcuts settings now match the phone: the pad keys, and what each press, double press and chord does. A Control-Control click is the center key, and a center tap turns the mic on or off, Whisper included.",
-   "Ready for Release reloads when a chat lands a change.",
-   "A chat renamed after it lands keeps its card on the board instead of making a second one."
-  ]
- },
- {
-  "version": "0.5.46",
-  "date": "2026-12-08",
-  "title": "New chat sits left of Back",
-  "notes": [
-   "On the phone's Sessions page, the New chat button (+) now sits to the left of the Back button.",
-   "The night swarm no longer opens a Kaizen log chat each morning. Its record stays in the vault note and on the board."
-  ]
- },
- {
-  "version": "0.5.45",
-  "date": "2026-12-08",
-  "title": "A repeat of 0.5.44",
-  "notes": [
-   "The same build as 0.5.44, shipped again. Nothing you can see changed."
-  ]
- },
- {
-  "version": "0.5.44",
-  "date": "2026-12-08",
-  "title": "Folding a chat keeps the facts",
-  "notes": [
-   "Folding a chat now writes a handoff that keeps exact facts, uses the same headings each time and links to the full transcript.",
-   "On the phone, Settings → Shortcuts has a Pad keys page: the key each pad button sends, then what one press, two presses and each chord do. Keyboard-only shortcuts moved to their own page."
-  ]
- },
- {
-  "version": "0.5.43",
-  "date": "2026-12-08",
-  "title": "The pad's center key can send Control twice",
-  "notes": [
-   "Control twice is the iOS dictation key, so the macro pad's center key can now send it and still work everywhere. On the phone, FieldADE counts one Control-Control click as one press of the center key: one click turns the mic on or off, two clicks send, and with the side keys it makes chords.",
-   "On the phone, Settings → Shortcuts sets what each chord does: Center + Left, Center + Right, Left + Right and all three.",
-   "Right Control is no longer a Talk key in HomeADE. A pad that sends Control twice would have sent the message on every click."
-  ]
- },
- {
-  "version": "0.5.42",
-  "date": "2026-12-08",
-  "title": "Right Control as a Talk key",
-  "notes": [
-   "Right Control worked as the pad's Talk key: hold to talk, press twice to send, and use it in chords with Previous and Next. 0.5.43 took this back out."
-  ]
- },
- {
-  "version": "0.5.41",
-  "date": "2026-12-07",
-  "title": "A fix to the 0.5.40 release",
-  "notes": [
-   "The same changes as 0.5.40, shipped again to finish the Mac and Windows builds."
-  ]
- },
- {
-  "version": "0.5.40",
-  "date": "2026-12-07",
-  "title": "Shortcuts of up to three keys",
-  "notes": [
-   "A shortcut can be up to three keys pressed together. The read-only \"Press together\" list is gone.",
-   "Closing a chat moves its board card to Pending Release, not Done. Only a release moves a card to Done."
-  ]
- },
- {
-  "version": "0.5.39",
-  "date": "2026-12-07",
-  "title": "Two-key scrolling",
-  "notes": [
-   "Scroll up and Scroll down can take a two-key shortcut. It keeps scrolling while either key is held."
-  ]
- },
- {
-  "version": "0.5.38",
-  "date": "2026-12-07",
-  "title": "A fix to the 0.5.37 release",
-  "notes": [
-   "The same changes as 0.5.37, shipped again to finish the Mac and Windows builds."
-  ]
- },
- {
-  "version": "0.5.37",
-  "date": "2026-12-07",
-  "title": "Scroll speed and a model for drafts",
-  "notes": [
-   "Settings → Shortcuts has a Scroll speed slider, from 40% to 200%, for the pad's held scroll.",
-   "Drafts can use any model, chosen per machine under Models for tasks → Drafts.",
-   "Agents can send one email from your Gmail inbox through the same Google sign-in, and replies stay in their thread."
-  ]
- },
- {
-  "version": "0.5.36",
-  "date": "2026-12-07",
-  "title": "Smooth scrolling and tables that fit",
-  "notes": [
-   "The pad scrolls smoothly: it starts slow and speeds up, instead of jumping.",
-   "Settings → Shortcuts has Scroll up and Scroll down rows. Hold the key to keep scrolling.",
-   "Wide tables in chats show as one card per row, so they never scroll sideways."
-  ]
- },
- {
-  "version": "0.5.35",
-  "date": "2026-12-07",
-  "title": "Scrolling with one key held",
-  "notes": [
-   "A pad scroll keeps going while either key of the chord is held."
-  ]
- },
- {
-  "version": "0.5.34",
-  "date": "2026-12-07",
-  "title": "Scroll from the pad",
-  "notes": [
-   "Hold Talk + Previous to scroll up and Talk + Next to scroll down. A quick press still clears the box or acts as Esc.",
-   "The night swarm runs from midnight to 6:00, builds up to 12 fixes a night, and stops once it has used a quarter of the week's Claude allowance."
-  ]
- },
- {
-  "version": "0.5.33",
-  "date": "2026-12-07",
-  "title": "Safer ticket links",
-  "notes": [
-   "The Tickets screen opens only http and https Jira links."
-  ]
- },
- {
-  "version": "0.5.32",
-  "date": "2026-12-07",
-  "title": "F22, F23 and F24 on the macro pad",
-  "notes": [
-   "F22, F23 and F24 work as Previous, Talk and Next. iOS takes Ctrl+Shift+D for itself, so the pad now sends these keys instead."
-  ]
- },
- {
-  "version": "0.5.31",
-  "date": "2026-12-07",
-  "title": "Auto-kaizen builds one fix at a time",
-  "notes": [
-   "Auto-kaizen builds one fix, then waits until you release or discard it before it starts the next. There is no daily limit.",
-   "A new Night-swarm mode switch under Auto-kaizen in Settings brings back the old rule: several fixes at once, up to 12 a day, without waiting.",
-   "The Ready for Release line reads \"Auto-kaizen on · 3 today\", or says which build it is waiting on."
-  ]
- },
- {
-  "version": "0.5.30",
-  "date": "2026-12-07",
-  "title": "A fix to the 0.5.29 release",
-  "notes": [
-   "The same changes as 0.5.29, shipped again to finish the Mac and Windows builds."
-  ]
- },
- {
-  "version": "0.5.29",
-  "date": "2026-12-07",
-  "title": "Edit Ingest notes and use a macro pad",
-  "notes": [
-   "Edit an Ingest note's text from the web page's note sheet.",
-   "A new Project can skip its board and keep a plain checklist.",
-   "The MK321 macro pad drives chats on the iPhone: previous and next chat, talk, send, clear and new chat.",
-   "The phone hides the Get started row once every step is done.",
-   "Faster: scan pages, text photos and the web page's own files load once and are reused."
-  ]
- },
- {
-  "version": "0.5.28",
-  "date": "2026-12-06",
-  "title": "Board releases match the app version",
-  "notes": [
-   "The FieldAde and HomeADE boards use HomeADE's own version as their release number. Open cards show the next version, and a shipped card shows the version it went out in. Other boards keep a plain count."
-  ]
- },
- {
-  "version": "0.5.27",
-  "date": "2026-12-06",
-  "title": "Release numbers on every board",
-  "notes": [
-   "Each project board has a release number. Every card that is not done is in the current release, and chat rows show it after the lane, such as FA-142 · In Progress · R3.",
-   "Release on the Project page moves the cards in Pending Release to Done and starts the next release. A done card keeps the release it went out in.",
-   "A chat started on a Jira ticket shows the ticket's fix version.",
-   "Ready for Release replaces Built last night: it lists night builds and landed chat work, with Release all. Waiting builds are re-checked every hour, and a stale one cannot be released.",
-   "Auto-kaizen pauses after three discards in a row and stops at a daily token cap.",
-   "Email rows show the subject and a clean preview. Today keeps Next actions and shows who is waiting. Sessions opens at the top and no longer flashes No Sessions."
-  ]
- },
- {
-  "version": "0.5.26",
-  "date": "2026-12-06",
-  "title": "Release chats turn green when done",
-  "notes": [
-   "A chat that ships an update or a release turns green when the update has finished installing. If the install fails, it stays yellow.",
-   "Distill & triage works on a HomeADE machine without the vault's own scripts, such as a work laptop. It files each approved ticket, to-do, note, concept and quote itself."
-  ]
- },
- {
-  "version": "0.5.25",
-  "date": "2026-12-06",
-  "title": "The night run reads your boards",
-  "notes": [
-   "The night run picks its work from Ready for Dev and Ready for Grooming cards on every project board and from notes in Ingest. When its list runs out, it looks again, up to three more times.",
-   "Windows builds no longer pile up in storage, which had held back the Windows update."
-  ]
- },
- {
-  "version": "0.5.24",
-  "date": "2026-12-06",
-  "title": "COPY buttons work on plain http",
-  "notes": [
-   "COPY buttons on the web page now work when HomeADE is opened over plain http, such as from another machine on your network. If a copy fails, the button says so."
-  ]
- },
- {
-  "version": "0.5.23",
-  "date": "2026-12-06",
-  "title": "Safer internal requests",
-  "notes": [
-   "HomeADE refuses oversized requests to its internal follow-up, board and permission routes.",
-   "The Night chat no longer repeats the list of other chats in its log."
-  ]
- },
- {
-  "version": "0.5.22",
-  "date": "2026-12-04",
-  "title": "No doubled replies",
-  "notes": [
-   "When you send a message while a reply is still coming in, the reply stays above your message and no longer shows a second copy below it.",
-   "The Outbox lists .txt drafts as well as notes.",
-   "HomeADE checks daily for new Claude models and adds them to the model picker."
-  ]
- },
- {
-  "version": "0.5.21",
-  "date": "2026-12-04",
-  "title": "Distill and triage a chat",
-  "notes": [
-   "A new Distill & triage action on a chat (swipe on the phone, the HomeADE menu, or ⋯ on the web) shows a plan to approve, add context to, or redo, then files the chat's notes with that plan.",
-   "The night run shows as one chat, Night <date>. Its helper chats stay hidden and close when each task ends.",
-   "The end-to-end key can come from 1Password, and the relay retries when a connection drops.",
-   "A malformed web address or microphone header now gets a clear error instead of no answer."
-  ]
- },
- {
-  "version": "0.5.20",
-  "date": "2026-12-03",
-  "title": "Cards carry ticket IDs",
-  "notes": [
-   "Every chat tagged to a project with a board gets a card. Cards carry a ticket ID, such as FA-142, shown on chat rows and on the board.",
-   "Closing a chat asks whether its card goes to Done or stays where it is.",
-   "Harness is one screen per machine, with Services, Programs (Claude, Codex, Grok) and Jobs, on the web and the phone.",
-   "Triage turns to-dos for a project with a board into Ready for Grooming tickets. Dated to-dos stay in Ingest."
-  ]
- },
- {
-  "version": "0.5.19",
-  "date": "2026-12-03",
-  "title": "Same as 0.5.18",
-  "notes": [
-   "No changes. Rebuilt so the Mac and Windows apps carry the same version number."
-  ]
- },
- {
-  "version": "0.5.18",
-  "date": "2026-12-03",
-  "title": "Areas have no boards",
-  "notes": [
-   "Only Projects have boards. A chat in an Area gets no card, and an Area's page shows no board.",
-   "Web chat list: titles sit on the left again, and the ⋯ button is a small button on the right.",
-   "TERMINAL on a chat whose folder was removed opens in the nearest folder that still exists, instead of failing."
-  ]
- },
- {
-  "version": "0.5.17",
-  "date": "2026-12-02",
-  "title": "Two-key shortcuts",
-  "notes": [
-   "Settings → Shortcuts: any action except Talk can use two keys, or two macro buttons, pressed together.",
-   "Project boards: + Add puts a new card in Ready for Grooming, on the phone and the web.",
-   "A chat linked to a Jira ticket shows the ticket's new column soon after it moves.",
-   "A chat that lands before it has a card: the card made later goes straight to Pending Release.",
-   "Phone: long notes, such as Ingest transcripts, show in full."
-  ]
- },
- {
-  "version": "0.5.16",
-  "date": "2026-12-02",
-  "title": "Chat rows show the swim lane",
-  "notes": [
-   "Each chat row shows its project tags and the swim lane its board card is in, or its Jira column. The shipped, Left, folder and token lines are gone.",
-   "Board cards: bigger text. Swipe or use the buttons to start a card, move it to the next lane, rename it or send it to AI.",
-   "A chat started from a board card begins with its project's summary, plan and other open cards.",
-   "Settings → Shortcuts: every action can have its own key.",
-   "The chat list's Folder button picks where a new chat or terminal opens."
-  ]
- },
- {
-  "version": "0.5.15",
-  "date": "2026-12-01",
-  "title": "Tickets load in about a second",
-  "notes": [
-   "Tickets reads Jira directly with the Atlassian token your agent-orch setup already holds, instead of asking an AI connector. If that fails, it falls back to the connector.",
-   "A chat with a title and a project tag gets a card on that project's board, and the card moves as the chat lands and is released.",
-   "Notifications from another machine open the right chat."
-  ]
- },
- {
-  "version": "0.5.14",
-  "date": "2026-12-01",
-  "title": "Unfinished work shows in orange",
-  "notes": [
-   "In the chat list, a chat with changes not yet shipped, or with work left to do, shows that line in orange.",
-   "Tickets: Swim lanes match the columns on the SKY board, and tickets are grouped by lane.",
-   "Tickets: the Developer filter shows your Jira name instead of Me, and the Everyone list no longer times out.",
-   "Back is a single arrow again; the breadcrumb trail is gone."
-  ]
- },
- {
-  "version": "0.5.13",
-  "date": "2026-12-01",
-  "title": "Talk key stops Windows voice typing",
-  "notes": [
-   "On Windows, with Dictation set to System, a tap on the Talk key now stops voice typing. Before, it stopped and then started again."
-  ]
- },
- {
-  "version": "0.5.12",
-  "date": "2026-12-01",
-  "title": "Tickets link to their chats",
-  "notes": [
-   "A ticket you have started shows its chat. Click the ticket to open that chat, or click New chat to start another.",
-   "Tickets has fewer filters: Project, Swim lanes, Developer and Fix version. Type a fix version to find it.",
-   "In a chat, /mcp login followed by a server name signs you in to that server without a terminal."
-  ]
- },
- {
-  "version": "0.5.11",
-  "date": "2026-12-01",
-  "title": "Chat names on Windows",
-  "notes": [
-   "Name from context works on Windows again. It failed when Windows held the temporary folder open."
-  ]
- },
- {
-  "version": "0.5.10",
-  "date": "2026-12-01",
-  "title": "Sign in with Google works",
-  "notes": [
-   "Sign in with Google now works on any computer. Earlier versions showed the button but could not finish the sign-in.",
-   "While a version cannot sign in, the Google row says so and shows no button."
-  ]
- },
- {
-  "version": "0.5.8",
-  "date": "2026-12-01",
-  "title": "Windows updates, take two",
-  "notes": [
-   "On some company laptops the 0.5.7 update stopped at once and left the old version running. The update no longer uses PowerShell, so those policies do not stop it.",
-   "From this version on, updates on Windows install themselves. To get to 0.5.8 from an older version, download and run the installer once by hand."
-  ]
- },
- {
-  "version": "0.5.7",
-  "date": "2026-11-30",
-  "title": "Sign in with Google on this computer",
-  "notes": [
-   "Connectors and Settings → Google have a Sign in with Google button. It opens Google's page in this computer's browser, and HomeADE then reads that account's Gmail and Google Calendar with no app password.",
-   "One line says what works: Google: you@gmail.com · Calendar ✓ · Gmail ✓. The button names the next step: Sign in with Google, Sign in again, or Sign out.",
-   "Each computer signs in for itself, so a family member's PC reads their own mail, not yours.",
-   "Chats can carry up to three Project or Area tags."
-  ]
- },
- {
-  "version": "0.5.6",
-  "date": "2026-11-30",
-  "title": "Updates that finish on Windows",
-  "notes": [
-   "On some Windows machines an update stopped at \"Installing\" and never finished. It now runs on company laptops whose policy blocks unsigned scripts.",
-   "If an update still cannot finish, HomeADE says so after a few minutes and shows why, instead of waiting forever."
-  ]
- },
- {
-  "version": "0.5.4",
-  "date": "2026-11-30",
-  "title": "WSL switch back in Settings",
-  "notes": [
-   "Run the assistants inside WSL is back in Settings, in its own WSL panel. It shows only on Windows with WSL.",
-   "Chats can be folded: drag one chat onto another to hand its work over."
-  ]
- },
- {
-  "version": "0.5.3",
-  "date": "2026-11-29",
-  "title": "Updates itself",
-  "notes": [
-   "HomeADE checks for a new version when it starts and asks whether to update. Yes downloads it, checks it, installs it and opens HomeADE again.",
-   "Settings → Updates has a Check for updates button."
-  ]
- },
- {
-  "version": "0.5.2",
-  "date": "2026-11-28",
-  "title": "Google for every assistant, and shorter replies",
-  "notes": [
-   "Claude, Codex, Grok and Gemini can read your Gmail and Google Calendar through HomeADE's own Google sign-in. They can read, not send, delete or change.",
-   "Settings → Chats → Summary only shows each reply's summary and what is left, with Show more for the rest.",
-   "Chat cards turn yellow when something is left to do, and warn when the chat's own edits are not yet committed, pushed or shipped.",
-   "Built from committed code only, on Mac and Windows."
-  ]
- },
- {
-  "version": "0.5.1",
-  "date": "2026-11-28",
-  "title": "One version for Mac and Windows, Gemini, and agents",
-  "notes": [
-   "HomeADE for Mac and HomeADE for Windows now share one version number.",
-   "Gemini joins Claude, Codex and Grok as a chat you can start.",
-   "A chat can no longer be switched to an assistant that is not installed on that computer. Before, the chat stopped answering and could not be switched back.",
-   "Agents: save an agent for a kind of task and run a chat as it. Each agent runs on its own model.",
-   "Setup is now Harness. It holds Agents; one Connectors screen for mail, calendars, tickets and Messages, each with a health dot and a fix line; a Get started checklist; the assistants on this computer, with install and sign-in; and New vault.",
-   "Gmail signs in with Google instead of an app password.",
-   "Models lists every model on this computer, how much of each limit is left, and how they compare.",
-   "Auto-speak reads a short summary of each reply aloud. Settings picks the microphone, the speaker and the voice.",
-   "Outbox holds drafts you copy and send yourself.",
-   "Chat cards show how full the context is and the state of the chat's repo. A chat can be pinned while you look at other screens.",
-   "Calendars can be hidden one at a time.",
-   "HomeADE reopens where you left it, with Back on every screen.",
-   "On Windows, the window fits a laptop screen at 150 % scaling."
-  ]
- },
- {
-  "version": "0.5.0",
-  "date": "2026-11-21",
-  "title": "Dictation, tickets, and Messages",
-  "notes": [
-   "On Apple silicon, a microphone button in the chat box types what you say. The first time, HomeADE downloads a speech model onto this Mac. Nothing is sent until you send it. The shortcut is ⌘⇧D. If the Mac is blocking the microphone, the message has a button that opens Microphone settings.",
-   "Ingest lists loose files. On Apple silicon, a recording can be transcribed on this Mac, then filed.",
-   "Tickets lists a connected queue. Filter by project, sprint, fix version and status. Connect Jira from the Tickets screen when none is set up.",
-   "The up and down arrows recall what you sent. Esc stops a reply and puts your message back in the box.",
-   "New chats start in Auto. A switch in Settings makes them ask first again.",
-   "The sidebar shows this copy's version.",
-   "Texts is now Messages. Open on a text opens it in the Messages app.",
-   "The old Classic Window is gone. Reload a blank window with ⌘R."
-  ]
- },
- {
-  "version": "0.4.0",
-  "date": "2026-11-17",
-  "title": "A new window, Codex, and pairing that works on a new Mac",
-  "notes": [
-   "A new Mac pairs with the phone over the relay. Before, a fresh install made no encryption key, so the phone could not connect.",
-   "The HomeADE window is rebuilt with the same screens as the phone: Today, Email, Texts, Calendar, Ingest, Projects, Areas and Agents. Go → Classic Window brings back the old one.",
-   "Settings shows your notes folder, your inboxes, and which assistants are installed on this Mac, with the command to install each one that is missing.",
-   "Codex joins Claude and Grok as a chat you can start from the phone or the Mac.",
-   "Chats can be filtered, renamed, tagged and searched, including closed ones. Search in the sidebar finds Projects, Areas and chat titles.",
-   "Follow-ups stay with their chat after you close it, and show on Today and Calendar.",
-   "Security: the relay carries only encrypted traffic, every request needs the Mac's key, and assistants no longer see the Mac's keys.",
-   "Faster: the Mac sends only what changed, and replies stream as they are written."
-  ]
- },
- {
-  "version": "0.3.0",
-  "date": "2026-11-04",
-  "title": "Email, connectors, and moving between chats",
-  "notes": [
-   "Email has an Inbox and a Sent list. Sent mail loads reliably, and says so when it did not load, instead of waiting forever.",
-   "The email reader shows a message the way the sender made it, with pictures.",
-   "Replies can carry files and photos. Redraft shows that it is working.",
-   "Add to Calendar reads the whole thread and shows you the exact event before it adds anything.",
-   "Connectors has a search field, and the Add list now shows Anthropic's full directory of about 300 connectors.",
-   "Swipe left or right in a chat to move to the next or previous chat.",
-   "A chat names itself after its first reply. Swipe right on any chat to name it by hand.",
-   "An agent can schedule a later check inside its own chat, so \"look at this tomorrow\" actually happens.",
-   "Settings has a Sources section. Your vault, email, texts and calendar each come from the machine you pick, one at a time.",
-   "HomeADE reaches your other machines, such as a work laptop, through the relay. Pair one by pasting its pairing link.",
-   "Texts stay in sync. Deleting a group chat goes through Messages, and changes the Mac cannot make yet wait in a queue.",
-   "Fixed crashes at launch, when opening a chat, and when swiping between chats. A failed connection test now says what went wrong and what to do."
-  ]
- },
- {
-  "version": "0.2.0",
-  "date": "2026-11-02",
-  "title": "First release as HomeADE",
-  "notes": [
-   "The Mac window and the menu-bar app are now one app. It was called Home Base; it is now HomeADE.",
-   "It talks to this Mac directly. It no longer keeps a list of home bases or relays to itself.",
-   "Paste a screenshot or a copied image into a chat with ⌘V.",
-   "The + button opens the model list at once.",
-   "A Connectors section in the sidebar lists the tools your assistants can reach, with counts of the ones working and failing.",
-   "Send to agent on an email or a text opens a chat with the whole thread.",
-   "Fixed: saving a setting could erase the end-to-end key and cause a 403 after pairing."
-  ]
- },
- {
-  "version": "0.1.0",
-  "date": "2026-11-01",
-  "title": "First public release, then called Home Base",
-  "notes": [
-   "One desktop app: a window with the same screens as the phone, a menu-bar panel, and the home base that runs your assistants.",
-   "Signed and notarized by Apple, so it opens without a warning. Install with a download or with Homebrew."
-  ]
- }
+  {
+    "version": "0.5.48",
+    "date": "2026-12-08",
+    "title": "A fix to the 0.5.47 release",
+    "notes": [
+      "The same changes as 0.5.47, shipped again to finish the builds."
+    ]
+  },
+  {
+    "version": "0.5.47",
+    "date": "2026-12-08",
+    "title": "Pick the dictation engine",
+    "notes": [
+      "On the phone, Settings → Dictation lets you choose Apple or Whisper (on the chat's Mac) for the chat mic.",
+      "HomeADE's Shortcuts settings now match the phone: the pad keys, and what each press, double press and chord does. A Control-Control click is the center key, and a center tap turns the mic on or off, Whisper included.",
+      "Ready for Release reloads when a chat lands a change.",
+      "A chat renamed after it lands keeps its card on the board instead of making a second one."
+    ]
+  },
+  {
+    "version": "0.5.46",
+    "date": "2026-12-08",
+    "title": "New chat sits left of Back",
+    "notes": [
+      "On the phone's Sessions page, the New chat button (+) now sits to the left of the Back button.",
+      "The night swarm no longer opens a Kaizen log chat each morning. Its record stays in the vault note and on the board."
+    ]
+  },
+  {
+    "version": "0.5.45",
+    "date": "2026-12-08",
+    "title": "A repeat of 0.5.44",
+    "notes": [
+      "The same build as 0.5.44, shipped again. Nothing you can see changed."
+    ]
+  },
+  {
+    "version": "0.5.44",
+    "date": "2026-12-08",
+    "title": "Folding a chat keeps the facts",
+    "notes": [
+      "Folding a chat now writes a handoff that keeps exact facts, uses the same headings each time and links to the full transcript.",
+      "On the phone, Settings → Shortcuts has a Pad keys page: the key each pad button sends, then what one press, two presses and each chord do. Keyboard-only shortcuts moved to their own page."
+    ]
+  },
+  {
+    "version": "0.5.43",
+    "date": "2026-12-08",
+    "title": "The pad's center key can send Control twice",
+    "notes": [
+      "Control twice is the iOS dictation key, so the macro pad's center key can now send it and still work everywhere. On the phone, FieldADE counts one Control-Control click as one press of the center key: one click turns the mic on or off, two clicks send, and with the side keys it makes chords.",
+      "On the phone, Settings → Shortcuts sets what each chord does: Center + Left, Center + Right, Left + Right and all three.",
+      "Right Control is no longer a Talk key in HomeADE. A pad that sends Control twice would have sent the message on every click."
+    ]
+  },
+  {
+    "version": "0.5.42",
+    "date": "2026-12-08",
+    "title": "Right Control as a Talk key",
+    "notes": [
+      "Right Control worked as the pad's Talk key: hold to talk, press twice to send, and use it in chords with Previous and Next. 0.5.43 took this back out."
+    ]
+  },
+  {
+    "version": "0.5.41",
+    "date": "2026-12-07",
+    "title": "A fix to the 0.5.40 release",
+    "notes": [
+      "The same changes as 0.5.40, shipped again to finish the Mac and Windows builds."
+    ]
+  },
+  {
+    "version": "0.5.40",
+    "date": "2026-12-07",
+    "title": "Shortcuts of up to three keys",
+    "notes": [
+      "A shortcut can be up to three keys pressed together. The read-only \"Press together\" list is gone.",
+      "Closing a chat moves its board card to Pending Release, not Done. Only a release moves a card to Done."
+    ]
+  },
+  {
+    "version": "0.5.39",
+    "date": "2026-12-07",
+    "title": "Two-key scrolling",
+    "notes": [
+      "Scroll up and Scroll down can take a two-key shortcut. It keeps scrolling while either key is held."
+    ]
+  },
+  {
+    "version": "0.5.38",
+    "date": "2026-12-07",
+    "title": "A fix to the 0.5.37 release",
+    "notes": [
+      "The same changes as 0.5.37, shipped again to finish the Mac and Windows builds."
+    ]
+  },
+  {
+    "version": "0.5.37",
+    "date": "2026-12-07",
+    "title": "Scroll speed and a model for drafts",
+    "notes": [
+      "Settings → Shortcuts has a Scroll speed slider, from 40% to 200%, for the pad's held scroll.",
+      "Drafts can use any model, chosen per machine under Models for tasks → Drafts.",
+      "Agents can send one email from your Gmail inbox through the same Google sign-in, and replies stay in their thread."
+    ]
+  },
+  {
+    "version": "0.5.36",
+    "date": "2026-12-07",
+    "title": "Smooth scrolling and tables that fit",
+    "notes": [
+      "The pad scrolls smoothly: it starts slow and speeds up, instead of jumping.",
+      "Settings → Shortcuts has Scroll up and Scroll down rows. Hold the key to keep scrolling.",
+      "Wide tables in chats show as one card per row, so they never scroll sideways."
+    ]
+  },
+  {
+    "version": "0.5.35",
+    "date": "2026-12-07",
+    "title": "Scrolling with one key held",
+    "notes": [
+      "A pad scroll keeps going while either key of the chord is held."
+    ]
+  },
+  {
+    "version": "0.5.34",
+    "date": "2026-12-07",
+    "title": "Scroll from the pad",
+    "notes": [
+      "Hold Talk + Previous to scroll up and Talk + Next to scroll down. A quick press still clears the box or acts as Esc.",
+      "The night swarm runs from midnight to 6:00, builds up to 12 fixes a night, and stops once it has used a quarter of the week's Claude allowance."
+    ]
+  },
+  {
+    "version": "0.5.33",
+    "date": "2026-12-07",
+    "title": "Safer ticket links",
+    "notes": [
+      "The Tickets screen opens only http and https Jira links."
+    ]
+  },
+  {
+    "version": "0.5.32",
+    "date": "2026-12-07",
+    "title": "F22, F23 and F24 on the macro pad",
+    "notes": [
+      "F22, F23 and F24 work as Previous, Talk and Next. iOS takes Ctrl+Shift+D for itself, so the pad now sends these keys instead."
+    ]
+  },
+  {
+    "version": "0.5.31",
+    "date": "2026-12-07",
+    "title": "Auto-kaizen builds one fix at a time",
+    "notes": [
+      "Auto-kaizen builds one fix, then waits until you release or discard it before it starts the next. There is no daily limit.",
+      "A new Night-swarm mode switch under Auto-kaizen in Settings brings back the old rule: several fixes at once, up to 12 a day, without waiting.",
+      "The Ready for Release line reads \"Auto-kaizen on · 3 today\", or says which build it is waiting on."
+    ]
+  },
+  {
+    "version": "0.5.30",
+    "date": "2026-12-07",
+    "title": "A fix to the 0.5.29 release",
+    "notes": [
+      "The same changes as 0.5.29, shipped again to finish the Mac and Windows builds."
+    ]
+  },
+  {
+    "version": "0.5.29",
+    "date": "2026-12-07",
+    "title": "Edit Ingest notes and use a macro pad",
+    "notes": [
+      "Edit an Ingest note's text from the web page's note sheet.",
+      "A new Project can skip its board and keep a plain checklist.",
+      "The MK321 macro pad drives chats on the iPhone: previous and next chat, talk, send, clear and new chat.",
+      "The phone hides the Get started row once every step is done.",
+      "Faster: scan pages, text photos and the web page's own files load once and are reused."
+    ]
+  },
+  {
+    "version": "0.5.28",
+    "date": "2026-12-06",
+    "title": "Board releases match the app version",
+    "notes": [
+      "The FieldAde and HomeADE boards use HomeADE's own version as their release number. Open cards show the next version, and a shipped card shows the version it went out in. Other boards keep a plain count."
+    ]
+  },
+  {
+    "version": "0.5.27",
+    "date": "2026-12-06",
+    "title": "Release numbers on every board",
+    "notes": [
+      "Each project board has a release number. Every card that is not done is in the current release, and chat rows show it after the lane, such as FA-142 · In Progress · R3.",
+      "Release on the Project page moves the cards in Pending Release to Done and starts the next release. A done card keeps the release it went out in.",
+      "A chat started on a Jira ticket shows the ticket's fix version.",
+      "Ready for Release replaces Built last night: it lists night builds and landed chat work, with Release all. Waiting builds are re-checked every hour, and a stale one cannot be released.",
+      "Auto-kaizen pauses after three discards in a row and stops at a daily token cap.",
+      "Email rows show the subject and a clean preview. Today keeps Next actions and shows who is waiting. Sessions opens at the top and no longer flashes No Sessions."
+    ]
+  },
+  {
+    "version": "0.5.26",
+    "date": "2026-12-06",
+    "title": "Release chats turn green when done",
+    "notes": [
+      "A chat that ships an update or a release turns green when the update has finished installing. If the install fails, it stays yellow.",
+      "Distill & triage works on a HomeADE machine without the vault's own scripts, such as a work laptop. It files each approved ticket, to-do, note, concept and quote itself."
+    ]
+  },
+  {
+    "version": "0.5.25",
+    "date": "2026-12-06",
+    "title": "The night run reads your boards",
+    "notes": [
+      "The night run picks its work from Ready for Dev and Ready for Grooming cards on every project board and from notes in Ingest. When its list runs out, it looks again, up to three more times.",
+      "Windows builds no longer pile up in storage, which had held back the Windows update."
+    ]
+  },
+  {
+    "version": "0.5.24",
+    "date": "2026-12-06",
+    "title": "COPY buttons work on plain http",
+    "notes": [
+      "COPY buttons on the web page now work when HomeADE is opened over plain http, such as from another machine on your network. If a copy fails, the button says so."
+    ]
+  },
+  {
+    "version": "0.5.23",
+    "date": "2026-12-06",
+    "title": "Safer internal requests",
+    "notes": [
+      "HomeADE refuses oversized requests to its internal follow-up, board and permission routes.",
+      "The Night chat no longer repeats the list of other chats in its log."
+    ]
+  },
+  {
+    "version": "0.5.22",
+    "date": "2026-12-04",
+    "title": "No doubled replies",
+    "notes": [
+      "When you send a message while a reply is still coming in, the reply stays above your message and no longer shows a second copy below it.",
+      "The Outbox lists .txt drafts as well as notes.",
+      "HomeADE checks daily for new Claude models and adds them to the model picker."
+    ]
+  },
+  {
+    "version": "0.5.21",
+    "date": "2026-12-04",
+    "title": "Distill and triage a chat",
+    "notes": [
+      "A new Distill & triage action on a chat (swipe on the phone, the HomeADE menu, or ⋯ on the web) shows a plan to approve, add context to, or redo, then files the chat's notes with that plan.",
+      "The night run shows as one chat, Night <date>. Its helper chats stay hidden and close when each task ends.",
+      "The end-to-end key can come from 1Password, and the relay retries when a connection drops.",
+      "A malformed web address or microphone header now gets a clear error instead of no answer."
+    ]
+  },
+  {
+    "version": "0.5.20",
+    "date": "2026-12-03",
+    "title": "Cards carry ticket IDs",
+    "notes": [
+      "Every chat tagged to a project with a board gets a card. Cards carry a ticket ID, such as FA-142, shown on chat rows and on the board.",
+      "Closing a chat asks whether its card goes to Done or stays where it is.",
+      "Harness is one screen per machine, with Services, Programs (Claude, Codex, Grok) and Jobs, on the web and the phone.",
+      "Triage turns to-dos for a project with a board into Ready for Grooming tickets. Dated to-dos stay in Ingest."
+    ]
+  },
+  {
+    "version": "0.5.19",
+    "date": "2026-12-03",
+    "title": "Same as 0.5.18",
+    "notes": [
+      "No changes. Rebuilt so the Mac and Windows apps carry the same version number."
+    ]
+  },
+  {
+    "version": "0.5.18",
+    "date": "2026-12-03",
+    "title": "Areas have no boards",
+    "notes": [
+      "Only Projects have boards. A chat in an Area gets no card, and an Area's page shows no board.",
+      "Web chat list: titles sit on the left again, and the ⋯ button is a small button on the right.",
+      "TERMINAL on a chat whose folder was removed opens in the nearest folder that still exists, instead of failing."
+    ]
+  },
+  {
+    "version": "0.5.17",
+    "date": "2026-12-02",
+    "title": "Two-key shortcuts",
+    "notes": [
+      "Settings → Shortcuts: any action except Talk can use two keys, or two macro buttons, pressed together.",
+      "Project boards: + Add puts a new card in Ready for Grooming, on the phone and the web.",
+      "A chat linked to a Jira ticket shows the ticket's new column soon after it moves.",
+      "A chat that lands before it has a card: the card made later goes straight to Pending Release.",
+      "Phone: long notes, such as Ingest transcripts, show in full."
+    ]
+  },
+  {
+    "version": "0.5.16",
+    "date": "2026-12-02",
+    "title": "Chat rows show the swim lane",
+    "notes": [
+      "Each chat row shows its project tags and the swim lane its board card is in, or its Jira column. The shipped, Left, folder and token lines are gone.",
+      "Board cards: bigger text. Swipe or use the buttons to start a card, move it to the next lane, rename it or send it to AI.",
+      "A chat started from a board card begins with its project's summary, plan and other open cards.",
+      "Settings → Shortcuts: every action can have its own key.",
+      "The chat list's Folder button picks where a new chat or terminal opens."
+    ]
+  },
+  {
+    "version": "0.5.15",
+    "date": "2026-12-01",
+    "title": "Tickets load in about a second",
+    "notes": [
+      "Tickets reads Jira directly with the Atlassian token your agent-orch setup already holds, instead of asking an AI connector. If that fails, it falls back to the connector.",
+      "A chat with a title and a project tag gets a card on that project's board, and the card moves as the chat lands and is released.",
+      "Notifications from another machine open the right chat."
+    ]
+  },
+  {
+    "version": "0.5.14",
+    "date": "2026-12-01",
+    "title": "Unfinished work shows in orange",
+    "notes": [
+      "In the chat list, a chat with changes not yet shipped, or with work left to do, shows that line in orange.",
+      "Tickets: Swim lanes match the columns on the SKY board, and tickets are grouped by lane.",
+      "Tickets: the Developer filter shows your Jira name instead of Me, and the Everyone list no longer times out.",
+      "Back is a single arrow again; the breadcrumb trail is gone."
+    ]
+  },
+  {
+    "version": "0.5.13",
+    "date": "2026-12-01",
+    "title": "Talk key stops Windows voice typing",
+    "notes": [
+      "On Windows, with Dictation set to System, a tap on the Talk key now stops voice typing. Before, it stopped and then started again."
+    ]
+  },
+  {
+    "version": "0.5.12",
+    "date": "2026-12-01",
+    "title": "Tickets link to their chats",
+    "notes": [
+      "A ticket you have started shows its chat. Click the ticket to open that chat, or click New chat to start another.",
+      "Tickets has fewer filters: Project, Swim lanes, Developer and Fix version. Type a fix version to find it.",
+      "In a chat, /mcp login followed by a server name signs you in to that server without a terminal."
+    ]
+  },
+  {
+    "version": "0.5.11",
+    "date": "2026-12-01",
+    "title": "Chat names on Windows",
+    "notes": [
+      "Name from context works on Windows again. It failed when Windows held the temporary folder open."
+    ]
+  },
+  {
+    "version": "0.5.10",
+    "date": "2026-12-01",
+    "title": "Sign in with Google works",
+    "notes": [
+      "Sign in with Google now works on any computer. Earlier versions showed the button but could not finish the sign-in.",
+      "While a version cannot sign in, the Google row says so and shows no button."
+    ]
+  },
+  {
+    "version": "0.5.8",
+    "date": "2026-12-01",
+    "title": "Windows updates, take two",
+    "notes": [
+      "On some company laptops the 0.5.7 update stopped at once and left the old version running. The update no longer uses PowerShell, so those policies do not stop it.",
+      "From this version on, updates on Windows install themselves. To get to 0.5.8 from an older version, download and run the installer once by hand."
+    ]
+  },
+  {
+    "version": "0.5.7",
+    "date": "2026-11-30",
+    "title": "Sign in with Google on this computer",
+    "notes": [
+      "Connectors and Settings → Google have a Sign in with Google button. It opens Google's page in this computer's browser, and HomeADE then reads that account's Gmail and Google Calendar with no app password.",
+      "One line says what works: Google: you@gmail.com · Calendar ✓ · Gmail ✓. The button names the next step: Sign in with Google, Sign in again, or Sign out.",
+      "Each computer signs in for itself, so a family member's PC reads their own mail, not yours.",
+      "Chats can carry up to three Project or Area tags."
+    ]
+  },
+  {
+    "version": "0.5.6",
+    "date": "2026-11-30",
+    "title": "Updates that finish on Windows",
+    "notes": [
+      "On some Windows machines an update stopped at \"Installing\" and never finished. It now runs on company laptops whose policy blocks unsigned scripts.",
+      "If an update still cannot finish, HomeADE says so after a few minutes and shows why, instead of waiting forever."
+    ]
+  },
+  {
+    "version": "0.5.4",
+    "date": "2026-11-30",
+    "title": "WSL switch back in Settings",
+    "notes": [
+      "Run the assistants inside WSL is back in Settings, in its own WSL panel. It shows only on Windows with WSL.",
+      "Chats can be folded: drag one chat onto another to hand its work over."
+    ]
+  },
+  {
+    "version": "0.5.3",
+    "date": "2026-11-29",
+    "title": "Updates itself",
+    "notes": [
+      "HomeADE checks for a new version when it starts and asks whether to update. Yes downloads it, checks it, installs it and opens HomeADE again.",
+      "Settings → Updates has a Check for updates button."
+    ]
+  },
+  {
+    "version": "0.5.2",
+    "date": "2026-11-28",
+    "title": "Google for every assistant, and shorter replies",
+    "notes": [
+      "Claude, Codex, Grok and Gemini can read your Gmail and Google Calendar through HomeADE's own Google sign-in. They can read, not send, delete or change.",
+      "Settings → Chats → Summary only shows each reply's summary and what is left, with Show more for the rest.",
+      "Chat cards turn yellow when something is left to do, and warn when the chat's own edits are not yet committed, pushed or shipped.",
+      "Built from committed code only, on Mac and Windows."
+    ]
+  },
+  {
+    "version": "0.5.1",
+    "date": "2026-11-28",
+    "title": "One version for Mac and Windows, Gemini, and agents",
+    "notes": [
+      "HomeADE for Mac and HomeADE for Windows now share one version number.",
+      "Gemini joins Claude, Codex and Grok as a chat you can start.",
+      "A chat can no longer be switched to an assistant that is not installed on that computer. Before, the chat stopped answering and could not be switched back.",
+      "Agents: save an agent for a kind of task and run a chat as it. Each agent runs on its own model.",
+      "Setup is now Harness. It holds Agents; one Connectors screen for mail, calendars, tickets and Messages, each with a health dot and a fix line; a Get started checklist; the assistants on this computer, with install and sign-in; and New vault.",
+      "Gmail signs in with Google instead of an app password.",
+      "Models lists every model on this computer, how much of each limit is left, and how they compare.",
+      "Auto-speak reads a short summary of each reply aloud. Settings picks the microphone, the speaker and the voice.",
+      "Outbox holds drafts you copy and send yourself.",
+      "Chat cards show how full the context is and the state of the chat's repo. A chat can be pinned while you look at other screens.",
+      "Calendars can be hidden one at a time.",
+      "HomeADE reopens where you left it, with Back on every screen.",
+      "On Windows, the window fits a laptop screen at 150 % scaling."
+    ]
+  },
+  {
+    "version": "0.5.0",
+    "date": "2026-11-21",
+    "title": "Dictation, tickets, and Messages",
+    "notes": [
+      "On Apple silicon, a microphone button in the chat box types what you say. The first time, HomeADE downloads a speech model onto this Mac. Nothing is sent until you send it. The shortcut is ⌘⇧D. If the Mac is blocking the microphone, the message has a button that opens Microphone settings.",
+      "Ingest lists loose files. On Apple silicon, a recording can be transcribed on this Mac, then filed.",
+      "Tickets lists a connected queue. Filter by project, sprint, fix version and status. Connect Jira from the Tickets screen when none is set up.",
+      "The up and down arrows recall what you sent. Esc stops a reply and puts your message back in the box.",
+      "New chats start in Auto. A switch in Settings makes them ask first again.",
+      "The sidebar shows this copy's version.",
+      "Texts is now Messages. Open on a text opens it in the Messages app.",
+      "The old Classic Window is gone. Reload a blank window with ⌘R."
+    ]
+  },
+  {
+    "version": "0.4.0",
+    "date": "2026-11-17",
+    "title": "A new window, Codex, and pairing that works on a new Mac",
+    "notes": [
+      "A new Mac pairs with the phone over the relay. Before, a fresh install made no encryption key, so the phone could not connect.",
+      "The HomeADE window is rebuilt with the same screens as the phone: Today, Email, Texts, Calendar, Ingest, Projects, Areas and Agents. Go → Classic Window brings back the old one.",
+      "Settings shows your notes folder, your inboxes, and which assistants are installed on this Mac, with the command to install each one that is missing.",
+      "Codex joins Claude and Grok as a chat you can start from the phone or the Mac.",
+      "Chats can be filtered, renamed, tagged and searched, including closed ones. Search in the sidebar finds Projects, Areas and chat titles.",
+      "Follow-ups stay with their chat after you close it, and show on Today and Calendar.",
+      "Security: the relay carries only encrypted traffic, every request needs the Mac's key, and assistants no longer see the Mac's keys.",
+      "Faster: the Mac sends only what changed, and replies stream as they are written."
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "date": "2026-11-04",
+    "title": "Email, connectors, and moving between chats",
+    "notes": [
+      "Email has an Inbox and a Sent list. Sent mail loads reliably, and says so when it did not load, instead of waiting forever.",
+      "The email reader shows a message the way the sender made it, with pictures.",
+      "Replies can carry files and photos. Redraft shows that it is working.",
+      "Add to Calendar reads the whole thread and shows you the exact event before it adds anything.",
+      "Connectors has a search field, and the Add list now shows Anthropic's full directory of about 300 connectors.",
+      "Swipe left or right in a chat to move to the next or previous chat.",
+      "A chat names itself after its first reply. Swipe right on any chat to name it by hand.",
+      "An agent can schedule a later check inside its own chat, so \"look at this tomorrow\" actually happens.",
+      "Settings has a Sources section. Your vault, email, texts and calendar each come from the machine you pick, one at a time.",
+      "HomeADE reaches your other machines, such as a work laptop, through the relay. Pair one by pasting its pairing link.",
+      "Texts stay in sync. Deleting a group chat goes through Messages, and changes the Mac cannot make yet wait in a queue.",
+      "Fixed crashes at launch, when opening a chat, and when swiping between chats. A failed connection test now says what went wrong and what to do."
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-11-02",
+    "title": "First release as HomeADE",
+    "notes": [
+      "The Mac window and the menu-bar app are now one app. It was called Home Base; it is now HomeADE.",
+      "It talks to this Mac directly. It no longer keeps a list of home bases or relays to itself.",
+      "Paste a screenshot or a copied image into a chat with ⌘V.",
+      "The + button opens the model list at once.",
+      "A Connectors section in the sidebar lists the tools your assistants can reach, with counts of the ones working and failing.",
+      "Send to agent on an email or a text opens a chat with the whole thread.",
+      "Fixed: saving a setting could erase the end-to-end key and cause a 403 after pairing."
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "date": "2026-11-01",
+    "title": "First public release, then called Home Base",
+    "notes": [
+      "One desktop app: a window with the same screens as the phone, a menu-bar panel, and the home base that runs your assistants.",
+      "Signed and notarized by Apple, so it opens without a warning. Install with a download or with Homebrew."
+    ]
+  }
 ]
