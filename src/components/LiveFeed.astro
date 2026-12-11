@@ -57,7 +57,7 @@ const base = ready ? live.url.replace(/\/$/, '') : '';
         ws.onclose = fail; ws.onerror = fail;
         ws.onmessage = (m) => {
           if (typeof m.data === 'string') {
-            const msg = JSON.parse(m.data);
+            let msg; try { msg = JSON.parse(m.data); } catch { return fail(); }
             if (msg.type === 'mse') { try { sb = ms.addSourceBuffer(msg.value); sb.mode = 'segments'; sb.addEventListener('updateend', pump); } catch { fail(); } }
             else if (msg.type === 'error') fail();
           } else { queue.push(m.data); pump(); }
