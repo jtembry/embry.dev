@@ -51,7 +51,7 @@ async function overviewPage(env) {
   return `${cards([
     [v(t, (x) => num(x.views7)), "Page views, last 7 days", "/traffic"],
     [v(p, (x) => num(x.totals.finished)), "Prints finished", "/prints"],
-    [v(d, (x) => num(x.total)), "Home Base downloads", "/downloads"],
+    [v(d, (x) => num(x.total)), "HomeADE downloads", "/downloads"],
     ["Live", "Printer camera", "/live"],
     ["Map", "Private system map", "/map/"],
     ["Wiki", "Private engineering wiki", "/wiki/"],
