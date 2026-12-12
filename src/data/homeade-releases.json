@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.76",
+    "date": "2026-12-12",
+    "title": "Chats as their own terminal",
+    "notes": [
+      "A Claude or Grok chat can now run in its own terminal window, and you can switch between the chat view and the terminal both ways. The card keeps the same details.",
+      "Opening a System Settings pane from HomeADE no longer stalls the Mac server while it opens."
+    ]
+  },
+  {
     "version": "0.5.75",
     "date": "2026-12-12",
     "title": "Sage hears its name",
