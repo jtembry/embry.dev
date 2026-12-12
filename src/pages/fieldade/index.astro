@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import ReleaseNotes from '../../components/ReleaseNotes.astro';
 import releases from '../../data/fieldade-releases.json';
+import site from '../../data/site.json';
 const latest = releases[0];
 ---
 <Base title="FieldADE" description="The iPhone app for HomeADE: file what comes in, see what is due, and chat with agents that remember each project. No account." image="/work/fieldade.png">
@@ -27,6 +28,10 @@ const latest = releases[0];
 
       <p class="card-actions"><a class="store-badge" href="https://apps.apple.com/us/app/fieldade/id6828288883" rel="noopener"><img src="/brand/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" /></a></p>
       <p class="fine">Version {latest.version} &middot; iOS 17 or later &middot; <a href="/fieldade/setup">Setup guide</a> &middot; <a href="/fieldade/privacy">Privacy policy</a></p>
+
+      <h2>Join the beta</h2>
+      <p>Leave your email and I'll send a TestFlight invite when the public beta opens.</p>
+      <p class="card-actions"><a class="btn btn-primary" href={`mailto:${site.email}?subject=FieldADE%20TestFlight%20beta&body=Please%20add%20me%20to%20the%20FieldADE%20TestFlight%20beta.`}>Join the beta</a></p>
 
       <h2>How it works</h2>
       <p>Something comes in on the phone: a mail, a text, a photo, a link. You file it under a project with one swipe. The note lands in the same folder your agents read on the computer. The next chat on that project opens knowing it. File from the phone or from the desk, it is one folder, so nothing is explained twice.</p>
