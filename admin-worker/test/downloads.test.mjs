@@ -22,4 +22,19 @@ assert.equal(api.status, 502, "stats answers 502");
 assert.match(api.headers.get("Content-Type"), /application\/json/);
 assert.equal(api.headers.get("Cache-Control"), "no-store");
 assert.deepEqual(await api.json(), { error: "D1 <down>" });
+
+// Sample rows: the product query returns Mac, Windows and Other sums; every other query returns a count row.
+const rowsFor = (sql) => sql.includes("AS product") ? [{ product: "HomeADE for Mac", n: 7, last30: 3 }, { product: "HomeADE for Windows (beta)", n: 2, last30: 2 }, { product: "Other", n: 1, last30: 0 }]
+  : sql.includes("GROUP BY") ? [] : [{ n: 10 }];
+const env2 = { ...env, CF_API_TOKEN: "t", DB: { prepare: (sql) => ({ all: async () => ({ results: rowsFor(sql) }) }) } };
+const get2 = (path) => worker.fetch(new Request(`https://x${path}`, { headers: { "Cf-Access-Jwt-Assertion": `${h}.${p}.${sig}` } }), env2);
+const stats = await (await get2("/api/stats")).json();
+const bp = Object.fromEntries(stats.downloads.byProduct.map((r) => [r.product, r.n]));
+assert.deepEqual(bp, { "HomeADE for Mac": 7, "HomeADE for Windows (beta)": 2, Other: 1 });
+assert.equal(stats.downloads.byProduct.reduce((a, r) => a + r.n, 0), 10, "product sums equal total");
+const html = await (await get2("/downloads")).text();
+assert.match(html, /By product[\s\S]*HomeADE for Windows \(beta\)[\s\S]*Which file/);
+const ov = await (await get2("/")).text();
+assert.match(ov, /HomeADE for Mac downloads/);
+assert.match(ov, /HomeADE for Windows downloads/);
 console.log("downloads: all checks passed");
