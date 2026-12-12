@@ -23,3 +23,24 @@ test("a dot-dot path is a 404", async () => {
 test("a valid name reaches the bucket", async () => {
   assert.deepEqual((await get("/HomeADE.dmg")).keys, ["HomeADE.dmg"]);
 });
+
+// R2 leaves "body" off the object when a condition such as If-None-Match matches.
+async function getManifest(extra) {
+  const object = { httpEtag: '"abc"', size: 2, writeHttpMetadata() {}, ...extra };
+  const env = { BUCKET: { get: async () => object } };
+  return worker.fetch(new Request("https://example.com/homeade-latest.json"), env, {});
+}
+
+test("the update file with no body is a 304", async () => {
+  const response = await getManifest({});
+  assert.equal(response.status, 304);
+  assert.equal(await response.text(), "");
+  assert.equal(response.headers.get("cache-control"), "no-cache");
+  assert.equal(response.headers.get("content-type"), "application/json");
+});
+
+test("the update file with a body is a 200", async () => {
+  const response = await getManifest({ body: "{}" });
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "{}");
+});
