@@ -93,14 +93,18 @@ export function graph({ parity = 0, seed = 3, hubs = 7, satellites = 90, cx = 10
 patterns.graph = graph;
 
 // Blueprint dot grid with crosshair ticks every 8th cell. The industrial base layer.
+// One repeating tile of tick x tick cells. Each call gets its own id: some pages carry two.
+let dotsId = 0;
 export function dots({ spacing = 28, tick = 8 } = {}) {
-  let out = '';
-  for (let y = spacing; y < H; y += spacing) for (let x = spacing; x < W; x += spacing) {
-    const major = (x / spacing) % tick === 0 && (y / spacing) % tick === 0;
-    out += major
+  const id = `dots-${++dotsId}`, size = spacing * tick, half = spacing / 2;
+  // Grid points sit half a cell inside the tile so nothing is clipped at its edges.
+  const major = half + Math.floor(tick / 2) * spacing, offset = size - major;
+  let tile = '';
+  for (let y = half; y < size; y += spacing) for (let x = half; x < size; x += spacing) {
+    tile += x === major && y === major
       ? `<path d="M${x - 5} ${y}h10M${x} ${y - 5}v10" stroke="var(--pattern-node)" stroke-width="1" opacity="0.45"/>`
       : `<circle cx="${x}" cy="${y}" r="1" fill="var(--pattern-node)" opacity="0.32"/>`;
   }
-  return svg(out);
+  return svg(`<defs><pattern id="${id}" patternUnits="userSpaceOnUse" x="${offset}" y="${offset}" width="${size}" height="${size}">${tile}</pattern></defs><rect x="${half}" y="${half}" width="100%" height="100%" fill="url(#${id})"/>`);
 }
 patterns.dots = dots;
