@@ -1,5 +1,261 @@
 [
   {
+    "version": "0.5.75",
+    "date": "2026-12-12",
+    "title": "Sage hears its name",
+    "notes": [
+      "The wake word \"Sage\" now works with a real voice. The quick score missed it at times, so a backup check now reads the first few words and wakes Sage when they start with its name.",
+      "\"Hey Sage\" and \"Okay Sage\" wake it too.",
+      "Sage can start a chat for you at once, after you say yes. You still see the Allow card first.",
+      "Closed and pinned ticket chats show their Jira column and fix version on the row, so you can see why a filter matched them.",
+      "Vault search refreshes its index every 30 minutes from the home base, so Obsidian no longer has to be open."
+    ]
+  },
+  {
+    "version": "0.5.74",
+    "date": "2026-12-12",
+    "title": "Vault search finds any page of a long note",
+    "notes": [
+      "Vault search now reads long notes page by page, so a match deep in a note is found, and the card shows the passage that matched.",
+      "Listing the wake-word mics no longer stalls the Mac."
+    ]
+  },
+  {
+    "version": "0.5.73",
+    "date": "2026-12-12",
+    "title": "Wake Sage from the macro pad",
+    "notes": [
+      "A pad press can open Sage and listen for one request. With the wake word off, the mic opens for that request only.",
+      "Hold to talk is its own shortcut, F23 by default. Control twice stays a tap.",
+      "Sage can write capture notes to Ingest and drafts to Outbox. It cannot write anywhere else in the vault.",
+      "Models has an Allowance block: how much is left, when it resets, the pace you are on, room per day, and this machine's tokens."
+    ]
+  },
+  {
+    "version": "0.5.72",
+    "date": "2026-12-12",
+    "title": "Wake word for Sage",
+    "notes": [
+      "On the MacBook, Sage can listen for its name. It is off by default and runs on the Mac with Whisper. The Sage tab has the switch, a mic line and a sensitivity setting.",
+      "The Settings gear left the header. Settings is a tile in More that you can pin, and screens with their own settings get a gear of their own.",
+      "When the ElevenLabs voice falls back to the Apple voice, the reason is now logged."
+    ]
+  },
+  {
+    "version": "0.5.71",
+    "date": "2026-12-12",
+    "title": "The companion is now Sage",
+    "notes": [
+      "The companion chat is named Sage: on its tab, in Agents, and in its vault folder."
+    ]
+  },
+  {
+    "version": "0.5.70",
+    "date": "2026-12-12",
+    "title": "A companion chat",
+    "notes": [
+      "A new tab after Today opens one standing chat that keeps its memory in the vault.",
+      "With auto-speak on, a long silent turn says a short line after four seconds so you know it is working."
+    ]
+  },
+  {
+    "version": "0.5.69",
+    "date": "2026-12-12",
+    "title": "Macro pad timing",
+    "notes": [
+      "Left + Right on the pad now reloads the open chat too, with a tap you can feel.",
+      "Settings → Shortcuts has sliders for double-click and press-together timing. The chord window is longer, 120 ms.",
+      "The Harness page shows one row per service, with Claude, Codex and Grok chips to switch it for each agent.",
+      "The ElevenLabs voice list asks each paired machine and uses the one that holds the key. Errors name the machine.",
+      "Scan triage and distill plans are checked against a fixed shape and retried once, so fewer come back broken."
+    ]
+  },
+  {
+    "version": "0.5.68",
+    "date": "2026-12-12",
+    "title": "ElevenLabs voices for auto-speak",
+    "notes": [
+      "Auto-speak can use ElevenLabs voices. Settings → Auto-speak picks the voice source, the voice, the speed, Steady or Expressive, and best quality, and shows the credits left. The Apple voice is the fallback.",
+      "Auto-tag now records when you change a chat's tag, so its picks can be checked and improved."
+    ]
+  },
+  {
+    "version": "0.5.67",
+    "date": "2026-12-11",
+    "title": "Jira releases on Ready for Release",
+    "notes": [
+      "Ready for Release shows one row per Jira fix version, with Cut to start a release branch chat and Promote to merge it into stable.",
+      "Making a Project on the phone asks whether it is a code project or a checklist.",
+      "Get started hides in phone Settings once the machine check has run."
+    ]
+  },
+  {
+    "version": "0.5.66",
+    "date": "2026-12-11",
+    "title": "Scheduled reminders named by task",
+    "notes": [
+      "The Scheduled screen names each reminder by its task first, then its chat, so they are easy to find.",
+      "On the web Today page, Cards with no chat moves under Calendar.",
+      "Long scan triage plans are no longer cut off before they run.",
+      "Reading a night build's change no longer stalls the Mac."
+    ]
+  },
+  {
+    "version": "0.5.65",
+    "date": "2026-12-11",
+    "title": "Review a scan's plan before triage",
+    "notes": [
+      "Scan triage shows a plan first: every note line, to-do and calendar event the scan will write. You can add context, and Triage does only what the plan says."
+    ]
+  },
+  {
+    "version": "0.5.64",
+    "date": "2026-12-11",
+    "title": "A tidier swipe tray",
+    "notes": [
+      "A right swipe on a chat shows three buttons at most. Fold, Distill, Kaizen and Link ticket open from More, so the row no longer slides off the card."
+    ]
+  },
+  {
+    "version": "0.5.63",
+    "date": "2026-12-11",
+    "title": "Large night-build changes open",
+    "notes": [
+      "The night-build change view no longer fails on large changes.",
+      "The web page loads faster: the terminal loads only when you open one."
+    ]
+  },
+  {
+    "version": "0.5.62",
+    "date": "2026-12-11",
+    "title": "Pick Kaizen's models",
+    "notes": [
+      "Agents for actions now has Kaizen, where you pick the model for its builds, reviews, tests and scout."
+    ]
+  },
+  {
+    "version": "0.5.61",
+    "date": "2026-12-11",
+    "title": "One-tap connectors",
+    "notes": [
+      "Add a connector shows eight one-tap service tiles. Raw MCP setup moved behind Advanced.",
+      "A new connector is added to every agent installed on the machine, not just the first. A retry skips the ones that have it, and a note says which got it and which failed.",
+      "The Google row no longer lists Gemini."
+    ]
+  },
+  {
+    "version": "0.5.60",
+    "date": "2026-12-11",
+    "title": "Send a chat to Kaizen",
+    "notes": [
+      "Tap Kaizen on a chat and it writes a brief and hands it to a Kaizen worker. Queued, building and failed sends show under Ready for Release.",
+      "A double tap no longer sends the same build twice.",
+      "Opening a folder in the folder picker is faster."
+    ]
+  },
+  {
+    "version": "0.5.59",
+    "date": "2026-12-11",
+    "title": "Cancel a ticket when you close its chat",
+    "notes": [
+      "Close now offers Close · cancel ticket. Cancelled cards leave the workflow but can be moved back.",
+      "Today lists Cards with no chat, so a card left behind by a closed chat is easy to cancel or move on.",
+      "Today has a Kaizen block: what each runner is building, the scout, the next look, today's tally and the last run.",
+      "Videos in chat replies play in a player card: YouTube, Vimeo, Internet Archive and video files.",
+      "The Sessions filter finds closed ticket chats by Jira status and fix version.",
+      "On the phone, the pad's Left, Right and Talk keys work in the New chat steps and the Close confirm."
+    ]
+  },
+  {
+    "version": "0.5.58",
+    "date": "2026-12-11",
+    "title": "Kaizen builds finish",
+    "notes": [
+      "Kaizen builds no longer fail at the commit step.",
+      "Ready for Release left the phone's section menu. It lives on Today."
+    ]
+  },
+  {
+    "version": "0.5.57",
+    "date": "2026-12-10",
+    "title": "One Kaizen, all the time",
+    "notes": [
+      "Auto-kaizen and the night swarm are now one Kaizen that runs all day. A Builds at once slider (1 to 6) sets how many it works on, and it waits when that many builds are ready for release.",
+      "Name from context names a chat after its Jira ticket when the chat is linked to one or mentions its key."
+    ]
+  },
+  {
+    "version": "0.5.56",
+    "date": "2026-12-10",
+    "title": "Pull request status on ticket chats",
+    "notes": [
+      "Jira ticket chats show a pull request badge: Needs PR, in review, approved, merged. Once the PR is approved and its checks pass, the chat runs its cleanup pass by itself."
+    ]
+  },
+  {
+    "version": "0.5.55",
+    "date": "2026-12-10",
+    "title": "Release from the chat",
+    "notes": [
+      "A chat whose landed work is waiting shows a Release button above the box. The confirm names everything that goes out with it.",
+      "The Sessions filter matches ticket, fix version, status, card lane, release and tags, in any word order, on the phone too. The tag chips are gone; A–Z stays and sorts the filtered list."
+    ]
+  },
+  {
+    "version": "0.5.54",
+    "date": "2026-12-09",
+    "title": "Fixes",
+    "notes": [
+      "Follow-ups and board updates from a chat on a Windows machine now reach HomeADE."
+    ]
+  },
+  {
+    "version": "0.5.53",
+    "date": "2026-12-09",
+    "title": "Ready for Release moves to Today",
+    "notes": [
+      "Ready for Release is now the last block on Today, with one header, the count, Release all, and one compact list. The separate screen and banner are gone.",
+      "Ticket chats are named with the key and the ticket's title, not the key alone."
+    ]
+  },
+  {
+    "version": "0.5.52",
+    "date": "2026-12-09",
+    "title": "Link a chat to its ticket",
+    "notes": [
+      "A chat not started from Tickets links to its Jira ticket by a key in its title or folder, or a title that matches the ticket. Link ticket… is in the web chat menu.",
+      "On Sessions, the chat fills the space beside the list, and model, agent and folder sit together in one New chat block.",
+      "A chat row no longer repeats the ticket key when the title already has it.",
+      "Dates on the phone always use the Gregorian calendar."
+    ]
+  },
+  {
+    "version": "0.5.51",
+    "date": "2026-12-09",
+    "title": "Settings in seven groups",
+    "notes": [
+      "Settings is grouped by area: Setup and account, Machines, Sources, Chats, Voice and keys, Agents and automation, and Look. Each has its own pages, and a search box finds any setting. Same on the phone and the web."
+    ]
+  },
+  {
+    "version": "0.5.50",
+    "date": "2026-12-08",
+    "title": "Tickets where you are the developer",
+    "notes": [
+      "Tickets can count a ticket as yours when you are its Developer, not only its assignee. The web Developer chip and filter use it."
+    ]
+  },
+  {
+    "version": "0.5.49",
+    "date": "2026-12-08",
+    "title": "Watch a release go out",
+    "notes": [
+      "A release shows its progress, turns each chat it shipped green and marks it Released. A summary of the last release stays, with a button to close the released chats.",
+      "On the board, a Done card has a green dot and a Pending Release card a hollow one.",
+      "Ready for Release names the machine it lists."
+    ]
+  },
+  {
     "version": "0.5.48",
     "date": "2026-12-08",
     "title": "A fix to the 0.5.47 release",
