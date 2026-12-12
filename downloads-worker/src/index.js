@@ -31,12 +31,16 @@ export default {
     if (manifest) {
       headers.set("cache-control", "no-cache");
       headers.set("content-type", "application/json");
-      return new Response(request.method === "HEAD" ? null : object.body, { headers });
+    } else {
+      headers.set("content-disposition", `attachment; filename="${key}"`);
+      headers.set("cache-control", "public, max-age=300");
     }
-    headers.set("content-disposition", `attachment; filename="${key}"`);
-    headers.set("cache-control", "public, max-age=300");
 
     if (!("body" in object)) return new Response(null, { status: 304, headers }); // If-None-Match etc.
+
+    if (manifest) {
+      return new Response(request.method === "HEAD" ? null : object.body, { headers });
+    }
 
     let status = 200;
     let offset = 0;
