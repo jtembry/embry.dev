@@ -4,7 +4,7 @@ import Hero from '../components/Hero.astro';
 import site from '../data/site.json';
 const ask = `mailto:${site.email}?subject=${encodeURIComponent('A phone app for my crew')}`;
 ---
-<Base title="LightScan" description="LightScan is an iPhone app for a foundation repair company. The estimator walks the house, and the phone's laser scanner draws the floor plan and a heat map of where the floor sags." image="/software/lightscan.webp">
+<Base title="LightScan" description="LightScan is an iPhone app for a foundation repair company. The estimator walks the house, and the phone's laser scanner draws the floor plan and a heat map of where the floor sags." image="/software/lightscan.jpg">
   <Hero variant="graph" seed={17} eyebrow="Custom build · iPhone" title="LightScan">
     <p class="lede">An iPhone app for a foundation repair company. The estimator walks the house, and the phone's laser scanner draws the floor plan and a heat map of where the floor sags.</p>
     <a slot="actions" class="btn btn-secondary" href={ask}>Ask about a build like this</a>
