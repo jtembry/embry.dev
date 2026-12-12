@@ -92,6 +92,12 @@ export default {
     if (req.method !== 'POST') return reply({ ok: false, error: 'POST only' }, 405);
     if (!ALLOWED.includes(origin)) return reply({ ok: false, error: 'Forbidden' }, 403);
 
+    // Origin can be faked, so also cap each IP. No binding (local dev, tests) means no cap.
+    if (env.LIMIT) {
+      const { success } = await env.LIMIT.limit({ key: req.headers.get('CF-Connecting-IP') || 'unknown' });
+      if (!success) return reply({ ok: false, error: 'Too many messages. Please wait a minute and try again.' }, 429);
+    }
+
     let form;
     try { form = await req.formData(); } catch { return reply({ ok: false, error: 'Bad form' }, 400); }
 
