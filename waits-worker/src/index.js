@@ -18,11 +18,18 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (request.method !== "GET") return new Response("Method not allowed", { status: 405, headers });
 
-    const upstream = await fetch(SOURCE, { cf: { cacheTtl: 60, cacheEverything: true } });
-    if (!upstream.ok) return new Response(JSON.stringify({ error: "upstream " + upstream.status }), { status: 502, headers });
+    // Failures are never cached, so the next request tries the feed again.
+    const fail = (error) => new Response(JSON.stringify({ error }), { status: 502, headers: { ...headers, "Cache-Control": "no-store" } });
+    let upstream;
+    try {
+      upstream = await fetch(SOURCE, { cf: { cacheTtl: 60, cacheEverything: true } });
+    } catch {
+      return fail("upstream unreachable");
+    }
+    if (!upstream.ok) return fail("upstream " + upstream.status);
     let data;
     try { data = await upstream.json(); } catch {}
-    if (!data || typeof data !== "object") return new Response(JSON.stringify({ error: "upstream not json" }), { status: 502, headers });
+    if (!data || typeof data !== "object") return fail("upstream not json");
     // Flatten to {rides: [{id, wait, open, updated}]} so the page stays small.
     const rides = [];
     for (const land of objects(data.lands)) for (const r of objects(land.rides)) rides.push(r);
