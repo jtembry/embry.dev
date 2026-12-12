@@ -2,13 +2,13 @@
 // Sends one email to the verified destination with Reply-To set to the visitor.
 // A consultation request (slotStart and slotEnd) also attaches a calendar file.
 import { EmailMessage } from 'cloudflare:email';
+import { encodeHeader, replyTo } from './address.js';
 
 const ALLOWED = ['https://embry.dev', 'https://www.embry.dev', 'http://localhost:4321', 'http://localhost:4329'];
 const FROM = 'form@embry.dev';
 const TO = 'jtembryjr@icloud.com';
 
 const oneLine = (s, max) => String(s ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
-const encodeHeader = (s) => (/^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${btoa(String.fromCharCode(...new TextEncoder().encode(s)))}?=`);
 const b64Body = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/.{76}/g, '$&\r\n');
 const icsDate = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 const icsEscape = (s) => String(s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, (ch) => `\\${ch}`);
@@ -47,7 +47,7 @@ function rawMessage({ name, email, subject, text, ics }) {
   const headers = [
     `From: ${encodeHeader('embry.dev contact form')} <${FROM}>`,
     `To: <${TO}>`,
-    `Reply-To: ${encodeHeader(name)} <${email}>`,
+    `Reply-To: ${replyTo(name, email)}`,
     `Subject: ${encodeHeader(`${subject} — ${name}`)}`,
     `Date: ${new Date().toUTCString()}`,
     `Message-ID: <${crypto.randomUUID()}@embry.dev>`,
