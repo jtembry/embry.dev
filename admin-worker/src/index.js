@@ -17,16 +17,17 @@ import { livePage, LIVE_JS, LIVE_CSP } from "./live.js";
 
 async function downloads(env) {
   const one = async (sql) => (await env.DB.prepare(sql).all()).results;
-  const [tot, w7, w30, bySource, byFile, byDay] = await Promise.all([
+  const [tot, w7, w30, bySource, byFile, byDay, byProduct] = await Promise.all([
     one("SELECT COALESCE(SUM(n),0) AS n FROM downloads"),
     one("SELECT COALESCE(SUM(n),0) AS n FROM downloads WHERE day >= date('now','-6 day')"),
     one("SELECT COALESCE(SUM(n),0) AS n FROM downloads WHERE day >= date('now','-29 day')"),
     one("SELECT source, SUM(n) AS n FROM downloads GROUP BY source ORDER BY n DESC"),
     one("SELECT file, SUM(n) AS n FROM downloads GROUP BY file ORDER BY n DESC"),
     one("SELECT day, SUM(n) AS n FROM downloads WHERE day >= date('now','-29 day') GROUP BY day"),
+    one(`SELECT CASE WHEN file LIKE '%.dmg' OR (file LIKE 'HomeADE%' AND file LIKE '%mac%') THEN 'HomeADE for Mac' WHEN file LIKE '%.exe' THEN 'HomeADE for Windows (beta)' ELSE 'Other' END AS product, SUM(n) AS n, SUM(CASE WHEN day >= date('now','-29 day') THEN n ELSE 0 END) AS last30 FROM downloads GROUP BY product ORDER BY n DESC`),
   ]);
   const days = lastDays(Object.fromEntries(byDay.map((r) => [r.day, r.n])));
-  return { total: tot[0].n, last7: w7[0].n, last30: w30[0].n, bySource, byFile, days };
+  return { total: tot[0].n, last7: w7[0].n, last30: w30[0].n, bySource, byFile, byProduct, days };
 }
 
 async function downloadsPage(env) {
@@ -39,6 +40,7 @@ async function downloadsPage(env) {
 ${cards([[num(d.total), "All time"], [num(d.last7), "Last 7 days"], [num(d.last30), "Last 30 days"]])}
 <h2>Per day, last 30 days</h2>${bars(d.days)}
 <h2>Where from</h2>${rows(d.bySource, "source")}
+<h2>By product</h2>${table(d.byProduct.map((r) => [esc(r.product), num(r.n), num(r.last30)]), ["Product", "All time", "Last 30 days"], [1, 2])}
 <h2>Which file</h2>${rows(d.byFile, "file")}
 <p class="note">Counts are completed downloads, not people or installs. "web" is the site and direct links; "brew" is Homebrew. Partial or resumed downloads and bots are not counted. No IP addresses are stored.</p>`;
 }
@@ -48,10 +50,12 @@ async function overviewPage(env) {
   const safe = (p) => p.catch(() => undefined);
   const [t, p, d] = await Promise.all([safe(traffic(env)), safe(prints(env)), safe(downloads(env))]);
   const v = (x, f) => (x ? f(x) : "–");
+  const prod = (x, name) => x.byProduct.find((r) => r.product === name)?.n ?? 0;
   return `${cards([
     [v(t, (x) => num(x.views7)), "Page views, last 7 days", "/traffic"],
     [v(p, (x) => num(x.totals.finished)), "Prints finished", "/prints"],
-    [v(d, (x) => num(x.total)), "HomeADE downloads", "/downloads"],
+    [v(d, (x) => num(prod(x, "HomeADE for Mac"))), "HomeADE for Mac downloads", "/downloads"],
+    [v(d, (x) => num(prod(x, "HomeADE for Windows (beta)"))), "HomeADE for Windows downloads", "/downloads"],
     ["Live", "Printer camera", "/live"],
     ["Map", "Private system map", "/map/"],
     ["Wiki", "Private engineering wiki", "/wiki/"],

@@ -22,4 +22,28 @@ assert.equal(api.status, 502, "stats answers 502");
 assert.match(api.headers.get("Content-Type"), /application\/json/);
 assert.equal(api.headers.get("Cache-Control"), "no-store");
 assert.deepEqual(await api.json(), { error: "D1 <down>" });
+
+// Real SQL on in-memory SQLite: the file-to-product CASE runs on real file names.
+import { DatabaseSync } from "node:sqlite";
+const sq = new DatabaseSync(":memory:");
+sq.exec("CREATE TABLE downloads (day TEXT, file TEXT, source TEXT, n INTEGER)");
+const ins = sq.prepare("INSERT INTO downloads VALUES (?, ?, ?, ?)");
+const today = new Date().toISOString().slice(0, 10);
+ins.run(today, "HomeADE-latest.dmg", "web", 4);
+ins.run("2020-01-01", "HomeBase-1.2.dmg", "brew", 3);
+ins.run(today, "HomeADE-latest-windows-x64-setup.exe", "web", 2);
+ins.run("2020-01-01", "HomeADE-mac-arm64.zip", "web", 5);
+ins.run(today, "homeade-latest.json", "web", 1);
+const env2 = { ...env, CF_API_TOKEN: "t", DB: { prepare: (sql) => ({ all: async () => ({ results: sq.prepare(sql).all().map((r) => ({ ...r })) }) }) } };
+const get2 = (path) => worker.fetch(new Request(`https://x${path}`, { headers: { "Cf-Access-Jwt-Assertion": `${h}.${p}.${sig}` } }), env2);
+const stats = await (await get2("/api/stats")).json();
+const bp = Object.fromEntries(stats.downloads.byProduct.map((r) => [r.product, r.n]));
+assert.deepEqual(bp, { "HomeADE for Mac": 12, "HomeADE for Windows (beta)": 2, Other: 1 });
+assert.equal(stats.downloads.byProduct.reduce((a, r) => a + r.n, 0), 15, "product sums equal total");
+assert.equal(stats.downloads.byProduct.find((r) => r.product === "HomeADE for Mac").last30, 4, "last 30 days leaves out old rows");
+const html = await (await get2("/downloads")).text();
+assert.match(html, /By product[\s\S]*HomeADE for Windows \(beta\)[\s\S]*Which file/);
+const ov = await (await get2("/")).text();
+assert.match(ov, /HomeADE for Mac downloads/);
+assert.match(ov, /HomeADE for Windows downloads/);
 console.log("downloads: all checks passed");
