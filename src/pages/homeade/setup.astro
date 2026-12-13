@@ -18,7 +18,7 @@ import site from '../../data/site.json';
 
       <h2 id="mac">1. Install HomeADE on your Mac</h2>
       <ol>
-        <li>Downloads are by request for now. Email <a href={`mailto:${site.email}?subject=HomeADE%20download`}>{site.email}</a> for the link, open the file, and drag HomeADE to Applications.</li>
+        <li><a href="https://downloads.embry.dev/HomeADE.dmg">Download HomeADE for Mac</a>, open the file, and drag HomeADE to Applications. Windows is in beta: <a href={`mailto:${site.email}?subject=HomeADE%20for%20Windows`}>email for it</a>.</li>
         <li>Open HomeADE. Apple has signed and notarized it, so the Mac opens it without a warning. An antenna icon appears in the menu bar. To start HomeADE each time you log in, click the icon and turn on <strong>Open at login</strong>.</li>
       </ol>
       <p>A new user sees a <strong>Get started</strong> card on the Today screen. It has four rows: <strong>Machine</strong>, <strong>Vault</strong>, <strong>Agents</strong>, and <strong>Connectors</strong>. Each row has one button that opens the screen for that job. The card counts your progress, for example "1 of 4," until all four are done or you click <strong>Hide</strong>. <strong>Settings → Get started</strong> brings it back.</p>
@@ -47,7 +47,7 @@ import site from '../../data/site.json';
       <p>Mail uses an app password, not your main one. For Gmail, make it at myaccount.google.com/apppasswords. For iCloud, go to account.apple.com, then <strong>Sign-In and Security → App-Specific Passwords</strong>. Calendar sign-in happens in the <a href="/fieldade/setup">iPhone app</a>.</p>
 
       <h2 id="windows">Windows (beta)</h2>
-      <p>The Windows beta, also by request, runs the same screens in a window and a tray icon. We have not yet tested it on a clean PC, so expect rough edges. It is not yet code-signed, so Windows warns you: click <strong>More info</strong>, then <strong>Run anyway</strong>. Then follow steps 2 to 5 above. When you click <strong>Install</strong> on an agent, HomeADE installs Node.js first, through winget.</p>
+      <p>The Windows beta, sent on request (<a href={`mailto:${site.email}?subject=HomeADE%20for%20Windows`}>email for it</a>), runs the same screens in a window and a tray icon. We have not yet tested it on a clean PC, so expect rough edges. It is not yet code-signed, so Windows warns you: click <strong>More info</strong>, then <strong>Run anyway</strong>. Then follow steps 2 to 5 above. When you click <strong>Install</strong> on an agent, HomeADE installs Node.js first, through winget.</p>
 
       <h2 id="trouble">If something goes wrong</h2>
       <ul>

@@ -5,7 +5,18 @@
 const NAME = /^[A-Za-z0-9._-]+\.(dmg|exe)$/;
 // homeade-latest.json (2026-11-29): the version file HomeADE's startup update check reads. Not counted, not cached.
 const MANIFEST = "homeade-latest.json";
+// HomeADE.dmg (2026-12-12): the fixed link on embry.dev. It redirects to the Mac build the manifest names.
+const LATEST_MAC = "HomeADE.dmg";
 const BOT = /bot|crawl|spider|slurp|preview|monitor|scan|check|facebookexternalhit/i;
+
+async function latestMac(env) {
+  const object = await env.BUCKET.get(MANIFEST);
+  const url = object && (await object.json().catch(() => null))?.mac?.url;
+  if (typeof url !== "string" || !url.startsWith("https://downloads.embry.dev/") || !url.endsWith(".dmg")) {
+    return new Response("Not found", { status: 404 });
+  }
+  return new Response(null, { status: 302, headers: { location: url, "cache-control": "no-cache" } });
+}
 
 export default {
   async fetch(request, env, ctx) {
@@ -18,6 +29,8 @@ export default {
     } catch {
       return new Response("Not found", { status: 404 }); // bad % escape
     }
+    if (key === LATEST_MAC) return latestMac(env); // not counted; the versioned file it points to is
+
     const manifest = key === MANIFEST;
     if (!manifest && !NAME.test(key)) return new Response("Not found", { status: 404 });
 
