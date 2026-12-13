@@ -16,10 +16,10 @@ const ask = `mailto:${site.email}?subject=${encodeURIComponent(`Question about: 
       <p class="eyebrow"><a href="/shop">3D shop</a> · {site.location}</p>
       <div class="product">
         <div class="product-media">
-          <a href={p.image}><img src={p.image} alt={p.alt} decoding="async" /></a>
+          <a href={p.image}><img src={p.image} alt={p.alt} width={p.width} height={p.height} decoding="async" /></a>
           {p.more && (
             <div class="print-thumbs">
-              {p.more.map(([src, alt]) => <a href={src} aria-label={`Open ${alt}`}><img src={src} alt={alt} loading="lazy" decoding="async" /></a>)}
+              {p.more.map(([src, alt, width, height]) => <a href={src} aria-label={`Open ${alt}`}><img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" /></a>)}
             </div>
           )}
         </div>
@@ -34,7 +34,7 @@ const ask = `mailto:${site.email}?subject=${encodeURIComponent(`Question about: 
       </div>
       <h2>Also in the shop</h2>
       <ul class="product-others">
-        {others.map((o) => <li><a href={`/shop/${o.slug}`}><img src={o.image} alt="" loading="lazy" decoding="async" /><span>{o.title}</span></a></li>)}
+        {others.map((o) => <li><a href={`/shop/${o.slug}`}><img src={o.image} alt="" width={o.width} height={o.height} loading="lazy" decoding="async" /><span>{o.title}</span></a></li>)}
       </ul>
     </div>
   </section>

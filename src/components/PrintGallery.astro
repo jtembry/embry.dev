@@ -3,6 +3,7 @@
 // No grams or print time on public pages (JT, 2026-11-08); the prints DB on brainpi keeps them.
 // The shop page passes featuredOnly. The archive lists every entry.
 import { getCollection } from 'astro:content';
+import { imageSize } from '../lib/imageSize.js';
 const { featuredOnly = false } = Astro.props;
 const prints = (await getCollection('prints'))
   .filter((p) => !featuredOnly || p.data.featured)
@@ -22,12 +23,12 @@ const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'shor
       {prints.map((p) => (
         <article class="print card" class:list={{ featured: p.data.featured }}>
           <a class="print-media" href={p.data.video ?? p.data.image} aria-label={`Open ${p.data.title}`}>
-            <img src={p.data.image} alt={p.data.title} loading="lazy" decoding="async" />
+            <img src={p.data.image} alt={p.data.title} {...imageSize(p.data.image)} loading="lazy" decoding="async" />
             {p.data.video && <span class="print-play" aria-hidden="true">▶ timelapse</span>}
           </a>
           {p.data.moreImages.length > 0 && (
             <div class="print-thumbs">
-              {p.data.moreImages.map((m) => <a href={m.src} aria-label={`Open ${m.alt}`}><img src={m.src} alt={m.alt} loading="lazy" decoding="async" /></a>)}
+              {p.data.moreImages.map((m) => <a href={m.src} aria-label={`Open ${m.alt}`}><img src={m.src} alt={m.alt} {...imageSize(m.src)} loading="lazy" decoding="async" /></a>)}
             </div>
           )}
           <div class="print-body">
