@@ -1,5 +1,5 @@
 // Site traffic from Cloudflare Web Analytics (the beacon in Base.astro), read through the GraphQL API.
-// Live on every page load with the CF_API_TOKEN secret (account token, Account Analytics Read, no expiry, made 2026-11-20).
+// Cached 5 minutes (Workers Cache API), fetched with the CF_API_TOKEN secret (account token, Account Analytics Read, no expiry, made 2026-11-20).
 // Cloudflare samples page views, so small counts come in steps of 10.
 import { esc, num, cards, table, bars, lastDays, failed } from "./layout.js";
 
@@ -35,7 +35,18 @@ export async function fetchTraffic(token, accountId, siteTag) {
   };
 }
 
-export const traffic = (env) => (env.CF_API_TOKEN ? fetchTraffic(env.CF_API_TOKEN, env.CF_ACCOUNT_ID, env.CF_SITE_TAG) : null);
+// The key is only a cache name: a request for that URL still goes through the Access check in index.js and gets a 404.
+const CACHE_KEY = "https://admin.embry.dev/__cache/traffic";
+
+export async function traffic(env) {
+  if (!env.CF_API_TOKEN) return null;
+  const cache = globalThis.caches?.default; // absent under plain node
+  const hit = await cache?.match(CACHE_KEY);
+  if (hit) return hit.json();
+  const t = await fetchTraffic(env.CF_API_TOKEN, env.CF_ACCOUNT_ID, env.CF_SITE_TAG); // throws on error, so errors are never stored
+  await cache?.put(CACHE_KEY, Response.json(t, { headers: { "Cache-Control": "max-age=300" } }));
+  return t;
+}
 
 export async function trafficPage(env) {
   let t;
