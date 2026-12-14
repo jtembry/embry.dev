@@ -26,7 +26,7 @@
     "date": "2026-12-13",
     "title": "Filing choices are counted",
     "notes": [
-      "When you approve or change where an Ingest item goes, HomeADE records it, so it can tell how often the model picked wrong."
+      "HomeADE records when you change an Ingest filing choice."
     ]
   },
   {
