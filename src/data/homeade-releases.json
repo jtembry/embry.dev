@@ -1,5 +1,93 @@
 [
   {
+    "version": "0.5.86",
+    "date": "2026-12-12",
+    "title": "A live waveform for Sage",
+    "notes": [
+      "A small green waveform shows by the Sage entry while the wake mic or a recording is live.",
+      "Project pages open faster."
+    ]
+  },
+  {
+    "version": "0.5.85",
+    "date": "2026-12-12",
+    "title": "Boards side by side",
+    "notes": [
+      "Project boards are now a kanban. On the web the board opens in the right pane and you drag cards between lanes; on the phone you swipe one lane at a time.",
+      "Sage opens on a visualizer that moves with the voices, with a button to switch to the transcript. A new screen sets what Sage and your agents may read and change.",
+      "HomeADE warns you before a new chat when that agent has hit its limit, and can check daily for agent updates without installing them.",
+      "Kaizen's settings moved to the Kaizen screen. A failed review now moves on to another model, and shipped work moves its card to Done."
+    ]
+  },
+  {
+    "version": "0.5.84",
+    "date": "2026-12-12",
+    "title": "Same as 0.5.81",
+    "notes": [
+      "No changes you will see. Only the version number moved."
+    ]
+  },
+  {
+    "version": "0.5.83",
+    "date": "2026-12-12",
+    "title": "Same as 0.5.81",
+    "notes": [
+      "No changes you will see. Only the version number moved."
+    ]
+  },
+  {
+    "version": "0.5.82",
+    "date": "2026-12-12",
+    "title": "Same as 0.5.81",
+    "notes": [
+      "No changes you will see. Only the version number moved."
+    ]
+  },
+  {
+    "version": "0.5.81",
+    "date": "2026-12-12",
+    "title": "Permissions for Sage and agents",
+    "notes": [
+      "Sage and your own agents now follow one set of permission rules, and a change to an agent's own permissions always asks you first.",
+      "A new agent starts with read-only access to the vault."
+    ]
+  },
+  {
+    "version": "0.5.80",
+    "date": "2026-12-12",
+    "title": "Same as 0.5.78",
+    "notes": [
+      "No changes you will see. Only the version number moved."
+    ]
+  },
+  {
+    "version": "0.5.79",
+    "date": "2026-12-12",
+    "title": "Same as 0.5.78",
+    "notes": [
+      "No changes you will see. Only the version number moved."
+    ]
+  },
+  {
+    "version": "0.5.78",
+    "date": "2026-12-12",
+    "title": "Kaizen gets its own screen",
+    "notes": [
+      "Kaizen and Ready for Release moved off Today to a new Kaizen screen.",
+      "Sage can now edit your Projects, Areas, MOCs and Concepts.",
+      "Harness moved into Settings."
+    ]
+  },
+  {
+    "version": "0.5.77",
+    "date": "2026-12-12",
+    "title": "Sage hears you",
+    "notes": [
+      "Fixed the wake word: the mic reader dropped most of the sound, so Sage never heard its name.",
+      "The Sage tab now shows whether it is listening, and if not, why."
+    ]
+  },
+  {
     "version": "0.5.76",
     "date": "2026-12-12",
     "title": "Chats as their own terminal",
