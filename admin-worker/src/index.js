@@ -4,6 +4,7 @@
 // GET /prints      print stats from the brainpi database       prints.js
 // GET /downloads   HomeADE installer links + download counts (D1, downloads-worker). The public site has no download
 //                  links since 2026-11-24 (JT: "turn off the public facing download links ... but allow it in admin").
+// GET /beta        FieldADE beta sign-ups (D1, contact-worker)           beta.js
 // GET /live        the printer camera (live.embry.dev)                live.js
 // GET /api/stats   download numbers as JSON
 // GET /map/        the private LikeC4 system map (static files from map-dist/map, built by build-assets.sh)
@@ -13,6 +14,7 @@ import { verifyAccess } from "./access.js";
 import { esc, num, cards, table, bars, lastDays, failed, shell } from "./layout.js";
 import { traffic, trafficPage } from "./traffic.js";
 import { prints, printsPage } from "./prints.js";
+import { beta, betaPage } from "./beta.js";
 import { livePage, LIVE_JS, LIVE_CSP } from "./live.js";
 
 async function downloads(env) {
@@ -48,7 +50,7 @@ ${cards([[num(d.total), "All time"], [num(d.last7), "Last 7 days"], [num(d.last3
 // Each source loads on its own; one that fails or is not connected shows a dash, not an error page.
 async function overviewPage(env) {
   const safe = (p) => p.catch(() => undefined);
-  const [t, p, d] = await Promise.all([safe(traffic(env)), safe(prints(env)), safe(downloads(env))]);
+  const [t, p, d, b] = await Promise.all([safe(traffic(env)), safe(prints(env)), safe(downloads(env)), safe(beta(env))]);
   const v = (x, f) => (x ? f(x) : "–");
   const prod = (x, name) => x.byProduct.find((r) => r.product === name)?.n ?? 0;
   return `${cards([
@@ -56,6 +58,7 @@ async function overviewPage(env) {
     [v(p, (x) => num(x.totals.finished)), "Prints finished", "/prints"],
     [v(d, (x) => num(prod(x, "HomeADE for Mac"))), "HomeADE for Mac downloads", "/downloads"],
     [v(d, (x) => num(prod(x, "HomeADE for Windows (beta)"))), "HomeADE for Windows downloads", "/downloads"],
+    [v(b, (x) => num(x.length)), "FieldADE beta sign-ups", "/beta"],
     ["Live", "Printer camera", "/live"],
     ["Map", "Private system map", "/map/"],
     ["Wiki", "Private engineering wiki", "/wiki/"],
@@ -63,7 +66,7 @@ async function overviewPage(env) {
 <p class="note">A dash means that source did not answer. Open the card for details.</p>`;
 }
 
-const PAGES = { "/": ["Overview", overviewPage], "/traffic": ["Traffic", trafficPage], "/prints": ["Prints", printsPage], "/downloads": ["Downloads", downloadsPage], "/live": ["Live", livePage] };
+const PAGES = { "/": ["Overview", overviewPage], "/traffic": ["Traffic", trafficPage], "/prints": ["Prints", printsPage], "/downloads": ["Downloads", downloadsPage], "/beta": ["Beta", betaPage], "/live": ["Live", livePage] };
 
 export default {
   async fetch(request, env) {
