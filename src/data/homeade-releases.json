@@ -8,6 +8,22 @@
     ]
   },
   {
+    "version": "0.5.97",
+    "date": "2026-12-14",
+    "title": "Sage knows which machines are online",
+    "notes": [
+      "Ask Sage whether a machine is online, such as \"is my MacBook online\", and it answers from the relay without waking that machine."
+    ]
+  },
+  {
+    "version": "0.5.96",
+    "date": "2026-12-14",
+    "title": "Filing counts in one read",
+    "notes": [
+      "The Models page gets all three filing counts in one request instead of three."
+    ]
+  },
+  {
     "version": "0.5.95",
     "date": "2026-12-14",
     "title": "Sage settings, memory, and speed",
