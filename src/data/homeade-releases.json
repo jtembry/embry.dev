@@ -1,5 +1,89 @@
 [
   {
+    "version": "0.5.95",
+    "date": "2026-12-14",
+    "title": "Sage settings, memory, and speed",
+    "notes": [
+      "Settings has a new Sage group. Pick the chat model, the call model, and the call voice there, next to the speak and voice settings.",
+      "Sage now folds older talk into a running summary, so it remembers more of what you told it. The full log stays.",
+      "Sage answers sooner.",
+      "A new ElevenLabs usage page shows characters used and left, the reset day, and your plan. When credits run out, HomeADE says so before it uses the device voice.",
+      "When you fold one chat into another and only the last reply could be carried over, the preview now says so.",
+      "The Models page shows how often you changed where an Ingest item was filed, and it loads faster.",
+      "The DOS look is gone. The web page and HomeADE now always use the Professional look."
+    ]
+  },
+  {
+    "version": "0.5.94",
+    "date": "2026-12-13",
+    "title": "A steadier Claude sign-in check",
+    "notes": [
+      "The check for whether Claude is signed in now reads the answer correctly when extra text comes with it."
+    ]
+  },
+  {
+    "version": "0.5.93",
+    "date": "2026-12-13",
+    "title": "Filing choices are counted",
+    "notes": [
+      "HomeADE records when you change an Ingest filing choice."
+    ]
+  },
+  {
+    "version": "0.5.92",
+    "date": "2026-12-13",
+    "title": "Sage has its own voice",
+    "notes": [
+      "Sage now has its own speak switch and voice, apart from your other chats. Turning one on no longer turns on the other."
+    ]
+  },
+  {
+    "version": "0.5.91",
+    "date": "2026-12-13",
+    "title": "Same as 0.5.90",
+    "notes": [
+      "No changes you will see. Only the version number moved."
+    ]
+  },
+  {
+    "version": "0.5.90",
+    "date": "2026-12-13",
+    "title": "Replies speak where you asked",
+    "notes": [
+      "A reply is now read aloud only on the device that sent the message. Your laptop no longer reads out answers to messages from your phone."
+    ]
+  },
+  {
+    "version": "0.5.89",
+    "date": "2026-12-13",
+    "title": "Retry a failed build",
+    "notes": [
+      "A Kaizen build that failed to send now has a Retry button on the Ready for Release row.",
+      "The Models page shows how often you overrode what a model decided on its own.",
+      "Sage’s visualizer has a new look: a whiter, smaller picture with a green rim.",
+      "Jira tickets now load when extra text comes with the reply."
+    ]
+  },
+  {
+    "version": "0.5.88",
+    "date": "2026-12-13",
+    "title": "A better default voice for Sage",
+    "notes": [
+      "Sage now speaks with an ElevenLabs voice unless you pick the Apple one.",
+      "The wake word no longer switches to a nearby iPhone or iPad microphone when the mic is set to Auto."
+    ]
+  },
+  {
+    "version": "0.5.87",
+    "date": "2026-12-13",
+    "title": "Smoother Terminal window",
+    "notes": [
+      "Opening a chat in its own Terminal window no longer freezes the Mac server while it opens.",
+      "Email reply drafts no longer fail when the model adds text around the draft.",
+      "HomeADE now records when you close a chat it judged unfinished, to measure how well it judges."
+    ]
+  },
+  {
     "version": "0.5.86",
     "date": "2026-12-12",
     "title": "A live waveform for Sage",
