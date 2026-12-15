@@ -1,0 +1,92 @@
+---
+// The FieldADE landing page (Marketing card MAR-1): the demo video, three screenshots, one sentence, and the
+// TestFlight sign-up. The form posts to contact-worker /beta, which saves the address in D1; admin.embry.dev/beta lists them.
+// The video shows once public/fieldade/demo.mp4 exists (poster: demo.jpg, optional); until then the page leads with the shots.
+import { existsSync } from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+const hasVideo = existsSync('public/fieldade/demo.mp4');
+const hasPoster = existsSync('public/fieldade/demo.jpg');
+const shots = [
+  ['/work/fieldade', 'A Claude chat on the iPhone with a card asking to allow or deny a file edit'],
+  ['/map/triage', 'Filing an email under a project: the plan, then one tap to confirm'],
+  ['/map/today', 'Today: what is due, with the new to-do from that email'],
+];
+---
+<Base title="FieldADE beta" description="Run Claude and Grok on your Mac and control them from your iPhone. Join the TestFlight beta." image="/work/fieldade.png">
+  <section class="section beta">
+    <div class="wrap">
+      <p class="eyebrow">FieldADE · TestFlight beta</p>
+      <h1>Run Claude and Grok on your Mac and control them from your iPhone.</h1>
+
+      {hasVideo && (
+        <video class="demo" src="/fieldade/demo.mp4" poster={hasPoster ? '/fieldade/demo.jpg' : undefined} controls playsinline preload="metadata"></video>
+      )}
+
+      <div class="shots">
+        {shots.map(([src, alt]) => (
+          <>
+            <img class="shot look-pro-only" src={`${src}.png`} alt={alt} width="460" height="1000" loading="lazy" />
+            <img class="shot look-dos-only" src={`${src}-dos.png`} alt={alt} width="460" height="1000" loading="lazy" />
+          </>
+        ))}
+      </div>
+
+      <form class="beta-form" method="post" action={`${site.contactEndpoint}/beta`}>
+        <label for="beta-email">Get a TestFlight invite when the beta opens</label>
+        <div class="beta-row">
+          <input id="beta-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com" />
+          <button class="btn btn-primary" type="submit">Join the beta</button>
+        </div>
+        <label class="beta-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <input type="hidden" name="source" value="fieldade-beta" />
+        <p class="beta-status" role="status" aria-live="polite"></p>
+        <p class="fine">One email for the invite, and a note at launch. No other mail.</p>
+      </form>
+
+      <p class="fine more"><a href="/fieldade">More about FieldADE</a> · <a href="/fieldade/privacy">Privacy policy</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.beta-form');
+  const status = form?.querySelector<HTMLElement>('.beta-status');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button')!;
+    button.disabled = true;
+    status!.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.error || 'Could not save that. Please try again.');
+      form.reset();
+      status!.textContent = "You're on the list. I'll email the TestFlight invite when the beta opens.";
+    } catch (err) {
+      status!.textContent = err instanceof Error && err.message !== 'Failed to fetch' ? err.message : 'Could not reach the server. Please try again.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .beta { padding-top: 7rem; text-align: center; }
+  .beta p { margin-inline: auto; }
+  .beta h1 { max-width: 22ch; margin: .25rem auto 2rem; }
+  .demo { display: block; width: 100%; max-width: 720px; margin: 0 auto 2rem; border-radius: 12px; border: 1px solid var(--line); background: #000; }
+  .shots { display: flex; justify-content: center; gap: .75rem; margin: 0 auto 2.5rem; max-width: 720px; }
+  .shot { display: block; flex: 1 1 0; min-width: 0; max-width: 220px; height: auto; border-radius: 22px; border: 1px solid var(--line); }
+  .beta-form { max-width: 480px; margin: 0 auto; display: grid; gap: .6rem; }
+  .beta-form label { font-weight: 600; }
+  .beta-row { display: flex; gap: .5rem; }
+  .beta-row input { flex: 1; min-width: 0; font: inherit; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  .beta-row input:focus { outline: 2px solid var(--accent-bright); outline-offset: 1px; border-color: transparent; }
+  :global(html[data-look="dos"]) .beta-row input { background: #000; color: var(--phosphor); }
+  .beta-hp { position: absolute; left: -9999px; }
+  .beta-status { min-height: 1.5em; margin: 0; }
+  .fine { font-size: .85rem; color: var(--muted); margin: 0; }
+  .more { margin-top: 2rem; }
+  @media (max-width: 520px) { .beta-row { flex-direction: column; } }
+</style>

@@ -1,6 +1,8 @@
 // POST name, email, message (+ optional subject) from the embry.dev contact form.
 // Sends one email to the verified destination with Reply-To set to the visitor.
 // A consultation request (slotStart and slotEnd) also attaches a calendar file.
+// POST /beta with email: the FieldADE TestFlight sign-up on /fieldade/beta. Saves the address in D1
+// (table beta_signups, schema.sql) and emails one line to JT. admin.embry.dev/beta lists them.
 import { EmailMessage } from 'cloudflare:email';
 import { encodeHeader, replyTo } from './address.js';
 
@@ -77,6 +79,31 @@ function rawMessage({ name, email, subject, text, ics }) {
   ].join('\r\n');
 }
 
+const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+
+// One row per address. A second sign-up with the same address changes nothing and still says yes,
+// so the page never tells a visitor whether someone else's address is already on the list.
+async function betaSignup(form, env, reply) {
+  const email = oneLine(form.get('email'), 200).toLowerCase();
+  if (!EMAIL_RE.test(email)) return reply({ ok: false, error: 'Please enter a valid email.' }, 400);
+  const source = oneLine(form.get('source'), 60) || 'fieldade-beta';
+  let added = 0;
+  try {
+    const r = await env.DB.prepare('INSERT OR IGNORE INTO beta_signups (email, source, created) VALUES (?, ?, ?)')
+      .bind(email, source, new Date().toISOString().slice(0, 16).replace('T', ' ')).run();
+    added = r?.meta?.changes ?? 0;
+  } catch (e) {
+    console.error('beta insert failed', e?.message);
+    return reply({ ok: false, error: 'Could not save that right now. Please try again later.' }, 502);
+  }
+  if (added && env.MAIL) {
+    const text = `${email} joined the FieldADE beta list (${source}).\nAll sign-ups: https://admin.embry.dev/beta\n`;
+    const raw = rawMessage({ name: email, email, subject: 'FieldADE beta sign-up', text });
+    try { await env.MAIL.send(new EmailMessage(FROM, TO, raw)); } catch (e) { console.error('beta mail failed', e?.message); }
+  }
+  return reply({ ok: true });
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') ?? '';
@@ -104,11 +131,13 @@ export default {
     // Honeypot: real visitors never see this field. Pretend success so bots move on.
     if (form.get('website')) return reply({ ok: true });
 
+    if (new URL(req.url).pathname === '/beta') return betaSignup(form, env, reply);
+
     const name = oneLine(form.get('name'), 120);
     const email = oneLine(form.get('email'), 200);
     const subject = oneLine(form.get('subject'), 150) || 'Project inquiry';
     const message = String(form.get('message') ?? '').trim().slice(0, 10000);
-    if (!name || !message || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
+    if (!name || !message || !EMAIL_RE.test(email)) {
       return reply({ ok: false, error: 'Please fill in your name, a valid email, and a message.' }, 400);
     }
 
