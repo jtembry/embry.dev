@@ -1,5 +1,24 @@
 [
   {
+    "version": "0.5.107",
+    "date": "2026-12-15",
+    "title": "Night ideas and merges stay apart",
+    "notes": [
+      "Each idea the night scout finds now gets its own id. Two ideas with similar titles are no longer taken for one.",
+      "Night work now brings in the newest code before it merges. When a merge fails, it names the files that conflict."
+    ]
+  },
+  {
+    "version": "0.5.106",
+    "date": "2026-12-15",
+    "title": "Night builds no longer freeze HomeADE",
+    "notes": [
+      "HomeADE on the Mac keeps answering while a night build of embry.dev is pushed.",
+      "Folder pickers refuse private folders wherever they sit and however the name is capitalized.",
+      "The Sage dome picture sent to the web page is a smaller file."
+    ]
+  },
+  {
     "version": "0.5.98",
     "date": "2026-12-14",
     "title": "Kaizen keeps working near the weekly limit",
