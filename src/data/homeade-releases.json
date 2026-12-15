@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.5.98",
+    "date": "2026-12-14",
+    "title": "Kaizen keeps working near the weekly limit",
+    "notes": [
+      "Kaizen no longer stops when Claude warns that the week is nearly used up. It stops only when Claude actually blocks a request."
+    ]
+  },
+  {
     "version": "0.5.95",
     "date": "2026-12-14",
     "title": "Sage settings, memory, and speed",
