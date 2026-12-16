@@ -1,53 +1,41 @@
-// The planner sync worker against a small in-memory stand-in for D1.
+// The planner sync worker against a small in-memory stand-in for D1 (node:sqlite, built into Node).
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 import worker from "../src/index.js";
 
-// Fake env.DB: keeps rides and trips in maps, records every call, and applies the worker's own statements.
+// Fake env.DB: D1's prepare/bind/run/all/first/batch over an in-memory SQLite with the real schema, so the
+// worker's own SQL runs (the row cap lives in that SQL). Every call is recorded in db.calls.
 function fakeDB(seed = {}) {
-  const rides = new Map();   // "trip|id" -> {trip,id,pri,pt,done,dt}
-  const trips = new Map();
-  for (const [trip, ids] of Object.entries(seed)) {
-    for (const id of ids) rides.set(`${trip}|${id}`, { trip, id, pri: null, pt: 0, done: null, dt: 0 });
-  }
+  const sql = new DatabaseSync(":memory:");
+  sql.exec(readFileSync(new URL("../schema.sql", import.meta.url), "utf8"));
+  const put = sql.prepare("INSERT INTO rides (trip,id) VALUES (?,?)");
+  for (const [trip, ids] of Object.entries(seed)) for (const id of ids) put.run(trip, id);
   const calls = [];
-  const rowsOf = (trip) => [...rides.values()].filter((r) => r.trip === trip);
-  const apply = (sql, a) => {
-    if (sql.startsWith("INSERT INTO rides")) {
-      const [trip, id, value, t] = a, key = `${trip}|${id}`;
-      const [field, stamp] = sql.includes("(trip,id,pri,pt)") ? ["pri", "pt"] : ["done", "dt"];
-      const row = rides.get(key);
-      if (!row) rides.set(key, { trip, id, pri: null, pt: 0, done: null, dt: 0, [field]: value, [stamp]: t });
-      else if (t > row[stamp]) { row[field] = value; row[stamp] = t; }
-    } else if (sql.startsWith("INSERT INTO trips")) {
-      const [trip, meta, mt] = a, row = trips.get(trip);
-      if (!row || mt > row.mt) trips.set(trip, { meta, mt });
-    } else throw new Error("fake DB: unknown write: " + sql);
-  };
-  const db = {
-    calls, rides, trips,
-    prepare(sql) {
+  const count = () => sql.prepare("SELECT COUNT(*) AS n FROM rides").get().n;
+  const has = (trip, id) => !!sql.prepare("SELECT 1 FROM rides WHERE trip=? AND id=?").get(trip, id);
+  return {
+    calls, count, has,
+    prepare(text) {
+      calls.push({ op: "prepare", sql: text });
       const stmt = {
-        sql, args: [],
-        bind(...args) { stmt.args = args; calls.push({ op: "bind", sql, args }); return stmt; },
-        async run() { calls.push({ op: "run", sql }); apply(sql, stmt.args); return { success: true }; },
-        async all() {
-          calls.push({ op: "all", sql });
-          if (!/^SELECT .* FROM rides WHERE trip=\?1$/.test(sql)) throw new Error("fake DB: unknown read: " + sql);
-          return { results: rowsOf(stmt.args[0]).map((r) => ({ ...r })) };
-        },
-        async first() {
-          calls.push({ op: "first", sql });
-          if (sql.startsWith("SELECT COUNT(*)")) return { n: rowsOf(stmt.args[0]).length };
-          return trips.get(stmt.args[0]) || null;
-        },
+        sql: text, args: [],
+        bind(...args) { stmt.args = args; calls.push({ op: "bind", sql: text, args }); return stmt; },
+        async run() { calls.push({ op: "run", sql: text }); sql.prepare(text).run(...stmt.args); return { success: true }; },
+        async all() { calls.push({ op: "all", sql: text }); return { results: sql.prepare(text).all(...stmt.args).map((r) => ({ ...r })) }; },
+        async first() { calls.push({ op: "first", sql: text }); const r = sql.prepare(text).get(...stmt.args); return r ? { ...r } : null; },
       };
-      calls.push({ op: "prepare", sql });
       return stmt;
     },
-    async batch(stmts) { calls.push({ op: "batch", n: stmts.length }); for (const s of stmts) apply(s.sql, s.args); return []; },
+    // Like D1: the whole batch is one transaction.
+    async batch(stmts) {
+      calls.push({ op: "batch", n: stmts.length });
+      sql.exec("BEGIN");
+      try { for (const s of stmts) sql.prepare(s.sql).run(...s.args); sql.exec("COMMIT"); } catch (e) { sql.exec("ROLLBACK"); throw e; }
+      return [];
+    },
   };
-  return db;
 }
 
 const TRIP = "test-trip-1";
@@ -79,13 +67,13 @@ test("an id over the limit is ignored", async () => {
   });
   assert.equal(status, 200);
   assert.deepEqual(Object.keys(json.rides), ["100000"]);
-  assert.equal(db.rides.size, 1);
+  assert.equal(db.count(), 1);
 });
 
 test("only bad ids: nothing is written", async () => {
   const db = fakeDB();
   await post(db, { changes: [{ id: 100001, field: "pri", value: "must", t: 5 }, { id: 7, field: "pri", value: "bogus", t: 5 }] });
-  assert.equal(db.rides.size, 0);
+  assert.equal(db.count(), 0);
   assert.equal(db.calls.filter((c) => c.op === "batch").length, 0);
 });
 
@@ -94,7 +82,7 @@ test("a trip at 500 rows takes no new id but still updates one it has", async ()
   const { json } = await post(db, {
     changes: [{ id: 501, field: "pri", value: "must", t: 5 }, { id: 502, field: "done", value: 1, t: 5 }, { id: 3, field: "pri", value: "das", t: 5 }, { id: 3, field: "done", value: 1, t: 6 }],
   });
-  assert.equal(db.rides.size, 500);
+  assert.equal(db.count(), 500);
   assert.equal(json.rides["501"], undefined);
   assert.equal(json.rides["502"], undefined);
   assert.deepEqual(json.rides["3"], { pri: "das", pt: 5, done: 1, dt: 6 });
@@ -103,8 +91,16 @@ test("a trip at 500 rows takes no new id but still updates one it has", async ()
 test("one request cannot carry a trip past 500 rows", async () => {
   const db = fakeDB({ [TRIP]: range(498) });
   await post(db, { changes: range(10, 1000).map((id) => ({ id, field: "pri", value: "opt", t: 5 })) });
-  assert.equal(db.rides.size, 500);
-  assert.ok(db.rides.has(`${TRIP}|1000`) && db.rides.has(`${TRIP}|1001`) && !db.rides.has(`${TRIP}|1002`));
+  assert.equal(db.count(), 500);
+  assert.ok(db.has(TRIP, 1000) && db.has(TRIP, 1001) && !db.has(TRIP, 1002));
+});
+
+test("requests that arrive together cannot pass 500 rows between them", async () => {
+  const db = fakeDB({ [TRIP]: range(498) });
+  const send = (from) => post(db, { changes: range(5, from).map((id) => ({ id, field: "done", value: 1, t: 5 })) });
+  await Promise.all([send(2000), send(3000), send(4000)]);
+  assert.equal(db.count(), 500);
+  assert.ok(!db.calls.some((c) => c.op === "all" && c.sql.startsWith("SELECT id FROM")), "no read-then-write check");
 });
 
 test("another trip's rows do not count against this one", async () => {
