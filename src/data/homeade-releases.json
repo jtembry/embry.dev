@@ -2,7 +2,7 @@
   {
     "version": "0.5.115",
     "date": "2026-12-16",
-    "title": "Night builds push again when GitHub says no",
+    "title": "Night builds retry a refused push to embry.dev",
     "notes": [
       "Night builds: when GitHub refuses a night build's push to embry.dev because another push got there first, the night build pulls with rebase and pushes once more."
     ]
@@ -10,10 +10,10 @@
   {
     "version": "0.5.114",
     "date": "2026-12-16",
-    "title": "Vault repair leaves checklist projects alone",
+    "title": "Vault repair no longer adds a board",
     "notes": [
-      "Vault repair: when it gives a project a missing roll-up note, it no longer adds a board to that project. A repaired project stays a checklist.",
-      "The agent guide is split into smaller files."
+      "Vault repair: when the repair gives a project a roll-up note, it no longer adds a board file to that project.",
+      "Agent guide: more of its notes moved into smaller files by area. Nothing in the apps changes."
     ]
   },
   {
