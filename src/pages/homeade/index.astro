@@ -6,10 +6,10 @@ import releases from '../../data/homeade-releases.json';
 import site from '../../data/site.json';
 const latest = releases[0];
 ---
-<Base title="HomeADE" description="Project manager and memory for Claude, Codex, and Grok on your computer. Your markdown vault is their memory, with Kanban boards, Jira, and agents that work overnight." image="/work/homebase.png">
+<Base title="HomeADE" description="Run Claude, Codex, and Grok on your computer and manage the coding work in one app. Your markdown vault is their memory, with Kanban boards, Jira, and agents that work overnight." image="/work/homebase.png">
   <Hero variant="graph" seed={13} eyebrow="Agentic development environment" title="HomeADE">
-    <p class="lede">HomeADE is a project manager and a memory for your AI agents, in one app on your computer. Every project is a folder of plain notes. Every chat on that project reads the notes first, so you stop explaining it again. The same screen lists each chat, what is due, and which model is working. Each project has a board, and the work keeps moving while you sleep. Claude, Codex, and Grok do the writing. Your notes stay in a folder you own.</p>
-    <p class="tagline">Plan the work. Keep the record. Let the agents read it.</p>
+    <p class="lede">Run Claude, Codex, and Grok on your computer and manage the coding work in one app. HomeADE is the desktop half of <a href="/fieldade">FieldADE</a>. Your markdown vault is the agents' memory, each project has a board, and the work keeps moving while you sleep.</p>
+    <p class="tagline">Plan the work in markdown. Let the agents read it.</p>
     <Fragment slot="actions">
       <a class="btn btn-secondary" href="/homeade/setup">Setup guide</a>
       <a class="btn btn-secondary" href="https://wiki.embry.dev/homeade/">Wiki</a>
@@ -27,18 +27,18 @@ const latest = releases[0];
       <p class="fine">Version {latest.version} for Mac (macOS 14 or later) and Windows (Windows 10 or later, beta, <a href="/homeade/setup#windows">unsigned</a>) &middot; <a href="/homeade/setup">Setup guide</a></p>
 
       <h2>How it works</h2>
-      <p>Something comes in: a mail, a text, a scan, a note you paste, a loose file. HomeADE proposes where it belongs. You confirm. It becomes a plain note under a project or an area. The next chat on that project reads the note before it answers. That is the whole loop. The rest of this page is detail.</p>
+      <p>You write the plan for a project in a markdown note: the brief, the open items, the decisions. You open a chat on that project, and the agent reads the note before it touches the repo. When it finishes, it writes back what it decided. The next chat starts from there. That is the whole loop. The rest of this page is detail.</p>
 
       <h2>Who it is for</h2>
-      <p>You run more than one project through Claude, Codex, or Grok: software, clients, a job, or a household. Each new chat forgets what the last one learned, and the work stops when you leave the desk. HomeADE fixes both.</p>
+      <p>You write software with Claude Code, Codex, or Grok, and you run more than one project at a time. Each new chat forgets what the last one learned, and the work stops when you leave the desk. HomeADE fixes both.</p>
 
       <h2>A second brain the agents keep</h2>
       <p>Andrej Karpathy's <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" rel="noopener">LLM Wiki</a> describes a folder of linked markdown notes that the model writes and keeps current, so knowledge builds up instead of being found again in every chat. HomeADE works from the same idea. Point it at an Obsidian vault or any folder of markdown.</p>
-      <p>A project is a folder of notes about one piece of work. An area is the same for something ongoing: a client, a house, a team. The project note holds the brief, the open items, and the decisions, so it is the plan and the agent's memory at once. An agent reads it before it starts and writes back what it decided. You do not paste the brief again.</p>
-      <p>Every mail you file, every scan, and every decision becomes part of what the next chat knows. On day one the agent asks you questions. A few months in, it already has the answers, because you filed them once. You own the files, and you can read every word the agent relies on. Closed chats stay searchable too, with their titles, tags, and models.</p>
+      <p>A project is a folder of notes about one piece of work. An area is the same for something ongoing: a client, a codebase you maintain, a team. The project note holds the brief, the open items, and the decisions, so it is the plan and the agent's memory at once. An agent reads it before it starts and writes back what it decided. You do not paste the brief again.</p>
+      <p>Every decision, bug report, and mail you file becomes part of what the next chat knows. On day one the agent asks you questions. A few months in, it already has the answers, because you filed them once. You own the files, and you can read every word the agent relies on. Closed chats stay searchable too, with their titles, tags, and models.</p>
 
       <h2>Everything lands in the vault</h2>
-      <p>Mail from Gmail and iCloud arrives in HomeADE, and so does iMessage on a Mac. File an item under a project, archive it, or have the agent draft a reply from the whole thread; you send the reply yourself. Add to Calendar reads a thread and shows you the event before it writes anything. A scan, a note you paste, and a loose file land in Ingest, the inbox of the notes. For each item HomeADE proposes a home and what the note should say, and nothing is filed until you confirm. <a href="/map">The sample screens</a> show the path: something comes in, one step shows the plan, and the note shows up on the project.</p>
+      <p>Bug reports and client requests rarely start in the repo. Mail from Gmail and iCloud arrives in HomeADE, and so does iMessage on a Mac. File an item under a project, archive it, or have the agent draft a reply from the whole thread; you send the reply yourself. Add to Calendar reads a thread and shows you the event before it writes anything. A note you paste, a screenshot, a scan, and a loose file land in Ingest, the inbox of the notes. For each item HomeADE proposes a home and what the note should say, and nothing is filed until you confirm. <a href="/map">The sample screens</a> show the path: something comes in, one step shows the plan, and the note shows up on the project.</p>
 
       <h2>Your agents, your tools</h2>
       <p>Chats run on your computer under your own Claude, Codex, or Grok login. Settings shows which ones are installed, the models each offers, and the install command for any that is missing. You install them and sign in yourself; HomeADE does not keep that login.</p>
