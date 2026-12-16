@@ -4,7 +4,7 @@
 // public/prints/thumbs/1280/<name> (1280 px wide), since its card spans two columns.
 // Never enlarges a photo.
 // A thumb newer than its source is skipped, so a rerun is cheap. The thumbs are build output
-// (.gitignore); `npm run build` runs this first. Run alone: node scripts/make-print-thumbs.mjs
+// (.gitignore); `npm run build` runs this first and stops if sharp is missing or a photo fails. Run alone: node scripts/make-print-thumbs.mjs
 import { mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,10 +28,10 @@ const sizes = [
 let sharp;
 try {
   sharp = (await import('sharp')).default;
-} catch {
-  // The gallery falls back to the full photos when a thumb is missing, so the build goes on.
-  console.warn('make-print-thumbs: sharp is not installed, no thumbnails made');
-  process.exit(0);
+} catch (e) {
+  // sharp is a declared dependency (package.json); without it the build stops here.
+  console.error(`make-print-thumbs: cannot load sharp, run npm install: ${e.message}`);
+  process.exit(1);
 }
 
 const mtime = (p) => { try { return statSync(p).mtimeMs; } catch { return 0; } };
@@ -51,8 +51,10 @@ for (const name of names) {
       made++;
     } catch (e) {
       failed++;
-      console.warn(`make-print-thumbs: ${name} at ${s.width} px failed: ${e.message}`);
+      console.error(`make-print-thumbs: ${name} at ${s.width} px failed: ${e.message}`);
     }
   }
 }
 console.log(`make-print-thumbs: ${names.length} photos, ${made} thumbs written${failed ? `, ${failed} failed` : ''}`);
+// A photo that cannot be resized fails the build, so a page never ships with a thumb missing.
+if (failed) process.exit(1);
