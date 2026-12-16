@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.5.118",
+    "date": "2026-12-16",
+    "title": "Agent guide: two more areas get their own files",
+    "notes": [
+      "Agent guide: the notes on connectors, hooks and MCP sign-in moved into one area file. The notes on triage, distill and the decision log moved into another. Nothing in the apps changes."
+    ]
+  },
+  {
     "version": "0.5.116",
     "date": "2026-12-16",
     "title": "Sage remembers what is still open",
