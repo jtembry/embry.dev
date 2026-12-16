@@ -4,6 +4,8 @@
 // meta = the trip's settings (date, gate, close, fireworks); newest mt wins. GET also returns {meta, mt}.
 const ORIGINS = [/^https:\/\/(www\.)?embry\.dev$/, /^http:\/\/(localhost|127\.0\.0\.1):\d+$/];
 const PRI = new Set(["das", "must", "opt", "wont"]);
+const MAX_ID = 100000;   // Queue-Times ride ids are far below this
+const MAX_ROWS = 500;    // rows one trip may hold; past this, only ids it already has are updated
 
 export default {
   async fetch(request, env) {
@@ -31,15 +33,26 @@ export default {
       }
       const changes = Array.isArray(body.changes) ? body.changes.slice(0, 200) : [];
       const stmts = [];
+      let have = null;   // ids this trip already has, read once, only when a change needs it
       for (const c of changes) {
         if (!c || typeof c !== "object" || Array.isArray(c)) continue;
         const id = Number(c.id), t = Number(c.t);
-        if (!Number.isInteger(id) || id <= 0 || !Number.isFinite(t)) continue;
-        if (c.field === "pri" && (PRI.has(c.value) || /^t\d{1,4}$/.test(c.value || ""))) {   // "t<minutes>": a meal time
+        if (!Number.isInteger(id) || id <= 0 || id > MAX_ID || !Number.isFinite(t)) continue;
+        const isPri = c.field === "pri" && (PRI.has(c.value) || /^t\d{1,4}$/.test(c.value || ""));
+        if (!isPri && c.field !== "done") continue;
+        if (!have) {
+          const { results } = await env.DB.prepare("SELECT id FROM rides WHERE trip=?1").bind(trip).all();
+          have = new Set(results.map((r) => r.id));
+        }
+        if (!have.has(id)) {
+          if (have.size >= MAX_ROWS) continue;   // trip is full: no new rows
+          have.add(id);
+        }
+        if (isPri) {   // das | must | opt | wont, or "t<minutes>": a meal time
           stmts.push(env.DB.prepare(
             "INSERT INTO rides (trip,id,pri,pt) VALUES (?1,?2,?3,?4) ON CONFLICT(trip,id) DO UPDATE SET pri=excluded.pri, pt=excluded.pt WHERE excluded.pt > rides.pt"
           ).bind(trip, id, c.value, t));
-        } else if (c.field === "done") {
+        } else {
           stmts.push(env.DB.prepare(
             "INSERT INTO rides (trip,id,done,dt) VALUES (?1,?2,?3,?4) ON CONFLICT(trip,id) DO UPDATE SET done=excluded.done, dt=excluded.dt WHERE excluded.dt > rides.dt"
           ).bind(trip, id, c.value ? 1 : 0, t));
