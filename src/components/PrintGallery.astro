@@ -9,6 +9,22 @@ const prints = (await getCollection('prints'))
   .filter((p) => !featuredOnly || p.data.featured)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+// Cards show the small copies that scripts/make-print-thumbs.mjs writes to public/prints/thumbs/
+// (640 px; featured cards also offer the 1280 px one). The link still opens the full photo.
+// A photo with no thumb (not under /prints/, or the script has not run) is shown as it is.
+const thumb = (src, wide = false) => {
+  const full = { src, ...imageSize(src) };
+  if (!src.startsWith('/prints/')) return full;
+  const name = src.slice('/prints/'.length);
+  const small = `/prints/thumbs/${name}`;
+  const size = imageSize(small);
+  if (!size.width) return full;
+  const large = `/prints/thumbs/1280/${name}`;
+  const largeWidth = wide ? imageSize(large).width : 0;
+  if (!(largeWidth > size.width)) return { src: small, ...size };
+  // A featured card spans two columns, and one column on a phone.
+  return { src: small, ...size, srcset: `${small} ${size.width}w, ${large} ${largeWidth}w`, sizes: '(max-width: 40rem) 100vw, 40rem' };
+};
 ---
   {prints.length === 0 ? (
     <div class="card">
@@ -23,12 +39,12 @@ const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'shor
       {prints.map((p) => (
         <article class="print card" class:list={{ featured: p.data.featured }}>
           <a class="print-media" href={p.data.video ?? p.data.image} aria-label={`Open ${p.data.title}`}>
-            <img src={p.data.image} alt={p.data.title} {...imageSize(p.data.image)} loading="lazy" decoding="async" />
+            <img {...thumb(p.data.image, p.data.featured)} alt={p.data.title} loading="lazy" decoding="async" />
             {p.data.video && <span class="print-play" aria-hidden="true">▶ timelapse</span>}
           </a>
           {p.data.moreImages.length > 0 && (
             <div class="print-thumbs">
-              {p.data.moreImages.map((m) => <a href={m.src} aria-label={`Open ${m.alt}`}><img src={m.src} alt={m.alt} {...imageSize(m.src)} loading="lazy" decoding="async" /></a>)}
+              {p.data.moreImages.map((m) => <a href={m.src} aria-label={`Open ${m.alt}`}><img {...thumb(m.src)} alt={m.alt} loading="lazy" decoding="async" /></a>)}
             </div>
           )}
           <div class="print-body">

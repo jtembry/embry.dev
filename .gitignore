@@ -5,3 +5,4 @@ dist/
 .env
 .drafts/
 admin-worker/map-dist/
+public/prints/thumbs/
