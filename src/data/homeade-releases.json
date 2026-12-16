@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.5.116",
+    "date": "2026-12-16",
+    "title": "Sage remembers what is still open",
+    "notes": [
+      "Sage: it now reads the Still open lines of its last roll-up on every turn, so it keeps unfinished things in mind.",
+      "Chat cards: HomeADE reads its own version once instead of once per card.",
+      "Agent guide: agents read the index first, then only the files for the area they change. More notes moved into those files. Nothing in the apps changes."
+    ]
+  },
+  {
     "version": "0.5.115",
     "date": "2026-12-16",
     "title": "Night builds retry a refused push to embry.dev",
