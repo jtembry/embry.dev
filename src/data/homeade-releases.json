@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.5.120",
+    "date": "2026-12-16",
+    "title": "Kaizen works your Jira tickets",
+    "notes": [
+      "Kaizen for Jira: on a machine with Jira, turn on Work Jira tickets on the Kaizen screen. Kaizen picks your Ready for Dev tickets and works each one in its own chat, one step at a time, using the commands you list in kaizen-jira.md. It stops at a pull request for a person to review.",
+      "After each step it checks that the command really ran. A ticket that needs you says why, with Resume and Drop.",
+      "Brakes: tickets at once (1 to 4), six tickets a day, a pause while two pull requests wait on review, and a pause after three tickets in a row need you.",
+      "The Kaizen screen shows the block on the phone and in HomeADE, for this machine and every paired one.",
+      "Windows: the Skills page now lists the skills from Claude Code's plugins inside WSL."
+    ]
+  },
+  {
+    "version": "0.5.119",
+    "date": "2026-12-16",
+    "title": "Slides read on Windows",
+    "notes": [
+      "Ingest: PowerPoint decks give their text on the Windows machine too.",
+      "Phone: Settings warns when a checked extra vault's machine is gone."
+    ]
+  },
+  {
     "version": "0.5.118",
     "date": "2026-12-16",
     "title": "Agent guide: two more areas get their own files",
