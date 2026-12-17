@@ -5,10 +5,10 @@ import ReleaseNotes from '../../components/ReleaseNotes.astro';
 import releases from '../../data/fieldade-releases.json';
 const latest = releases[0];
 ---
-<Base title="FieldADE" description="Run Claude and Grok on your Mac and control them from your iPhone. Your markdown vault is their memory, with Kanban boards, Jira, and agents that work overnight." image="/work/fieldade.png">
+<Base title="FieldADE" description="Run a software factory from your iPhone. Claude, Codex, and Grok build on your computer from a second brain of markdown notes. You assign the work, approve each change, and ship." image="/work/fieldade.png">
   <Hero variant="graph" seed={11} eyebrow="iPhone app" title="FieldADE">
-    <p class="lede">Run Claude and Grok on your Mac and control them from your iPhone. FieldADE is the phone half of <a href="/homeade">HomeADE</a>. Your markdown vault is the agents' memory, each project has a board, and the work keeps moving while you sleep.</p>
-    <p class="tagline">Plan the work in markdown. Let the agents read it.</p>
+    <p class="lede">Your computer is the factory. Your iPhone is the control room. Claude, Codex, and Grok build software on your computer, working from a second brain of markdown notes that holds every brief and every decision. FieldADE is the phone half of <a href="/homeade">HomeADE</a>. From it you assign the work, approve each change, and ship, wherever you are.</p>
+    <p class="tagline">The agents write the code. You run the factory.</p>
     <Fragment slot="actions">
       <a class="btn btn-secondary" href="/fieldade/setup">Setup guide</a>
       <a class="btn btn-secondary" href="https://wiki.embry.dev/fieldade/">Wiki</a>
@@ -32,26 +32,32 @@ const latest = releases[0];
       <p>Leave your email on the <a href="/fieldade/beta">beta page</a> and I'll send a TestFlight invite when the public beta opens.</p>
       <p class="card-actions"><a class="btn btn-primary" href="/fieldade/beta">Join the beta</a></p>
 
+      <h2>The job has changed</h2>
+      <p>An agent now writes a working change in about the time it takes you to describe it. Typing was never the hard part of software, and now it is not even the slow part. What remains is the real job: deciding what to build, remembering why, and checking the result. None of that needs a desk. FieldADE lets you do it from a phone.</p>
+
       <h2>Who it is for</h2>
       <p>You write software with Claude Code, Codex, or Grok, and you run more than one project at a time. Each new chat forgets what the last one learned, and the work stops when you leave the desk. FieldADE fixes both.</p>
 
-      <h2>A second brain the agents keep</h2>
-      <p>Andrej Karpathy's <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" rel="noopener">LLM Wiki</a> describes a folder of linked markdown notes that the model writes and keeps current, so knowledge builds up instead of being found again in every chat. FieldADE works from the same idea. Point it at an Obsidian vault or any folder of markdown. A project note holds the brief, the open items, and the decisions. An agent reads it before it starts and writes back what it decided. You own the files, and you can read every word the agent relies on.</p>
+      <h2>A second brain your agents share</h2>
+      <p>A chat forgets. A folder does not. Andrej Karpathy's <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" rel="noopener">LLM Wiki</a> describes a folder of linked markdown notes that the model writes and keeps current, so knowledge builds up instead of being found again in every chat. FieldADE works from the same idea. Point it at an Obsidian vault or any folder of markdown. A project note holds the brief, the open items, and the decisions. An agent reads it before it starts and writes back what it decided, so every chat begins where the last one ended. You own the files, and you can read every word the agent relies on.</p>
 
-      <h2>Everything lands in the vault</h2>
-      <p>Mail from Gmail and iCloud arrives in the app, and so does iMessage on a Mac. Swipe an item to file it under a project, archive it, or draft a reply; you send the reply yourself. Share a photo, file, or link into FieldADE and it lands in Ingest, the inbox of the notes. <a href="/map">The sample screens</a> show the path: something comes in, one swipe shows the plan, and the note shows up on the project.</p>
+      <h2>Everything feeds the brain</h2>
+      <p>Work rarely starts in the repo. It starts as an email, a text, or a photo of a whiteboard. Mail from Gmail and iCloud arrives in the app, and so does iMessage on a Mac. Swipe an item to file it under a project, archive it, or draft a reply; you send the reply yourself. Share a photo, file, or link into FieldADE and it lands in Ingest, the inbox of the notes. <a href="/map">The sample screens</a> show the path: something comes in, one swipe shows the plan, and the note shows up on the project.</p>
+
+      <h2>The factory floor: boards and Jira</h2>
+      <p>A factory needs a line, and here the line is a board. Each project has its own Kanban board, kept as one markdown card per task, so an agent can read the board as easily as you can. Move a card, open it, or start a chat on it from the phone. If your team works in Jira, the Tickets list shows the tickets ready for development. Tap one, pick the repo folder, and a chat starts with the ticket in hand.</p>
+
+      <h2>Kaizen: the night shift</h2>
+      <p>Kaizen is the factory word for steady, small improvement. Turn it on and the line runs without you. Overnight, or all day if you choose, agents pick up small tasks: open cards, bugs, and cleanups. Each build happens in its own git worktree, and a model from a different company reviews it. Nothing merges by itself. In the morning the phone lists what was built, and you ship, test, or discard each one.</p>
 
       <h2>Your agents, your tools</h2>
-      <p>Chats run on your Mac under your own Claude, Codex, or Grok login. They use the MCP servers, skills, and rules you already set up on that machine, and the app shows you which ones are there before you hand over work. You pick the model for each chat. A file edit or command waits until you allow it or deny it.</p>
+      <p>Chats run on your computer under your own Claude, Codex, or Grok login. They use the MCP servers, skills, and rules you already set up on that machine, and the app shows you which ones are there before you hand over work. You pick the model for each chat.</p>
 
-      <h2>Boards and Jira</h2>
-      <p>Each project has its own Kanban board, kept as one markdown card per task, so an agent can read the board as easily as you can. Move a card, open it, or start a chat on it from the phone. If your team works in Jira, the Tickets list shows the tickets ready for development. Tap one, pick the repo folder, and a chat starts with the ticket in hand.</p>
+      <h2>Nothing ships without you</h2>
+      <p>The agents do the building. The judgment stays with you. A file edit or command waits until you allow it or deny it. A Kaizen build waits on its branch until you ship it. The phone shows what is due, which chats wait on you, and how much of each model's limit is left.</p>
 
-      <h2>Kaizen: work while you sleep</h2>
-      <p>Turn on Kaizen and HomeADE keeps a queue moving. Overnight, or all day if you choose, agents pick up small tasks: open cards, bugs, and cleanups. Each build happens in its own git worktree, and a model from a different company reviews it. Nothing merges by itself. In the morning the phone lists what was built, and you ship, test, or discard each one.</p>
-
-      <h2>Faster software, fewer restarts</h2>
-      <p>You stop pasting the same context into fresh chats. You approve an edit from the grocery line instead of waiting until you are back at the desk. Small fixes arrive overnight, already reviewed. The phone shows what is due, which chats wait on you, and how much of each model's limit is left.</p>
+      <h2>What you get back</h2>
+      <p>You stop pasting the same context into fresh chats. You approve an edit from the grocery line instead of waiting until you are back at the desk. Small fixes arrive overnight, already reviewed. The hours you spent typing and re-explaining go to deciding what to build next.</p>
 
       <h2>Your data stays in your folder</h2>
       <p>There is no FieldADE account. Notes stay in the folder you chose. The note reader will not open a note marked private. A chat sends its prompt to the model under your own login, and only when it runs. The <a href="/fieldade/privacy">privacy policy</a> says what leaves the devices.</p>

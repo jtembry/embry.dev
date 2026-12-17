@@ -13,12 +13,12 @@ const shots = [
   ['/map/today', 'Today: what is due, with the new to-do from that email'],
 ];
 ---
-<Base title="FieldADE beta" description="Run Claude and Grok on your Mac and control them from your iPhone. Your markdown vault is their memory. Join the TestFlight beta." image="/work/fieldade.png">
+<Base title="FieldADE beta" description="Run a software factory from your iPhone. Claude, Codex, and Grok build on your computer from a second brain of markdown notes. Join the TestFlight beta." image="/work/fieldade.png">
   <section class="section beta">
     <div class="wrap">
       <p class="eyebrow">FieldADE · TestFlight beta</p>
-      <h1>Run Claude and Grok on your Mac and control them from your iPhone.</h1>
-      <p class="lede">Andrej Karpathy's <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" rel="noopener">LLM Wiki</a> is a folder of markdown notes that the model keeps up to date, so each chat starts from what you already know. FieldADE puts that folder on your phone and sets your agents to work on it.</p>
+      <h1>Run a software factory from your iPhone.</h1>
+      <p class="lede">Andrej Karpathy's <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" rel="noopener">LLM Wiki</a> is a folder of markdown notes that the model keeps up to date, so each chat starts from what you already know. FieldADE gives that second brain to Claude, Codex, and Grok on your computer, and puts the controls on your phone. The agents write the code. You decide what ships.</p>
 
       {hasVideo && (
         <video class="demo" src="/fieldade/demo.mp4" poster={hasPoster ? '/fieldade/demo.jpg' : undefined} controls playsinline preload="metadata"></video>
@@ -34,16 +34,16 @@ const shots = [
       </div>
 
       <div class="points">
-        <h2>Built for developers who run coding agents</h2>
+        <h2>Built for developers who direct agents</h2>
         <ul>
-          <li><b>Your vault is the memory.</b> Point it at an Obsidian vault or any folder of markdown. An agent reads the project note before it starts and writes back what it decided.</li>
-          <li><b>Your tools come too.</b> Chats run Claude Code, Codex, and Grok on your Mac, with the MCP servers you already set up.</li>
-          <li><b>Mail and texts become notes.</b> Gmail and iCloud mail arrive in the app, and so does iMessage on a Mac. Swipe one to file it under a project.</li>
-          <li><b>A board for every project.</b> Each project gets its own Kanban board, kept as markdown cards. Or list your Jira tickets and start a chat on one.</li>
-          <li><b>Kaizen works while you sleep.</b> Agents pick up small tasks overnight, build each in its own git worktree, and have a second model review it. In the morning you ship or discard each build from the phone.</li>
-          <li><b>You decide what lands.</b> In a chat, a file edit or command waits until you allow it. A Kaizen build waits on its branch until you ship it.</li>
+          <li><b>A second brain your agents share.</b> Point it at an Obsidian vault or any folder of markdown. An agent reads the project note before it starts and writes back what it decided, so every chat begins where the last one ended.</li>
+          <li><b>Your tools come too.</b> Chats run Claude Code, Codex, and Grok on your computer, with the MCP servers you already set up.</li>
+          <li><b>Everything feeds the brain.</b> Gmail and iCloud mail arrive in the app, and so does iMessage on a Mac. Swipe one to file it under a project.</li>
+          <li><b>A board is the factory line.</b> Each project gets its own Kanban board, kept as markdown cards an agent can read. Or list your Jira tickets and start a chat on one.</li>
+          <li><b>Kaizen is the night shift.</b> Agents pick up small tasks overnight, build each in its own git worktree, and have a second model review it. In the morning you ship or discard each build from the phone.</li>
+          <li><b>Nothing ships without you.</b> In a chat, a file edit or command waits until you allow it. A Kaizen build waits on its branch until you ship it.</li>
         </ul>
-        <p>You stop explaining the project to every new chat. You review work from the couch. The queue keeps moving at night.</p>
+        <p>Typing is no longer the slow part of software. Deciding what to build and checking the result is the job now, and you can do it from the couch.</p>
       </div>
 
       <form class="beta-form" method="post" action={`${site.contactEndpoint}/beta`}>
