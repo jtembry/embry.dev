@@ -1,5 +1,25 @@
 [
   {
+    "version": "0.5.134",
+    "date": "2026-12-20",
+    "title": "Checks for secrets",
+    "notes": [
+      "A check searches each repo's history and lists secrets it finds.",
+      "A check lists secret files that other accounts on the machine can read.",
+      "The guide now describes the folders a new vault starts with. More of the long index moved into files by area. Nothing in the apps changes."
+    ]
+  },
+  {
+    "version": "0.5.133",
+    "date": "2026-12-20",
+    "title": "Sage reads last night's roll-up",
+    "notes": [
+      "Sage reads last night's written summary on an ordinary reply, along with the items still open.",
+      "Classic Outlook skips stray text before and after a mail reply, and it drops a reply that contains two results.",
+      "More of the long index moved into files by area. Nothing in the apps changes."
+    ]
+  },
+  {
     "version": "0.5.120",
     "date": "2026-12-16",
     "title": "Kaizen works your Jira tickets",
