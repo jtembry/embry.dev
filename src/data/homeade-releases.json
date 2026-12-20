@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.5.135",
+    "date": "2026-12-20",
+    "title": "Settings asks before it removes",
+    "notes": [
+      "Settings asks you to confirm before it removes or forgets anything.",
+      "Search finds every Settings row.",
+      "Harness and Permissions sit on the Settings root.",
+      "On the web page, Sources shows one part at a time.",
+      "A new vault gets the standard folders and files when you add it. A folder that already holds notes is left alone."
+    ]
+  },
+  {
     "version": "0.5.134",
     "date": "2026-12-20",
     "title": "Checks for secrets",
