@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.5.137",
+    "date": "2026-12-20",
+    "title": "Setup shows how to install Claude Code",
+    "notes": [
+      "On setup, a missing Claude Code shows the command to install it. You can copy that line.",
+      "When Kaizen drops a queued redo of a task that already shipped, the other queued rows stay."
+    ]
+  },
+  {
+    "version": "0.5.136",
+    "date": "2026-12-20",
+    "title": "Kaizen drops a redo after the original ships",
+    "notes": [
+      "When a Kaizen build ships or merges, a queued redo of that same task is dropped. A job that has already started stays."
+    ]
+  },
+  {
     "version": "0.5.135",
     "date": "2026-12-20",
     "title": "Settings asks before it removes",
