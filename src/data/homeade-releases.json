@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.5.140",
+    "date": "2026-12-21",
+    "title": "Settings closes on the first tap",
+    "notes": [
+      "On the phone, the X closes Settings every time. A missed tap no longer leaves it dead.",
+      "On the web, Settings no longer redraws while you use it, so Back always works."
+    ]
+  },
+  {
+    "version": "0.5.139",
+    "date": "2026-12-21",
+    "title": "A session auditor checks what is truly done",
+    "notes": [
+      "Every six hours, HomeADE checks each chat and board card against what shipped. A card goes to Done only when a release shipped it; finished work that waits for a release goes to Pending Release.",
+      "It fixes what the proof settles, shows the proof, and lists the rest for you to check. Today has a Session audit block with Run now, on the phone and the web.",
+      "Talk to Sage: letting go of the Action button sends what you said, with no tap."
+    ]
+  },
+  {
+    "version": "0.5.138",
+    "date": "2026-12-21",
+    "title": "Sage's nightly roll-up on the phone",
+    "notes": [
+      "The phone's Sage tab shows Sage's nightly roll-up of your day."
+    ]
+  },
+  {
     "version": "0.5.137",
     "date": "2026-12-20",
     "title": "Setup shows how to install Claude Code",
