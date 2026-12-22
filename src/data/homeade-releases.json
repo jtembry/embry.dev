@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.5.141",
+    "date": "2026-12-21",
+    "title": "Sage switches tabs quietly",
+    "notes": [
+      "Opening the Sage tab makes no sound. Sage no longer says its name or replays its last reply.",
+      "Chats that HomeADE starts for you follow your Default auto mode setting.",
+      "Sage can follow Default auto mode too, once you allow it on its Permissions page. While Default auto mode is on, Sage runs its own helpers without asking each time. Shell commands, files outside your vault and its own permissions still ask.",
+      "The session auditor no longer flags a card that waits for release when its chat says to release it."
+    ]
+  },
+  {
     "version": "0.5.140",
     "date": "2026-12-21",
     "title": "Settings closes on the first tap",
