@@ -16,7 +16,7 @@ function fakeDB(seed = {}) {
   const count = () => sql.prepare("SELECT COUNT(*) AS n FROM rides").get().n;
   const has = (trip, id) => !!sql.prepare("SELECT 1 FROM rides WHERE trip=? AND id=?").get(trip, id);
   return {
-    calls, count, has,
+    calls, count, has, sql,
     prepare(text) {
       calls.push({ op: "prepare", sql: text });
       const stmt = {
@@ -107,4 +107,70 @@ test("another trip's rows do not count against this one", async () => {
   const db = fakeDB({ "other-trip-9": range(500) });
   const { json } = await post(db, { changes: [{ id: 8, field: "pri", value: "wont", t: 5 }] });
   assert.equal(json.rides["8"].pri, "wont");
+});
+
+// Times: t and mt are the sender's Date.now() in ms; the worker stores one more than 5 minutes ahead as its own time.
+const FAR = 9e15, MIN = 60 * 1000;
+const near = (v, from, to) => assert.ok(v >= from && v <= to, `${v} is not between ${from} and ${to}`);
+
+test("a normal time is stored unchanged", async () => {
+  const db = fakeDB(), t = Date.now();
+  const { json } = await post(db, {
+    changes: [{ id: 12, field: "pri", value: "must", t: t - 1000 }, { id: 12, field: "done", value: 1, t: t + 2 * MIN }],
+    meta: { gate: "9:00" }, mt: t - 5,
+  });
+  assert.deepEqual(json.rides["12"], { pri: "must", pt: t - 1000, done: 1, dt: t + 2 * MIN });   // a clock 2 minutes fast is left alone
+  assert.equal(json.mt, t - 5);
+});
+
+test("a far-future t and mt are stored as the server's time", async () => {
+  const db = fakeDB(), before = Date.now();
+  const { json } = await post(db, {
+    changes: [{ id: 12, field: "pri", value: "must", t: FAR }, { id: 12, field: "done", value: 1, t: before + 6 * MIN }],
+    meta: { gate: "9:00" }, mt: FAR,
+  });
+  const after = Date.now();
+  near(json.rides["12"].pt, before, after);
+  near(json.rides["12"].dt, before, after);
+  near(json.mt, before, after);
+  assert.equal(json.rides["12"].pri, "must");
+  assert.deepEqual(json.meta, { gate: "9:00" });
+});
+
+test("a later normal change wins over one sent with a far-future time", async () => {
+  const db = fakeDB();
+  await post(db, { changes: [{ id: 12, field: "pri", value: "must", t: FAR }, { id: 12, field: "done", value: 1, t: FAR }], meta: { gate: "9:00" }, mt: FAR });
+  const t = Date.now() + 1000;
+  const { json } = await post(db, { changes: [{ id: 12, field: "pri", value: "wont", t }, { id: 12, field: "done", value: 0, t }], meta: { gate: "8:00" }, mt: t });
+  assert.deepEqual(json.rides["12"], { pri: "wont", pt: t, done: 0, dt: t });
+  assert.deepEqual(json.meta, { gate: "8:00" });
+  assert.equal(json.mt, t);
+});
+
+test("a row already locked by a far-future time recovers", async () => {
+  const db = fakeDB();
+  db.sql.prepare("INSERT INTO rides (trip,id,pri,pt,done,dt) VALUES (?,?,?,?,?,?)").run(TRIP, 12, "must", FAR, 1, FAR);
+  db.sql.prepare("INSERT INTO trips (trip,meta,mt) VALUES (?,?,?)").run(TRIP, JSON.stringify({ gate: "9:00" }), FAR);
+  const t = Date.now();
+  const { json } = await post(db, { changes: [{ id: 12, field: "pri", value: "opt", t }, { id: 12, field: "done", value: 0, t }], meta: { gate: "8:00" }, mt: t });
+  assert.deepEqual(json.rides["12"], { pri: "opt", pt: t, done: 0, dt: t });
+  assert.deepEqual(json.meta, { gate: "8:00" });
+  assert.equal(json.mt, t);
+});
+
+test("an older change still loses", async () => {
+  const db = fakeDB(), t = Date.now();
+  await post(db, { changes: [{ id: 12, field: "pri", value: "must", t }, { id: 12, field: "done", value: 1, t }], meta: { gate: "9:00" }, mt: t });
+  const { json } = await post(db, { changes: [{ id: 12, field: "pri", value: "wont", t: t - 1 }, { id: 12, field: "done", value: 0, t: t - 1 }], meta: { gate: "8:00" }, mt: t - 1 });
+  assert.deepEqual(json.rides["12"], { pri: "must", pt: t, done: 1, dt: t });
+  assert.deepEqual(json.meta, { gate: "9:00" });
+  assert.equal(json.mt, t);
+});
+
+test("a negative time is skipped", async () => {
+  const db = fakeDB();
+  const { status, json } = await post(db, { changes: [{ id: 12, field: "pri", value: "must", t: -1 }], meta: { gate: "9:00" }, mt: -1 });
+  assert.equal(status, 200);
+  assert.deepEqual(json, { rides: {}, meta: null, mt: 0 });
+  assert.equal(db.calls.filter((c) => c.op === "batch").length, 0);
 });
