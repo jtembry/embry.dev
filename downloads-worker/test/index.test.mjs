@@ -78,3 +78,54 @@ test("HomeADE.dmg with a bad url is a 404", async () => {
     assert.equal((await getLatest(mac(url))).status, 404);
   }
 });
+
+// A counted download: the source comes from the user agent, and only the source is stored.
+async function sourceFor(ua, { method = "GET", range } = {}) {
+  const binds = [];
+  const waits = [];
+  const object = { httpEtag: '"abc"', size: 4, body: "data", writeHttpMetadata() {}, ...(range ? { range } : {}) };
+  const env = {
+    BUCKET: { get: async () => object },
+    DB: { prepare: () => ({ bind: (...args) => (binds.push(args), { run: async () => {} }) }) },
+  };
+  const headers = {};
+  if (ua !== null) headers["user-agent"] = ua;
+  if (range) headers.range = "bytes=2-3";
+  await worker.fetch(new Request("https://example.com/HomeADE-1.2.dmg", { method, headers }), env, { waitUntil: (p) => waits.push(p) });
+  await Promise.all(waits);
+  assert.ok(binds.length <= 1);
+  if (binds.length) assert.equal(binds[0].length, 3, "day, file, source: no user agent");
+  return binds.length ? binds[0][2] : null;
+}
+
+test("Homebrew is brew, even on top of Node", async () => {
+  assert.equal(await sourceFor("Homebrew/4.4.0 (Macintosh; arm64 Mac OS X 15.1) curl/8.7.1"), "brew");
+  assert.equal(await sourceFor("node homebrew"), "brew");
+});
+
+test("HomeADE's updater is update", async () => {
+  for (const ua of ["node", "Node", "undici", "node/22.11.0", "undici/6.19", "HomeADE/0.5.40", "homeade-updater", " node "]) {
+    assert.equal(await sourceFor(ua), "update", ua);
+  }
+});
+
+test("everything else is web", async () => {
+  for (const ua of [
+    null,
+    "",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
+    "Mozilla/5.0 (X11; Linux x86_64) node/22 Chrome/130.0 Safari/537.36",
+    "node-fetch/1.0 (+https://github.com/bitinn/node-fetch)",
+    "nodejs",
+    "curl/8.7.1",
+    "MyHomeADE/1.0",
+  ]) {
+    assert.equal(await sourceFor(ua), "web", String(ua));
+  }
+});
+
+test("bots, HEAD and partial ranges are still not counted", async () => {
+  assert.equal(await sourceFor("Googlebot/2.1"), null);
+  assert.equal(await sourceFor("node", { method: "HEAD" }), null);
+  assert.equal(await sourceFor("node", { range: { offset: 2, length: 2 } }), null);
+});

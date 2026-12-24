@@ -1,13 +1,22 @@
 // HomeADE installers from R2, with a download counter: .dmg for the Mac, .exe for Windows (2026-11-15).
 // GET /<name>.dmg|.exe streams the file; HEAD works too; byte ranges are honored (resumed downloads).
 // A download counts once: a full GET (200, or a 206 that starts at byte 0 and covers the file), not HEAD,
-// not a bot, not a partial range. Stored per day, file and source (web or brew); no IP address, no user agent.
+// not a bot, not a partial range. Stored per day, file and source; no IP address, no user agent.
+// Source (2026-12-23): brew = Homebrew, update = HomeADE's own updater (Node's fetch, user agent "node"), web = the rest.
 const NAME = /^[A-Za-z0-9._-]+\.(dmg|exe)$/;
 // homeade-latest.json (2026-11-29): the version file HomeADE's startup update check reads. Not counted, not cached.
 const MANIFEST = "homeade-latest.json";
 // HomeADE.dmg (2026-12-12): the fixed link on embry.dev. It redirects to the Mac build the manifest names.
 const LATEST_MAC = "HomeADE.dmg";
 const BOT = /bot|crawl|spider|slurp|preview|monitor|scan|check|facebookexternalhit/i;
+
+// The user agent picks the source and is then dropped. "node" counts only as the whole string or the leading product,
+// never inside a longer browser string.
+const UPDATER = /^(?:(?:node|undici)(?:\/|$)|homeade)/i;
+function sourceOf(ua) {
+  if (/homebrew/i.test(ua)) return "brew";
+  return UPDATER.test(ua.trim()) ? "update" : "web";
+}
 
 async function latestMac(env) {
   const object = await env.BUCKET.get(MANIFEST);
@@ -69,7 +78,7 @@ export default {
     const whole = offset === 0 && length === object.size;
     const ua = request.headers.get("user-agent") || "";
     if (request.method === "GET" && whole && !BOT.test(ua)) {
-      const source = /homebrew/i.test(ua) ? "brew" : "web";
+      const source = sourceOf(ua);
       const day = new Date().toISOString().slice(0, 10);
       ctx.waitUntil(
         env.DB.prepare(

@@ -17,19 +17,22 @@ import { prints, printsPage } from "./prints.js";
 import { beta, betaPage } from "./beta.js";
 import { livePage, LIVE_JS, LIVE_CSP } from "./live.js";
 
+// Real downloads leave out source 'update' (HomeADE updating itself on a machine that already has it); bySource lists
+// every source and `updates` carries the self-update count (2026-12-23).
 async function downloads(env) {
   const one = async (sql) => (await env.DB.prepare(sql).all()).results;
-  const [tot, w7, w30, bySource, byFile, byDay, byProduct] = await Promise.all([
-    one("SELECT COALESCE(SUM(n),0) AS n FROM downloads"),
-    one("SELECT COALESCE(SUM(n),0) AS n FROM downloads WHERE day >= date('now','-6 day')"),
-    one("SELECT COALESCE(SUM(n),0) AS n FROM downloads WHERE day >= date('now','-29 day')"),
+  const [tot, w7, w30, bySource, byFile, byDay, byProduct, upd] = await Promise.all([
+    one("SELECT COALESCE(SUM(n),0) AS n FROM downloads WHERE source <> 'update'"),
+    one("SELECT COALESCE(SUM(n),0) AS n FROM downloads WHERE source <> 'update' AND day >= date('now','-6 day')"),
+    one("SELECT COALESCE(SUM(n),0) AS n FROM downloads WHERE source <> 'update' AND day >= date('now','-29 day')"),
     one("SELECT source, SUM(n) AS n FROM downloads GROUP BY source ORDER BY n DESC"),
-    one("SELECT file, SUM(n) AS n FROM downloads GROUP BY file ORDER BY n DESC"),
-    one("SELECT day, SUM(n) AS n FROM downloads WHERE day >= date('now','-29 day') GROUP BY day"),
-    one(`SELECT CASE WHEN file LIKE '%.dmg' OR (file LIKE 'HomeADE%' AND file LIKE '%mac%') THEN 'HomeADE for Mac' WHEN file LIKE '%.exe' THEN 'HomeADE for Windows (beta)' ELSE 'Other' END AS product, SUM(n) AS n, SUM(CASE WHEN day >= date('now','-29 day') THEN n ELSE 0 END) AS last30 FROM downloads GROUP BY product ORDER BY n DESC`),
+    one("SELECT file, SUM(n) AS n FROM downloads WHERE source <> 'update' GROUP BY file ORDER BY n DESC"),
+    one("SELECT day, SUM(n) AS n FROM downloads WHERE source <> 'update' AND day >= date('now','-29 day') GROUP BY day"),
+    one(`SELECT CASE WHEN file LIKE '%.dmg' OR (file LIKE 'HomeADE%' AND file LIKE '%mac%') THEN 'HomeADE for Mac' WHEN file LIKE '%.exe' THEN 'HomeADE for Windows (beta)' ELSE 'Other' END AS product, SUM(n) AS n, SUM(CASE WHEN day >= date('now','-29 day') THEN n ELSE 0 END) AS last30 FROM downloads WHERE source <> 'update' GROUP BY product ORDER BY n DESC`),
+    one("SELECT COALESCE(SUM(n),0) AS total, COALESCE(SUM(CASE WHEN day >= date('now','-29 day') THEN n ELSE 0 END),0) AS last30 FROM downloads WHERE source = 'update'"),
   ]);
   const days = lastDays(Object.fromEntries(byDay.map((r) => [r.day, r.n])));
-  return { total: tot[0].n, last7: w7[0].n, last30: w30[0].n, bySource, byFile, byProduct, days };
+  return { total: tot[0].n, last7: w7[0].n, last30: w30[0].n, bySource, byFile, byProduct, days, updates: { total: upd[0].total, last30: upd[0].last30 } };
 }
 
 async function downloadsPage(env) {
@@ -40,11 +43,12 @@ async function downloadsPage(env) {
 <p><a href="https://downloads.embry.dev/HomeADE-latest.dmg">HomeADE for Mac (.dmg)</a> &middot; <a href="https://downloads.embry.dev/HomeADE-latest-windows-x64-setup.exe">HomeADE for Windows beta (.exe)</a></p>
 <p class="note">The public site no longer links these. The files still download from downloads.embry.dev for anyone with the link, Homebrew, and app updates.</p>
 ${cards([[num(d.total), "All time"], [num(d.last7), "Last 7 days"], [num(d.last30), "Last 30 days"]])}
+<p class="note">App updates, not counted above: ${num(d.updates.total)} all time, ${num(d.updates.last30)} in the last 30 days.</p>
 <h2>Per day, last 30 days</h2>${bars(d.days)}
 <h2>Where from</h2>${rows(d.bySource, "source")}
 <h2>By product</h2>${table(d.byProduct.map((r) => [esc(r.product), num(r.n), num(r.last30)]), ["Product", "All time", "Last 30 days"], [1, 2])}
 <h2>Which file</h2>${rows(d.byFile, "file")}
-<p class="note">Counts are completed downloads, not people or installs. "web" is the site and direct links; "brew" is Homebrew. Partial or resumed downloads and bots are not counted. No IP addresses are stored.</p>`;
+<p class="note">Counts are completed downloads, not people or installs. "web" is the site and direct links; "brew" is Homebrew; "update" is HomeADE updating itself, listed under Where from and left out of every other number. Partial or resumed downloads and bots are not counted. No IP addresses are stored.</p>`;
 }
 
 // Each source loads on its own; one that fails or is not connected shows a dash, not an error page.
