@@ -34,6 +34,9 @@ ins.run("2020-01-01", "HomeBase-1.2.dmg", "brew", 3);
 ins.run(today, "HomeADE-latest-windows-x64-setup.exe", "web", 2);
 ins.run("2020-01-01", "HomeADE-mac-arm64.zip", "web", 5);
 ins.run(today, "homeade-latest.json", "web", 1);
+// HomeADE updating itself: listed by source, left out of every download number.
+ins.run(today, "HomeADE-latest.dmg", "update", 7);
+ins.run("2020-01-01", "HomeADE-latest-windows-x64-setup.exe", "update", 2);
 const env2 = { ...env, CF_API_TOKEN: "t", DB: { prepare: (sql) => ({ all: async () => ({ results: sq.prepare(sql).all().map((r) => ({ ...r })) }) }) } };
 const get2 = (path) => worker.fetch(new Request(`https://x${path}`, { headers: { "Cf-Access-Jwt-Assertion": `${h}.${p}.${sig}` } }), env2);
 const stats = await (await get2("/api/stats")).json();
@@ -41,7 +44,15 @@ const bp = Object.fromEntries(stats.downloads.byProduct.map((r) => [r.product, r
 assert.deepEqual(bp, { "HomeADE for Mac": 12, "HomeADE for Windows (beta)": 2, Other: 1 });
 assert.equal(stats.downloads.byProduct.reduce((a, r) => a + r.n, 0), 15, "product sums equal total");
 assert.equal(stats.downloads.byProduct.find((r) => r.product === "HomeADE for Mac").last30, 4, "last 30 days leaves out old rows");
+assert.equal(stats.downloads.total, 15, "total leaves out self-updates");
+assert.equal(stats.downloads.last7, 7);
+assert.equal(stats.downloads.last30, 7);
+assert.deepEqual(stats.downloads.updates, { total: 9, last30: 7 });
+assert.deepEqual(Object.fromEntries(stats.downloads.bySource.map((r) => [r.source, r.n])), { web: 12, update: 9, brew: 3 }, "every source listed");
+assert.equal(stats.downloads.byFile.find((r) => r.file === "HomeADE-latest.dmg").n, 4, "files leave out self-updates");
+assert.equal(stats.downloads.days.reduce((a, r) => a + r.n, 0), 7, "days leave out self-updates");
 const html = await (await get2("/downloads")).text();
+assert.match(html, /App updates, not counted above: 9 all time, 7 in the last 30 days\./);
 assert.match(html, /By product[\s\S]*HomeADE for Windows \(beta\)[\s\S]*Which file/);
 const ov = await (await get2("/")).text();
 assert.match(ov, /HomeADE for Mac downloads/);
