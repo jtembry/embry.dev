@@ -12,3 +12,11 @@ routes = [{ pattern = "sync.embry.dev", custom_domain = true }]
 binding = "DB"
 database_name = "embry-sync"
 database_id = "e69985c5-9307-4540-bd31-772410c5accb"
+
+# Cap on POSTs per visitor address (CF-Connecting-IP); GET is not limited. Generous on purpose: a family's
+# phones can share one park Wi-Fi address, and each tap is one POST. namespace_id is unique per limiter on the
+# account (contact-worker uses "1001").
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1002"
+simple = { limit = 60, period = 60 }
