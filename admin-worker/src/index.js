@@ -2,8 +2,9 @@
 // GET /            overview: one headline number per section
 // GET /traffic     site visits (Cloudflare Web Analytics)      traffic.js
 // GET /prints      print stats from the brainpi database       prints.js
-// GET /downloads   HomeADE installer links + download counts (D1, downloads-worker). The public site has no download
-//                  links since 2026-11-24 (JT: "turn off the public facing download links ... but allow it in admin").
+// GET /downloads   HomeADE installer links + download counts (D1, downloads-worker). The public site took its download
+//                  links down on 2026-11-24; Products and HomeADE Setup link the Mac app again (HomeADE.dmg, 2026-12-12).
+//                  Those button downloads are source 'site' since 2026-12-25.
 // GET /beta        FieldADE beta sign-ups (D1, contact-worker)           beta.js
 // GET /live        the printer camera (live.embry.dev)                live.js
 // GET /api/stats   download numbers as JSON
@@ -41,14 +42,14 @@ async function downloadsPage(env) {
   const rows = (list, key) => table(list.map((r) => [esc(r[key]), num(r.n)]), null, [1]);
   return `<h2>Installers</h2>
 <p><a href="https://downloads.embry.dev/HomeADE-latest.dmg">HomeADE for Mac (.dmg)</a> &middot; <a href="https://downloads.embry.dev/HomeADE-latest-windows-x64-setup.exe">HomeADE for Windows beta (.exe)</a></p>
-<p class="note">The public site no longer links these. The files still download from downloads.embry.dev for anyone with the link, Homebrew, and app updates.</p>
+<p class="note">On the public site, Products and HomeADE Setup link the Mac app. The Windows file is not linked there. Both files also download from downloads.embry.dev for anyone with the link, Homebrew, and app updates.</p>
 ${cards([[num(d.total), "All time"], [num(d.last7), "Last 7 days"], [num(d.last30), "Last 30 days"]])}
 <p class="note">App updates, not counted above: ${num(d.updates.total)} all time, ${num(d.updates.last30)} in the last 30 days.</p>
 <h2>Per day, last 30 days</h2>${bars(d.days)}
 <h2>Where from</h2>${rows(d.bySource, "source")}
 <h2>By product</h2>${table(d.byProduct.map((r) => [esc(r.product), num(r.n), num(r.last30)]), ["Product", "All time", "Last 30 days"], [1, 2])}
 <h2>Which file</h2>${rows(d.byFile, "file")}
-<p class="note">Counts are completed downloads, not people or installs. "web" is the site and direct links; "brew" is Homebrew; "update" is HomeADE updating itself, listed under Where from and left out of every other number. Partial or resumed downloads and bots are not counted. No IP addresses are stored.</p>`;
+<p class="note">Counts are completed downloads, not people or installs. "site" is the download button on embry.dev; "web" is other direct links, and button downloads made before 2026-12-25; "brew" is Homebrew; "update" is HomeADE updating itself, listed under Where from and left out of every other number. Partial or resumed downloads and bots are not counted. No IP addresses are stored.</p>`;
 }
 
 // Each source loads on its own; one that fails or is not connected shows a dash, not an error page.
