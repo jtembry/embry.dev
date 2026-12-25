@@ -21,13 +21,13 @@ import site from '../../data/site.json';
         <li><a href="https://downloads.embry.dev/HomeADE.dmg">Download HomeADE for Mac</a>, open the file, and drag HomeADE to Applications. Windows is in beta: <a href={`mailto:${site.email}?subject=HomeADE%20for%20Windows`}>email for it</a>.</li>
         <li>Open HomeADE. Apple has signed and notarized it, so the Mac opens it without a warning. An antenna icon appears in the menu bar. To start HomeADE each time you log in, click the icon and turn on <strong>Open at login</strong>.</li>
       </ol>
-      <p>A new user sees a <strong>Get started</strong> card on the Today screen. It has four rows: <strong>Machine</strong>, <strong>Vault</strong>, <strong>Agents</strong>, and <strong>Connectors</strong>. Each row has one button that opens the screen for that job. The card counts your progress, for example "1 of 4," until all four are done or you click <strong>Hide</strong>. <strong>Settings → Get started</strong> brings it back.</p>
+      <p>A new user sees a <strong>Get started</strong> card on the Today screen. It has four rows: <strong>HomeADE</strong>, <strong>Notes folder (vault)</strong>, <strong>AI agents</strong>, and <strong>Connectors</strong>. Each row has one button that opens the screen for that job. The card counts your progress, for example "1 of 4," until all four are done or you click <strong>Hide</strong>. <strong>Settings → Get started</strong> brings it back.</p>
 
       <h2 id="machine">2. Machine</h2>
       <p>The machine is the computer that runs HomeADE. For now, that is this Mac. To add your iPhone later, follow <a href="/fieldade/setup">FieldADE setup</a>.</p>
 
       <h2 id="setup">3. Vault</h2>
-      <p>A vault is a folder of notes. If you have none, click <strong>Create a vault</strong>, or open <strong>Settings → Vault → New vault…</strong></p>
+      <p>A vault is a folder of notes. If you have none, click <strong>Create a vault</strong>, or open <strong>Settings → Sources → Vault → New vault…</strong></p>
       <ol>
         <li>HomeADE asks where to put the vault. It asks each time.</li>
         <li>Type a name, or keep the default, "My Vault."</li>
@@ -35,16 +35,19 @@ import site from '../../data/site.json';
       <p>HomeADE fills the vault with these folders: Ingest, Projects, Areas, Resources, Archive, Zettelkasten, Journal, Outbox, System, and Templates. It adds a Welcome note, a "Getting started" project with three to-dos, and a "Home" area. The vault is plain Markdown, so Obsidian is not needed, and it can open the vault later. To use a folder you already have, click <strong>Choose a folder</strong>.</p>
 
       <h2 id="agents">4. Agents</h2>
-      <p>HomeADE chats with the official Claude Code, Codex, and Grok command-line tools on this computer. Open <strong>Settings → Agents on this machine</strong>. Each tool shows as installed or not, and signed in or not. At least one must be signed in before chats work.</p>
+      <p>HomeADE chats with the official Claude Code, Codex, and Grok command-line tools on this computer. Click <strong>Set up agents</strong> on the Get started card, or open <strong>Settings → Harness</strong>. Under <strong>Programs</strong>, each tool shows as installed or not, and signed in or not. Once a tool is installed, <strong>Harness → Agents</strong> lists it under <strong>Installed agents</strong>. At least one must be signed in before chats work.</p>
       <ol>
         <li>Click <strong>Install</strong> beside a tool that is missing. Install needs Node.js. On a Mac, install Node from nodejs.org or with Homebrew first, then click <strong>Check again</strong>.</li>
         <li>Click <strong>Sign in</strong>. HomeADE opens a terminal that is already running that tool's own login. Finish the login there.</li>
         <li>Click <strong>Check again</strong>. The tool should now show as signed in.</li>
       </ol>
+      <p>If you prefer Terminal, this one line installs Claude Code. It needs Node.js first, the same as the <strong>Install</strong> button.</p>
+      <div class="cmd"><pre id="claude-install">npm install -g @anthropic-ai/claude-code</pre><button class="copy-btn" type="button" data-copy="claude-install">Copy</button></div>
+      <p>Then run <code>claude</code> once in Terminal to sign in, or click <strong>Sign in</strong> in HomeADE.</p>
 
       <h2 id="connectors">5. Connectors</h2>
-      <p>Connectors are optional. Click <strong>Skip for now</strong> to leave them for later. To add one, open <strong>Setup → Connectors</strong>. Rows for Mail, Calendars, and Tickets show a state and, when something fails, a one-line fix. Click <strong>+ Add</strong> to choose Gmail, Cloudflare, Google Calendar, or iCloud, or Jira, Yahoo, Fastmail, AOL, any other IMAP mail, and more.</p>
-      <p>Mail uses an app password, not your main one. For Gmail, make it at myaccount.google.com/apppasswords. For iCloud, go to account.apple.com, then <strong>Sign-In and Security → App-Specific Passwords</strong>. Calendar sign-in happens in the <a href="/fieldade/setup">iPhone app</a>.</p>
+      <p>Connectors are optional. Click <strong>Skip for now</strong> to leave them for later. Mail, calendar, and messages are in <strong>Settings → Sources</strong>: click <strong>Open Sources</strong> on the Get started card, pick <strong>Mail</strong> or <strong>Calendar</strong>, and click <strong>Add</strong>. For other services, open <strong>Settings → Harness</strong> and click <strong>+ Connect a service</strong>. Choose a tile such as Jira, Cloudflare, GitHub, or Stripe, or search for another. A service that fails shows under <strong>Needs attention</strong> with a one-line reason.</p>
+      <p>Gmail and Google Calendar can use <strong>Sign in with Google</strong>. Other mail uses an app password, not your main one. For Gmail, make it at myaccount.google.com/apppasswords. For iCloud, go to account.apple.com, then <strong>Sign-In and Security → App-Specific Passwords</strong>. HomeADE has no iCloud calendar sign-in of its own: it shows the calendars in this computer's calendar app. The <a href="/fieldade/setup">iPhone app</a> can sign in to iCloud.</p>
 
       <h2 id="windows">Windows (beta)</h2>
       <p>The Windows beta, sent on request (<a href={`mailto:${site.email}?subject=HomeADE%20for%20Windows`}>email for it</a>), runs the same screens in a window and a tray icon. We have not yet tested it on a clean PC, so expect rough edges. It is not yet code-signed, so Windows warns you: click <strong>More info</strong>, then <strong>Run anyway</strong>. Then follow steps 2 to 5 above. When you click <strong>Install</strong> on an agent, HomeADE installs Node.js first, through winget.</p>
@@ -52,7 +55,7 @@ import site from '../../data/site.json';
       <h2 id="trouble">If something goes wrong</h2>
       <ul>
         <li><strong>The HomeADE window says it has no token.</strong> Setup is unfinished. Click the antenna icon, then <strong>Set up this Mac…</strong></li>
-        <li><strong>An agent says it is not signed in.</strong> Open <strong>Settings → Agents on this machine</strong> and click <strong>Sign in</strong>. Finish the login in the terminal, then click <strong>Check again</strong>.</li>
+        <li><strong>An agent says it is not signed in.</strong> Open <strong>Settings → Harness</strong> and click <strong>Sign in</strong> beside the tool under <strong>Programs</strong>. Finish the login in the terminal, then click <strong>Check again</strong>.</li>
         <li><strong>You have no vault yet.</strong> Click <strong>Create a vault</strong> on the Get started card.</li>
         <li><strong>Chats do not start.</strong> Check that one agent is signed in, then click <strong>Restart HomeADE…</strong> in the menu.</li>
       </ul>
