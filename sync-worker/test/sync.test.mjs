@@ -174,3 +174,91 @@ test("a negative time is skipped", async () => {
   assert.deepEqual(json, { rides: {}, meta: null, mt: 0 });
   assert.equal(db.calls.filter((c) => c.op === "batch").length, 0);
 });
+
+// ---- rate limit and body size ----
+const URL_ = `https://sync.example/state?trip=${TRIP}`;
+const send = (env, init = {}) => worker.fetch(new Request(URL_, {
+  method: "POST", body: JSON.stringify({ changes: [{ id: 12, field: "pri", value: "must", t: 5 }] }), ...init,
+  headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.7", Origin: "https://embry.dev", ...(init.headers || {}) },
+}), env);
+
+test("over the limit: 429 with Retry-After, keyed by address, nothing written", async () => {
+  const db = fakeDB();
+  let key;
+  const res = await send({ DB: db, LIMIT: { limit: async (o) => { key = o.key; return { success: false }; } } });
+  assert.equal(res.status, 429);
+  assert.deepEqual(await res.json(), { error: "too many changes, try again in a minute" });
+  assert.equal(res.headers.get("Retry-After"), "60");
+  assert.equal(res.headers.get("Access-Control-Allow-Origin"), "https://embry.dev");
+  assert.equal(res.headers.get("Cache-Control"), "no-store");
+  assert.equal(key, "203.0.113.7");
+  assert.equal(db.calls.length, 0);
+});
+
+test("under the limit, no binding, or a limiter that throws: the change applies", async () => {
+  for (const LIMIT of [{ limit: async () => ({ success: true }) }, undefined, { limit: async () => { throw new Error("down"); } }]) {
+    const db = fakeDB();
+    const res = await send({ DB: db, LIMIT });
+    assert.equal(res.status, 200);
+    assert.equal(db.has(TRIP, 12), true);
+  }
+});
+
+test("GET and OPTIONS are never limited", async () => {
+  let asked = 0;
+  const env = { DB: fakeDB(), LIMIT: { limit: async () => { asked++; return { success: false }; } } };
+  assert.equal((await worker.fetch(new Request(URL_), env)).status, 200);
+  assert.equal((await worker.fetch(new Request(URL_, { method: "OPTIONS" }), env)).status, 204);
+  assert.equal(asked, 0);
+});
+
+test("a bad trip code is refused before the limiter is asked", async () => {
+  let asked = 0;
+  const res = await worker.fetch(new Request("https://sync.example/state?trip=x", { method: "POST", body: "{}" }),
+    { DB: fakeDB(), LIMIT: { limit: async () => { asked++; return { success: true }; } } });
+  assert.equal(res.status, 400);
+  assert.equal(asked, 0);
+});
+
+test("a full 200-change body with 2,000 characters of settings fits", async () => {
+  const db = fakeDB();
+  // the longest change the worker accepts: a 6-digit id, a meal time, a 13-digit time
+  const changes = range(200, 99801).map((id) => ({ id, field: "pri", value: "t1234", t: 1766600000000 }));
+  const meta = { note: "x".repeat(2000 - '{"note":""}'.length) };
+  const text = JSON.stringify({ changes, meta, mt: 1766600000000 });
+  assert.equal(JSON.stringify(meta).length, 2000);
+  assert.ok(text.length < 64 * 1024 / 3, `body is ${text.length} bytes`);
+  const res = await send({ DB: db }, { body: text });
+  assert.equal(res.status, 200);
+  assert.equal(db.count(), 200);
+  assert.deepEqual((await res.json()).meta, meta);
+});
+
+test("a body over 64 KB is refused with 413, by header or by measured size", async () => {
+  const big = JSON.stringify({ changes: [{ id: 12, field: "pri", value: "must", t: 5 }], pad: "x".repeat(64 * 1024) });
+  // the header alone is enough: the body is never read
+  let db = fakeDB();
+  let res = await send({ DB: db }, { headers: { "Content-Length": String(64 * 1024 + 1) } });
+  assert.equal(res.status, 413);
+  assert.deepEqual(await res.json(), { error: "too large" });
+  assert.equal(res.headers.get("Access-Control-Allow-Origin"), "https://embry.dev");
+  // no header (a stream has none): the text read is measured
+  db = fakeDB();
+  const req = new Request(URL_, { method: "POST", body: new Blob([big]).stream(), duplex: "half" });
+  assert.equal(req.headers.get("Content-Length"), null);
+  res = await worker.fetch(req, { DB: db });
+  assert.equal(res.status, 413);
+  assert.equal(db.calls.length, 0);
+  // bytes, not characters: 30,000 three-byte characters are 90 KB
+  res = await send({ DB: fakeDB() }, { body: JSON.stringify({ pad: "€".repeat(30000) }) });
+  assert.equal(res.status, 413);
+});
+
+test("a body exactly at 64 KB is read", async () => {
+  const shell = JSON.stringify({ changes: [{ id: 12, field: "pri", value: "must", t: 5 }], pad: "" });
+  const text = shell.replace('"pad":""', `"pad":"${"x".repeat(64 * 1024 - shell.length)}"`);
+  assert.equal(text.length, 64 * 1024);
+  const db = fakeDB();
+  assert.equal((await send({ DB: db }, { body: text })).status, 200);
+  assert.equal(db.has(TRIP, 12), true);
+});

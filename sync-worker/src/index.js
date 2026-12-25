@@ -2,6 +2,7 @@
 // GET  /state?trip=CODE           -> { rides: { [id]: {pri, pt, done, dt} } }
 // POST /state?trip=CODE  {changes:[{id, field:"pri"|"done", value, t}], meta?:{…}, mt?} -> same as GET, after applying
 // meta = the trip's settings (date, gate, close, fireworks); newest mt wins. GET also returns {meta, mt}.
+// POST only: one address gets 60 a minute (429, Retry-After: 60) and a body over 64 KB is refused (413).
 // t and mt are the sender's Date.now() in ms. One more than 5 minutes ahead of the server's clock is stored as the
 // server's time, so a wrong clock or a forged time cannot lock a row; a row already stored that far ahead takes any change.
 const ORIGINS = [/^https:\/\/(www\.)?embry\.dev$/, /^http:\/\/(localhost|127\.0\.0\.1):\d+$/];
@@ -9,6 +10,7 @@ const PRI = new Set(["das", "must", "opt", "wont"]);
 const MAX_ID = 100000;   // Queue-Times ride ids are far below this
 const MAX_AHEAD = 5 * 60 * 1000;   // how far ahead of the server a sender's clock may run, in ms
 const MAX_ROWS = 500;    // rows one trip may hold; past this, only ids it already has are updated
+const MAX_BODY = 64 * 1024;   // bytes in one POST; 200 of the longest changes plus 2,000 characters of settings is under 20 KB
 // The cap is checked by the database inside each insert, so requests that arrive together cannot pass it:
 // a row goes in only when the trip already has that id or still has room.
 const ROOM = `(EXISTS (SELECT 1 FROM rides WHERE trip=?1 AND id=?2) OR (SELECT COUNT(*) FROM rides WHERE trip=?1) < ${MAX_ROWS})`;
@@ -32,8 +34,24 @@ export default {
     }
 
     if (request.method === "POST") {
+      // Anyone can post to any trip code, so cap each address. No binding (tests, local dev) means no cap,
+      // and a limiter that fails lets the request through: sync matters more than the cap.
+      if (env.LIMIT) {
+        let ok = true;
+        try { ok = (await env.LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") || "unknown" })).success; } catch {}
+        if (!ok) {
+          return new Response(JSON.stringify({ error: "too many changes, try again in a minute" }), { status: 429, headers: { ...headers, "Retry-After": "60" } });
+        }
+      }
+      // Content-Length can be missing or wrong, so the text that was read is measured too.
+      const tooBig = () => new Response(JSON.stringify({ error: "too large" }), { status: 413, headers });
+      if (Number(request.headers.get("Content-Length")) > MAX_BODY) return tooBig();
       let body;
-      try { body = await request.json(); } catch { return new Response(JSON.stringify({ error: "bad json" }), { status: 400, headers }); }
+      try {
+        const text = await request.text();
+        if (new TextEncoder().encode(text).length > MAX_BODY) return tooBig();
+        body = JSON.parse(text);
+      } catch { return new Response(JSON.stringify({ error: "bad json" }), { status: 400, headers }); }
       if (!body || typeof body !== "object" || Array.isArray(body)) {
         return new Response(JSON.stringify({ error: "bad json" }), { status: 400, headers });
       }
