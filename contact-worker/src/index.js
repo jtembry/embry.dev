@@ -9,6 +9,8 @@ import { encodeHeader, replyTo } from './address.js';
 const ALLOWED = ['https://embry.dev', 'https://www.embry.dev', 'http://localhost:4321', 'http://localhost:4329'];
 const FROM = 'form@embry.dev';
 const TO = 'jtembryjr@icloud.com';
+// Bytes in one POST. A 10,000-character message can reach about 120 KB once URL-encoded.
+const MAX_BODY = 256 * 1024;
 
 const oneLine = (s, max) => String(s ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 const b64Body = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/.{76}/g, '$&\r\n');
@@ -125,8 +127,31 @@ export default {
       if (!success) return reply({ ok: false, error: 'Too many messages. Please wait a minute and try again.' }, 429);
     }
 
+    const tooLong = () => reply({ ok: false, error: 'That message is too long.' }, 413);
+    if (Number(req.headers.get('Content-Length')) > MAX_BODY) return tooLong();
+
+    // Content-Length can be missing or wrong, so the bytes are counted as they arrive
+    // and the read stops as soon as the total passes the cap.
     let form;
-    try { form = await req.formData(); } catch { return reply({ ok: false, error: 'Bad form' }, 400); }
+    try {
+      const reader = req.body.getReader();
+      const chunks = [];
+      let total = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > MAX_BODY) {
+          await reader.cancel().catch(() => {});
+          return tooLong();
+        }
+        chunks.push(value);
+      }
+      const bytes = new Uint8Array(total);
+      let at = 0;
+      for (const c of chunks) { bytes.set(c, at); at += c.byteLength; }
+      form = await new Response(bytes, { headers: { 'Content-Type': req.headers.get('Content-Type') || '' } }).formData();
+    } catch { return reply({ ok: false, error: 'Bad form' }, 400); }
 
     // Honeypot: real visitors never see this field. Pretend success so bots move on.
     if (form.get('website')) return reply({ ok: true });
