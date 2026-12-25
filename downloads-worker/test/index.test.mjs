@@ -62,7 +62,7 @@ test("HomeADE.dmg redirects to the latest Mac build (GET and HEAD)", async () =>
   for (const method of ["GET", "HEAD"]) {
     const response = await getLatest(mac(dmg), method);
     assert.equal(response.status, 302);
-    assert.equal(response.headers.get("location"), dmg);
+    assert.equal(response.headers.get("location"), `${dmg}?from=site`);
     assert.equal(response.headers.get("cache-control"), "no-cache");
   }
 });
@@ -80,19 +80,21 @@ test("HomeADE.dmg with a bad url is a 404", async () => {
 });
 
 // A counted download: the source comes from the user agent, and only the source is stored.
-async function sourceFor(ua, { method = "GET", range } = {}) {
+async function sourceFor(ua, { method = "GET", range, query = "" } = {}) {
   const binds = [];
+  const keys = [];
   const waits = [];
   const object = { httpEtag: '"abc"', size: 4, body: "data", writeHttpMetadata() {}, ...(range ? { range } : {}) };
   const env = {
-    BUCKET: { get: async () => object },
+    BUCKET: { get: async (key) => (keys.push(key), object) },
     DB: { prepare: () => ({ bind: (...args) => (binds.push(args), { run: async () => {} }) }) },
   };
   const headers = {};
   if (ua !== null) headers["user-agent"] = ua;
   if (range) headers.range = "bytes=2-3";
-  await worker.fetch(new Request("https://example.com/HomeADE-1.2.dmg", { method, headers }), env, { waitUntil: (p) => waits.push(p) });
+  await worker.fetch(new Request(`https://example.com/HomeADE-1.2.dmg${query}`, { method, headers }), env, { waitUntil: (p) => waits.push(p) });
   await Promise.all(waits);
+  assert.deepEqual(keys, ["HomeADE-1.2.dmg"], "the query never reaches the file lookup");
   assert.ok(binds.length <= 1);
   if (binds.length) assert.equal(binds[0].length, 3, "day, file, source: no user agent");
   return binds.length ? binds[0][2] : null;
@@ -122,6 +124,25 @@ test("everything else is web", async () => {
   ]) {
     assert.equal(await sourceFor(ua), "web", String(ua));
   }
+});
+
+const safari = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
+
+test("a web download with ?from=site is site", async () => {
+  assert.equal(await sourceFor(safari, { query: "?from=site" }), "site");
+  assert.equal(await sourceFor(null, { query: "?x=1&from=site" }), "site");
+});
+
+test("any other from value stays web", async () => {
+  for (const query of ["?from=Site", "?from=site%20", "?from=evil", "?from=", "?from=evil&from=site", "?site"]) {
+    assert.equal(await sourceFor(safari, { query }), "web", query);
+  }
+});
+
+test("from=site does not rename brew or update, or count a bot", async () => {
+  assert.equal(await sourceFor("Homebrew/4.4.0 curl/8.7.1", { query: "?from=site" }), "brew");
+  assert.equal(await sourceFor("node", { query: "?from=site" }), "update");
+  assert.equal(await sourceFor("Googlebot/2.1", { query: "?from=site" }), null);
 });
 
 test("bots, HEAD and partial ranges are still not counted", async () => {

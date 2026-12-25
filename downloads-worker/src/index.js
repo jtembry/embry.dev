@@ -3,6 +3,8 @@
 // A download counts once: a full GET (200, or a 206 that starts at byte 0 and covers the file), not HEAD,
 // not a bot, not a partial range. Stored per day, file and source; no IP address, no user agent.
 // Source (2026-12-23): brew = Homebrew, update = HomeADE's own updater (Node's fetch, user agent "node"), web = the rest.
+// site (2026-12-25) = a web download that came through HomeADE.dmg, the embry.dev download button: the redirect adds
+// ?from=site. Any other from value is ignored, and the query never reaches the file lookup (the key is the pathname).
 const NAME = /^[A-Za-z0-9._-]+\.(dmg|exe)$/;
 // homeade-latest.json (2026-11-29): the version file HomeADE's startup update check reads. Not counted, not cached.
 const MANIFEST = "homeade-latest.json";
@@ -24,7 +26,14 @@ async function latestMac(env) {
   if (typeof url !== "string" || !url.startsWith("https://downloads.embry.dev/") || !url.endsWith(".dmg")) {
     return new Response("Not found", { status: 404 });
   }
-  return new Response(null, { status: 302, headers: { location: url, "cache-control": "no-cache" } });
+  let location;
+  try {
+    location = new URL(url);
+  } catch {
+    return new Response("Not found", { status: 404 });
+  }
+  location.searchParams.set("from", "site"); // counted as source 'site', not 'web'
+  return new Response(null, { status: 302, headers: { location: location.href, "cache-control": "no-cache" } });
 }
 
 export default {
@@ -33,8 +42,11 @@ export default {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
     let key;
+    let from;
     try {
-      key = decodeURIComponent(new URL(request.url).pathname.slice(1));
+      const url = new URL(request.url);
+      key = decodeURIComponent(url.pathname.slice(1));
+      from = url.searchParams.get("from");
     } catch {
       return new Response("Not found", { status: 404 }); // bad % escape
     }
@@ -78,7 +90,8 @@ export default {
     const whole = offset === 0 && length === object.size;
     const ua = request.headers.get("user-agent") || "";
     if (request.method === "GET" && whole && !BOT.test(ua)) {
-      const source = sourceOf(ua);
+      let source = sourceOf(ua);
+      if (source === "web" && from === "site") source = "site";
       const day = new Date().toISOString().slice(0, 10);
       ctx.waitUntil(
         env.DB.prepare(
