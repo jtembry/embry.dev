@@ -242,7 +242,7 @@ test("a body over 64 KB is refused with 413, by header or by measured size", asy
   assert.equal(res.status, 413);
   assert.deepEqual(await res.json(), { error: "too large" });
   assert.equal(res.headers.get("Access-Control-Allow-Origin"), "https://embry.dev");
-  // no header (a stream has none): the text read is measured
+  // no header (a stream has none): the bytes read are counted
   db = fakeDB();
   const req = new Request(URL_, { method: "POST", body: new Blob([big]).stream(), duplex: "half" });
   assert.equal(req.headers.get("Content-Length"), null);
@@ -261,4 +261,69 @@ test("a body exactly at 64 KB is read", async () => {
   const db = fakeDB();
   assert.equal((await send({ DB: db }, { body: text })).status, 200);
   assert.equal(db.has(TRIP, 12), true);
+});
+
+// A body with no Content-Length, handed over one chunk at a time. `pulled` counts the chunks the worker asked for.
+function streamed(parts) {
+  const state = { pulled: 0, cancelled: false };
+  const body = new ReadableStream({
+    pull(c) {
+      if (state.pulled >= parts.length) return c.close();
+      c.enqueue(parts[state.pulled++]);
+    },
+    cancel() { state.cancelled = true; },
+  }, { highWaterMark: 0 });
+  const req = new Request(URL_, {
+    method: "POST", headers: { "Content-Type": "application/json", Origin: "https://embry.dev" }, body, duplex: "half",
+  });
+  return { req, state };
+}
+
+test("a streamed body over 64 KB is refused with 413, writes nothing and stops reading early", async () => {
+  const db = fakeDB();
+  const chunk = new Uint8Array(16 * 1024).fill(97);
+  const { req, state } = streamed(Array.from({ length: 100 }, () => chunk));
+  assert.equal(req.headers.get("Content-Length"), null);
+  const res = await worker.fetch(req, { DB: db });
+  assert.equal(res.status, 413);
+  assert.deepEqual(await res.json(), { error: "too large" });
+  assert.equal(res.headers.get("Access-Control-Allow-Origin"), "https://embry.dev");
+  assert.equal(db.calls.length, 0);
+  assert.ok(state.cancelled, "the rest of the body is cancelled");
+  assert.ok(state.pulled <= 10, `read ${state.pulled} of 100 chunks`);
+});
+
+test("the rate limit is still checked before the body is read", async () => {
+  const { req, state } = streamed([new Uint8Array(16 * 1024).fill(97)]);
+  const res = await worker.fetch(req, { DB: fakeDB(), LIMIT: { limit: async () => ({ success: false }) } });
+  assert.equal(res.status, 429);
+  assert.equal(state.pulled, 0);
+});
+
+test("a small body in several chunks is saved, with a character split between two of them", async () => {
+  const db = fakeDB();
+  const meta = { note: "café €5" };
+  const bytes = new TextEncoder().encode(JSON.stringify({ changes: [{ id: 12, field: "pri", value: "must", t: 5 }], meta, mt: 9 }));
+  const euro = bytes.indexOf(0xe2);   // first of the three bytes of "€"
+  assert.ok(euro > 20);
+  const parts = [bytes.subarray(0, 10), bytes.subarray(10, euro + 1), bytes.subarray(euro + 1, euro + 2), bytes.subarray(euro + 2)];
+  const { req, state } = streamed(parts);
+  const res = await worker.fetch(req, { DB: db });
+  assert.equal(res.status, 200);
+  assert.equal(state.pulled, 4);
+  const json = await res.json();
+  assert.deepEqual(json.meta, meta);
+  assert.deepEqual(json.rides["12"], { pri: "must", pt: 5, done: null, dt: 0 });
+  assert.equal(db.sql.prepare("SELECT meta FROM trips WHERE trip=?").get(TRIP).meta, JSON.stringify(meta));
+});
+
+test("no body, an empty body or bad JSON is still 400 bad json", async () => {
+  for (const init of [{ body: undefined }, { body: "" }, { body: "{not json" }, { body: "[1]" }]) {
+    const db = fakeDB();
+    const res = await send({ DB: db }, init);
+    assert.equal(res.status, 400);
+    assert.deepEqual(await res.json(), { error: "bad json" });
+    assert.equal(res.headers.get("Access-Control-Allow-Origin"), "https://embry.dev");
+    assert.equal(db.calls.length, 0);
+  }
 });
