@@ -43,14 +43,30 @@ export default {
           return new Response(JSON.stringify({ error: "too many changes, try again in a minute" }), { status: 429, headers: { ...headers, "Retry-After": "60" } });
         }
       }
-      // Content-Length can be missing or wrong, so the text that was read is measured too.
+      // Content-Length can be missing or wrong, so the bytes are counted as they arrive
+      // and the read stops as soon as the total passes the cap.
       const tooBig = () => new Response(JSON.stringify({ error: "too large" }), { status: 413, headers });
       if (Number(request.headers.get("Content-Length")) > MAX_BODY) return tooBig();
       let body;
       try {
-        const text = await request.text();
-        if (new TextEncoder().encode(text).length > MAX_BODY) return tooBig();
-        body = JSON.parse(text);
+        const reader = request.body.getReader();   // no body: this throws and the answer is "bad json"
+        const chunks = [];
+        let total = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          total += value.byteLength;
+          if (total > MAX_BODY) {
+            await reader.cancel().catch(() => {});
+            return tooBig();
+          }
+          chunks.push(value);
+        }
+        // Joined before decoding, so a character split across two chunks survives.
+        const bytes = new Uint8Array(total);
+        let at = 0;
+        for (const c of chunks) { bytes.set(c, at); at += c.byteLength; }
+        body = JSON.parse(new TextDecoder().decode(bytes));
       } catch { return new Response(JSON.stringify({ error: "bad json" }), { status: 400, headers }); }
       if (!body || typeof body !== "object" || Array.isArray(body)) {
         return new Response(JSON.stringify({ error: "bad json" }), { status: 400, headers });
