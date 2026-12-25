@@ -34,19 +34,20 @@ import site from '../../data/site.json';
       <p>The phone reaches the computer through relay.embry.dev, so it works away from home with nothing else to install. The traffic is encrypted with a key that only your phone and your computer hold. See the <a href="/fieldade/privacy">privacy policy</a>.</p>
 
       <h2 id="vault">3. Vault</h2>
-      <p>A vault is a folder of notes. If you have none, tap <strong>Create a vault</strong>, or open <strong>Settings → Choose sources → Vault</strong>, pick your computer, and tap <strong>Create a vault on &lt;machine&gt;…</strong> (your computer's name shows there). The app asks where to put it, then asks for a name. The default is "My Vault."</p>
+      <p>A vault is a folder of notes. If you have none, tap <strong>Create a vault</strong>, or open <strong>Settings → Sources → Vault</strong>, pick your computer, and tap <strong>Create a vault on &lt;machine&gt;…</strong> (your computer's name shows there). The app asks where to put it, then asks for a name. The default is "My Vault."</p>
       <p>The app fills the vault with Ingest, Projects, Areas, Resources, Archive, Zettelkasten, Journal, Outbox, System, and Templates. It adds a Welcome note, a "Getting started" project with three to-dos, and a "Home" area. The vault is plain Markdown, so Obsidian is not needed. To use an existing folder, tap <strong>Choose a folder</strong>.</p>
 
       <h2 id="agents">4. Agents</h2>
-      <p>Chats run in the official Claude Code, Codex, or Grok tool on your computer. The app never holds their logins. Open <strong>Settings → Machines</strong>, pick your computer, and tap <strong>Agents on &lt;machine&gt;</strong>. Each tool shows as installed or not, and signed in or not. Sign in to at least one.</p>
+      <p>Chats run in the official Claude Code, Codex, or Grok tool on your computer. The app never holds their logins. Open <strong>Settings → Machines</strong>, pick your computer, and tap <strong>Agents</strong>. Under <strong>Installed agents</strong>, each tool shows as installed or not, and signed in or not. Sign in to at least one.</p>
       <ol>
         <li>Tap <strong>Install</strong> for a missing tool. Install needs Node.js. Install Node from nodejs.org (or with Homebrew on a Mac), then tap <strong>Check again</strong>.</li>
         <li>Tap <strong>Sign in</strong>. A terminal opens that is already running that tool's own login. Finish the login there.</li>
         <li>Tap <strong>Check again</strong>.</li>
       </ol>
+      <p>When Claude Code is missing, the Get started card shows the line that installs it, with a <strong>Copy</strong> button. Paste it into a terminal on the computer: <code>npm install -g @anthropic-ai/claude-code</code></p>
 
       <h2 id="connectors">5. Connectors</h2>
-      <p>Connectors are optional. Tap <strong>Skip for now</strong> to leave them for later. To add one, open <strong>Settings → Choose sources → Connectors</strong>. Rows for Mail, Calendars, and Tickets show a state and, when something fails, a one-line fix. Tap <strong>+ Add</strong> to choose Gmail, Cloudflare, Google Calendar, or iCloud, or Jira, Yahoo, Fastmail, AOL, any other IMAP mail, and more.</p>
+      <p>Connectors are optional. Tap <strong>Skip for now</strong> to leave them for later. Mail, calendar, and messages are in <strong>Settings → Sources</strong>: open <strong>Mail</strong> or <strong>Calendar</strong> there and tap <strong>Add</strong>. For other services, tap <strong>Open Connectors</strong> on the Get started card, or open <strong>Settings → Harness</strong> and tap <strong>+ Connect a service</strong>. Choose Jira, Cloudflare, GitHub, Stripe, or search for another. A service that fails shows a one-line reason.</p>
       <p>Mail uses an app password. For Gmail, make one at myaccount.google.com/apppasswords. For iCloud, go to account.apple.com, then <strong>Sign-In and Security → App-Specific Passwords</strong>. For calendars, sign in to Google or iCloud on the phone, or allow access to the calendars on the phone.</p>
 
       <h2 id="first-chat">6. Start a chat</h2>
@@ -58,7 +59,7 @@ import site from '../../data/site.json';
 
       <h2 id="more">Add more</h2>
       <ul>
-        <li><strong>Share sheet.</strong> Share a photo, file, or link to FieldADE and it lands in your vault's Inbox. Items shared while the computer is away wait on the phone.</li>
+        <li><strong>Share sheet.</strong> Share a photo, file, or link to FieldADE and it lands in your vault's Ingest folder. Items shared while the computer is away wait on the phone.</li>
         <li><strong>Widget.</strong> On iOS 26 or later, add the FieldADE widget to the home screen.</li>
       </ul>
 
@@ -72,7 +73,7 @@ import site from '../../data/site.json';
       <ul>
         <li><strong>The phone says to set the computer's address.</strong> The phone is not paired. Do step 2.</li>
         <li><strong>The phone says "no end-to-end key."</strong> Make a new pairing code on the computer and scan it again.</li>
-        <li><strong>An agent says it is not signed in.</strong> Open <strong>Settings → Machines</strong>, pick your computer, and tap <strong>Agents on &lt;machine&gt;</strong>. Tap <strong>Sign in</strong>, finish the login in the terminal, then tap <strong>Check again</strong>.</li>
+        <li><strong>An agent says it is not signed in.</strong> Open <strong>Settings → Machines</strong>, pick your computer, and tap <strong>Agents</strong>. Tap <strong>Sign in</strong>, finish the login in the terminal, then tap <strong>Check again</strong>.</li>
         <li><strong>You have no vault yet.</strong> Tap <strong>Create a vault</strong> on the Get started card.</li>
         <li><strong>Chats do not start.</strong> Check that one agent is signed in. Then, on the computer, click <strong>Restart HomeADE…</strong> in the menu. <a href="/homeade/setup#trouble">HomeADE troubleshooting</a> covers a window that says it has no token.</li>
       </ul>
