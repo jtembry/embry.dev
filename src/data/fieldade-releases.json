@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.1",
+    "date": "2026-12-25",
+    "title": "Sage, a voice companion",
+    "notes": [
+      "Sage, a voice companion with its own tab. Talk to it and it answers in a natural voice, remembers what matters to you, and hands work to your other chats.",
+      "Hold the Action button to talk to Sage.",
+      "Project boards: each card moves through lanes from idea to done.",
+      "Kaizen builds small fixes for you to review and release.",
+      "Edit an Ingest note from the phone.",
+      "Videos in replies play inside the chat.",
+      "Wide tables become one card per row, so nothing scrolls sideways.",
+      "Shortcuts and macro pad keys to talk, send and scroll.",
+      "Settings are grouped by area, and Sage has its own section."
+    ]
+  },
+  {
     "version": "1.0.2",
     "date": "2026-11-24",
     "title": "A clearer New note sheet",
