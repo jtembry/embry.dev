@@ -1,5 +1,208 @@
 [
   {
+    "version": "0.5.163",
+    "date": "2026-12-24",
+    "title": "Kaizen releases passing builds by itself",
+    "notes": [
+      "Kaizen can release the builds that pass by itself. The web Kaizen screen has a Releases builds by itself row, and Ready for Release shows when the waiting builds go out.",
+      "Sage no longer wipes its memory notes when one of them cannot be read.",
+      "Pictures in the id, taxes and private folders stay out of chat replies, and the agents' browser will not open those folders.",
+      "The saved copy of sent mail is readable only by your account, and app updates run from a private folder that is cleared afterward."
+    ]
+  },
+  {
+    "version": "0.5.162",
+    "date": "2026-12-24",
+    "title": "The Sage tab icon is white",
+    "notes": [
+      "The Sage tab icon is white."
+    ]
+  },
+  {
+    "version": "0.5.161",
+    "date": "2026-12-24",
+    "title": "Private notes stay out of new chats",
+    "notes": [
+      "Notes tagged private stay out of the context sent to new chats and out of automatic triage planning.",
+      "A tap, key press or typed Enter that a chat makes in the page viewer asks on the phone before it can place an order.",
+      "On the web, Settings → Sources → Vault checks your vault, lists the folders the app uses that are missing, and adds them after one confirm. A connector added by address can go to one agent only.",
+      "Passwords and card numbers stay out of Sage's summary and roll-up, the Sage tab shows the Sage picture as its icon, and Kaizen starts no new work while a release runs."
+    ]
+  },
+  {
+    "version": "0.5.160",
+    "date": "2026-12-24",
+    "title": "Unsubscribe sends only what it must",
+    "notes": [
+      "Unsubscribe by email sends only an unsubscribe code or phrase, to one recipient.",
+      "The relay refuses a repeated request even when the phone's clock runs fast.",
+      "A new command, fa-secret-inventory, lists where each secret on the Mac is kept, by name only.",
+      "A night build's test copy runs in a private folder that is deleted when it stops."
+    ]
+  },
+  {
+    "version": "0.5.159",
+    "date": "2026-12-24",
+    "title": "Sage's picture is a green stencil",
+    "notes": [
+      "Sage's picture is the dome as a green stencil with no white, on the phone and the web."
+    ]
+  },
+  {
+    "version": "0.5.158",
+    "date": "2026-12-23",
+    "title": "An Ingest edit cannot overwrite a newer note",
+    "notes": [
+      "Saving an Ingest note is refused when the note changed while you edited it, so a newer version is not overwritten.",
+      "The agents' browser asks on the phone before a key press or page script can place an order.",
+      "A calendar invite with a bad character code no longer stops Today from loading, and Add to Calendar keeps an event's text from adding lines to the calendar file.",
+      "A shared PowerPoint is capped in how far it unpacks in memory, and a transcription that stops early leaves no audio or summary behind."
+    ]
+  },
+  {
+    "version": "0.5.157",
+    "date": "2026-12-23",
+    "title": "Add says what a connector does",
+    "notes": [
+      "On the web, adding a connector from the directory says what it does before it is sent: the host, which agents get it, and where the sign-in is kept.",
+      "Jira Cloud connects only over https.",
+      "A paired machine's requests stay inside the paths it is allowed, and a note handed between machines carries only real files from its Resources folder.",
+      "When Whisper fails to start, dictation shows an error and deletes the recording."
+    ]
+  },
+  {
+    "version": "0.5.156",
+    "date": "2026-12-23",
+    "title": "Tighter fences around private files",
+    "notes": [
+      "The agent fence blocks the id, taxes and private folders in any letter case, and a paired desktop cannot add folders to another machine's vault.",
+      "Dictation recordings are deleted after use, agent browser screenshots are private and swept after a day, and saved passwords stay off the command line when written to the Keychain.",
+      "The Mac updater refuses an update that the app's developer did not sign.",
+      "Long saved text keeps its dashes, quotes and emoji, and the Add inbox form links to the mail provider's app-password page."
+    ]
+  },
+  {
+    "version": "0.5.155",
+    "date": "2026-12-23",
+    "title": "One release at a time",
+    "notes": [
+      "Only one ship or release runs at a time. A second one joins the first and no longer stops it.",
+      "A ship of every app builds only the apps that changed."
+    ]
+  },
+  {
+    "version": "0.5.154",
+    "date": "2026-12-23",
+    "title": "A page for each connected service",
+    "notes": [
+      "On the web Harness screen, a click on a service row opens that service's page: which agents have it, its sign-in, the last check, Check again and Disconnect.",
+      "A site build that merged but failed to reach GitHub has a Push again button, on the web and the phone.",
+      "The phone refreshes Sage's roll-up when a new note lands."
+    ]
+  },
+  {
+    "version": "0.5.153",
+    "date": "2026-12-23",
+    "title": "Small fixes",
+    "notes": [
+      "This version holds small fixes."
+    ]
+  },
+  {
+    "version": "0.5.152",
+    "date": "2026-12-23",
+    "title": "Small fixes",
+    "notes": [
+      "This version holds small fixes."
+    ]
+  },
+  {
+    "version": "0.5.151",
+    "date": "2026-12-23",
+    "title": "Small fixes",
+    "notes": [
+      "This version holds small fixes."
+    ]
+  },
+  {
+    "version": "0.5.150",
+    "date": "2026-12-23",
+    "title": "Sage's picture is a softened dome",
+    "notes": [
+      "Sage's picture goes back to the dome, softened to near one colour. Its panels warm to sage green as Sage speaks."
+    ]
+  },
+  {
+    "version": "0.5.149",
+    "date": "2026-12-23",
+    "title": "Kaizen never rests",
+    "notes": [
+      "Kaizen starts its next run as soon as the last one has finished its work, with no wait between runs.",
+      "The Kaizen setting Looks for work every now includes 1 and 5 minutes."
+    ]
+  },
+  {
+    "version": "0.5.148",
+    "date": "2026-12-23",
+    "title": "Stop and replay Kaizen jobs on the web",
+    "notes": [
+      "The web Kaizen screen draws each running job as a six-step lane and lists the jobs finished today.",
+      "You can stop a running job, and replay a finished job's chats and log.",
+      "Today shows a Kaizen chip while jobs are working."
+    ]
+  },
+  {
+    "version": "0.5.147",
+    "date": "2026-12-23",
+    "title": "Watch Kaizen work",
+    "notes": [
+      "The web Kaizen screen has a Working now list above Ready for Release. Open a job to read each worker chat and the job log as it runs. The phone's Kaizen screen shows running jobs too.",
+      "Web chat plays movie files saved on your computer.",
+      "Service tiles say what connecting takes: One click or Paste a key.",
+      "After a token rotation the old token expires for good, and a new command, fa-devices, lists and removes the devices enrolled for approvals."
+    ]
+  },
+  {
+    "version": "0.5.146",
+    "date": "2026-12-23",
+    "title": "Groundwork for chat videos",
+    "notes": [
+      "HomeADE can send a movie file in pieces. This is the groundwork for playing videos saved on your computer in a chat."
+    ]
+  },
+  {
+    "version": "0.5.145",
+    "date": "2026-12-22",
+    "title": "Sage has a friendlier picture",
+    "notes": [
+      "A two-leaf sprout replaces the dome photo as Sage's picture, on the phone and the web. Its leaves brighten with Sage's voice."
+    ]
+  },
+  {
+    "version": "0.5.144",
+    "date": "2026-12-22",
+    "title": "The Kaizen scout takes one docs job per run",
+    "notes": [
+      "The Kaizen scout picks at most one docs-only job per run."
+    ]
+  },
+  {
+    "version": "0.5.143",
+    "date": "2026-12-22",
+    "title": "Small fixes",
+    "notes": [
+      "This version holds small fixes."
+    ]
+  },
+  {
+    "version": "0.5.142",
+    "date": "2026-12-22",
+    "title": "Small fixes",
+    "notes": [
+      "This version holds small fixes."
+    ]
+  },
+  {
     "version": "0.5.141",
     "date": "2026-12-21",
     "title": "Sage switches tabs quietly",
