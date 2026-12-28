@@ -1,5 +1,303 @@
 [
   {
+    "version": "0.5.194",
+    "date": "2026-12-28",
+    "title": "New projects start as checklists",
+    "notes": [
+      "On the web page, a new project starts as a checklist unless you tick Code project.",
+      "Sage's memory notes leave out any sentence that holds an access key, for every kind of key the app knows.",
+      "The leak scan spots ElevenLabs keys and the newer OpenAI keys."
+    ]
+  },
+  {
+    "version": "0.5.193",
+    "date": "2026-12-28",
+    "title": "Pair your phone from the Get started card",
+    "notes": [
+      "On the web page, the Get started card has a Pair your phone line that opens the pairing steps in Settings → Machines.",
+      "Models for tasks has a row for Sage's notes, where you pick the Claude or Grok model that writes the nightly roll-up and folds Sage's memory.",
+      "Grok chat titles stay out of the computer's process list."
+    ]
+  },
+  {
+    "version": "0.5.192",
+    "date": "2026-12-28",
+    "title": "Pick the model that writes Distill plans",
+    "notes": [
+      "Models for tasks lets you pick the Claude or Grok model that writes Distill plans, and Grok can be picked to summarize a transcribed recording.",
+      "What Sage remembers on a call stays out of the app's log, which keeps only each step's name, result and length.",
+      "The recipients and subjects of business email stay out of the process list."
+    ]
+  },
+  {
+    "version": "0.5.191",
+    "date": "2026-12-28",
+    "title": "A new vault comes with templates",
+    "notes": [
+      "A new vault gets MOC and Journal templates and a note that explains the Outbox.",
+      "Sage's daily log, its roll-up and new board cards cannot run Templater code in Obsidian.",
+      "A connector key copied to Claude stays out of the process list."
+    ]
+  },
+  {
+    "version": "0.5.190",
+    "date": "2026-12-27",
+    "title": "Grok can write triage plans",
+    "notes": [
+      "Grok can be picked for Triage plans and the Open or done check. Claude steps in when Grok fails.",
+      "Sage's memory notes stay out of the process list."
+    ]
+  },
+  {
+    "version": "0.5.189",
+    "date": "2026-12-27",
+    "title": "Unsubscribe links cannot reach your home network",
+    "notes": [
+      "An unsubscribe link cannot reach an address on your home network, and every redirect is checked.",
+      "On the web page, a connected service's page lists its tools by name.",
+      "Get started says Install Node.js first when Node is missing.",
+      "Text typed in the page viewer stays out of the process list."
+    ]
+  },
+  {
+    "version": "0.5.188",
+    "date": "2026-12-27",
+    "title": "Folding a chat falls back to Grok",
+    "notes": [
+      "Folding one chat into another falls back to Grok when Claude cannot write the handoff."
+    ]
+  },
+  {
+    "version": "0.5.187",
+    "date": "2026-12-27",
+    "title": "Sage's calls know last night's roll-up",
+    "notes": [
+      "Sage's live voice calls carry the newest nightly roll-up.",
+      "Chat tags and Work Log summaries fall back to Grok when Claude cannot answer.",
+      "Chat text stays out of the process list when Claude names a chat or Grok takes a message, and an unsubscribe page is read only up to 200 KB.",
+      "Ingest plans and chat briefs follow the same private-note rule as the rest of the app, and Kaizen's scout and reviewer run as their own agents."
+    ]
+  },
+  {
+    "version": "0.5.186",
+    "date": "2026-12-27",
+    "title": "The Search screen is removed",
+    "notes": [
+      "The search bar in the sidebar and the Search screen are removed."
+    ]
+  },
+  {
+    "version": "0.5.185",
+    "date": "2026-12-25",
+    "title": "The Mac menu pairs a phone for approvals",
+    "notes": [
+      "A phone paired with the Mac menu's pairing code is also enrolled to sign approvals, with a code that works once."
+    ]
+  },
+  {
+    "version": "0.5.184",
+    "date": "2026-12-25",
+    "title": "Chat photos and files are readable only by you",
+    "notes": [
+      "Photos and files sent to a chat are readable only by your account, and so are the reminders, vault health and index logs.",
+      "Distill plans fall back to Grok when Claude cannot answer or is not installed.",
+      "The Tickets reader cannot change anything in Jira."
+    ]
+  },
+  {
+    "version": "0.5.183",
+    "date": "2026-12-25",
+    "title": "Scans stay out of the browser's disk cache",
+    "notes": [
+      "On the web page, scan pages and text photos are no longer kept in the browser's disk cache."
+    ]
+  },
+  {
+    "version": "0.5.182",
+    "date": "2026-12-25",
+    "title": "The security check repeats every 90 days",
+    "notes": [
+      "The security check runs by itself every 90 days and alerts the phone when something is new or a check fails.",
+      "On the web page, Settings → Machines shows how to pair a phone, and Settings search finds it.",
+      "The chat fence refuses wildcards, brace lists and cd into the id, taxes and private folders.",
+      "Every chat is told how to show a picture or play a movie from disk."
+    ]
+  },
+  {
+    "version": "0.5.181",
+    "date": "2026-12-25",
+    "title": "Pictures keep their place when a note moves",
+    "notes": [
+      "When a note moves between machines, each picture keeps its own file even when a name is taken.",
+      "A video link with a stray percent sign no longer stops a chat from drawing.",
+      "The saved chat list and Kaizen status are readable only by your account."
+    ]
+  },
+  {
+    "version": "0.5.180",
+    "date": "2026-12-25",
+    "title": "Dashes, quotes and emoji stay whole in long replies",
+    "notes": [
+      "Dashes, quotes and emoji stay whole in long agent replies.",
+      "A Markdown file shared into the vault cannot run Templater code in Obsidian.",
+      "A terminal chat's key stays out of the process list and the log.",
+      "Kaizen keeps both finished builds when two of them add notes to the same guide file."
+    ]
+  },
+  {
+    "version": "0.5.179",
+    "date": "2026-12-25",
+    "title": "Get started checks every vault folder",
+    "notes": [
+      "On the web page, Get started ticks the vault row only when every needed folder exists, and adds the missing ones in one click.",
+      "A machine keeps its ID when you add it again.",
+      "Moving an Ingest note with more than 40 attachments is refused, where before the extra pictures were dropped.",
+      "Saved copies of business emails are readable only by your account, and the security check lists old pairings."
+    ]
+  },
+  {
+    "version": "0.5.178",
+    "date": "2026-12-25",
+    "title": "The Google connector's page shows what it can do",
+    "notes": [
+      "On the web page, the Google connector's page shows what it can do.",
+      "When a note moves between machines, only attachment files are accepted with it.",
+      "Sage's conversation log is readable only by your account.",
+      "The leak scan of git history knows six more kinds of key."
+    ]
+  },
+  {
+    "version": "0.5.177",
+    "date": "2026-12-25",
+    "title": "One command repeats the security checks",
+    "notes": [
+      "A new command, fa-security-check, repeats the security checks and shows what is new since the last run."
+    ]
+  },
+  {
+    "version": "0.5.176",
+    "date": "2026-12-25",
+    "title": "Auto-speak summaries fall back to Grok",
+    "notes": [
+      "Auto-speak summaries fall back to Grok when Claude cannot answer, and a limit or login message is never spoken."
+    ]
+  },
+  {
+    "version": "0.5.175",
+    "date": "2026-12-25",
+    "title": "A leak scan for the vault and chat logs",
+    "notes": [
+      "The leak scan can check the vault, chat logs and app logs for leaked keys. It prints only the path, line and rule.",
+      "The Open or done check falls back to Grok, and a recording's failed summary tries the other model before giving up.",
+      "The permissions tree judges a path the same way in any letter case."
+    ]
+  },
+  {
+    "version": "0.5.174",
+    "date": "2026-12-25",
+    "title": "Long Claude replies are kept whole",
+    "notes": [
+      "A long Claude reply is kept whole, and a good reply is no longer read as an API error.",
+      "Chat naming and Sage's running memory fall back to Grok when Claude cannot answer."
+    ]
+  },
+  {
+    "version": "0.5.173",
+    "date": "2026-12-25",
+    "title": "Work Log and Jobs are one Log",
+    "notes": [
+      "In More, Work Log and Ingest Log are one Log item: one dated list with All, Work and Jobs.",
+      "Long-press a row in More to add it to the toolbar or remove it. When the toolbar is full, it swaps with a row already there."
+    ]
+  },
+  {
+    "version": "0.5.172",
+    "date": "2026-12-25",
+    "title": "Sage's nightly roll-up falls back to Grok",
+    "notes": [
+      "Sage's nightly roll-up falls back to Grok when Claude cannot answer."
+    ]
+  },
+  {
+    "version": "0.5.171",
+    "date": "2026-12-25",
+    "title": "Browser screenshots cannot overwrite files",
+    "notes": [
+      "The agents' browser saves a screenshot only as a picture, never over another kind of file and never into the id, taxes or private folders.",
+      "The chat fence refuses relative paths into those folders."
+    ]
+  },
+  {
+    "version": "0.5.170",
+    "date": "2026-12-25",
+    "title": "An outside link asks before it starts a chat",
+    "notes": [
+      "On the Mac, a link from outside the app asks before it starts an Opus chat.",
+      "To-dos from notes marked private stay out of the Work Log that agents read."
+    ]
+  },
+  {
+    "version": "0.5.169",
+    "date": "2026-12-25",
+    "title": "Private cards stay out of board chats",
+    "notes": [
+      "Private cards and private project notes stay out of chats started from a board.",
+      "The whole note is checked for the private tag before it is opened or moved to another machine."
+    ]
+  },
+  {
+    "version": "0.5.168",
+    "date": "2026-12-25",
+    "title": "Outside text cannot run code in Obsidian",
+    "notes": [
+      "Shared text and emails saved as notes cannot run Templater code in Obsidian.",
+      "Adding a machine refuses a plain http address on the internet.",
+      "A new vault gets the System/Agents and System/Sage folders, and triage plans fall back to Grok when Claude cannot answer.",
+      "The mail reader shows an email correctly when it contains $$ or a bad picture code, and the agents' browser reads every label on a button before it clicks."
+    ]
+  },
+  {
+    "version": "0.5.167",
+    "date": "2026-12-25",
+    "title": "Failed Kaizen jobs show in orange",
+    "notes": [
+      "On the web Kaizen screen, failed jobs show in orange.",
+      "The Jira and ElevenLabs keys stay out of every chat's environment.",
+      "A ticket chat's pull request is merged automatically only when it names that chat's ticket.",
+      "The Mac window's dictation log is readable only by your account."
+    ]
+  },
+  {
+    "version": "0.5.166",
+    "date": "2026-12-24",
+    "title": "Relayed connections stay on this machine",
+    "notes": [
+      "The relay refuses a request that could name another host, so relayed connections stay on this machine.",
+      "Every privately tagged note stays out of the Kaizen scout's prompt.",
+      "Saved calendar events are readable only by your account and are deleted after a week.",
+      "The Mac's master token stays off command lines in the helper scripts."
+    ]
+  },
+  {
+    "version": "0.5.165",
+    "date": "2026-12-24",
+    "title": "The private tag is honored however it is written",
+    "notes": [
+      "The private tag is honored however a note writes it, including unindented lists and notes with Windows line endings.",
+      "The Mac server's log files in the temp folder are readable only by your account and are never opened through a symlink."
+    ]
+  },
+  {
+    "version": "0.5.164",
+    "date": "2026-12-24",
+    "title": "Notes with two dots in the name can be triaged",
+    "notes": [
+      "Notes with two dots in the name can be triaged and edited.",
+      "When an Ingest note moves to another machine, a picture that another note still uses is kept.",
+      "Saved chat replies, the audit log and the decision log are readable only by your account."
+    ]
+  },
+  {
     "version": "0.5.163",
     "date": "2026-12-24",
     "title": "Kaizen releases passing builds by itself",
