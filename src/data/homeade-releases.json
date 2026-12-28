@@ -1,5 +1,155 @@
 [
   {
+    "version": "0.5.210",
+    "date": "2026-12-28",
+    "title": "Vault text names your own folders",
+    "notes": [
+      "On the web page, Settings and the setup steps name your vault's own folders, not the default names.",
+      "Models for tasks has a Fold handoffs row, where you pick the model that writes the handoff when one chat is folded into another."
+    ]
+  },
+  {
+    "version": "0.5.209",
+    "date": "2026-12-28",
+    "title": "Release chats treat ticket titles as text to read",
+    "notes": [
+      "Jira ticket titles are marked as text to read, not instructions to follow, when a release chat starts."
+    ]
+  },
+  {
+    "version": "0.5.208",
+    "date": "2026-12-28",
+    "title": "Pick the folder for concept notes and MOCs",
+    "notes": [
+      "On the web page, you can pick which existing folder holds your concept notes and which holds your MOCs.",
+      "Access keys are left out of the Work Log lines saved to your notes."
+    ]
+  },
+  {
+    "version": "0.5.207",
+    "date": "2026-12-28",
+    "title": "Agent installs work without an admin password",
+    "notes": [
+      "On Mac and Linux, installing an agent works when npm's shared folder needs an admin password. The agent goes in your own folder.",
+      "A folder the app only guessed was your notes folder can be picked for projects, areas or the inbox."
+    ]
+  },
+  {
+    "version": "0.5.206",
+    "date": "2026-12-28",
+    "title": "File searches stay out of the id, taxes and private folders",
+    "notes": [
+      "A chat cannot start find, grep -r or a similar search from a folder above id, taxes and private.",
+      "Kaizen finds work in a vault whose folders have their own names.",
+      "A key inside a connector's address stays out of the add log and the error message."
+    ]
+  },
+  {
+    "version": "0.5.205",
+    "date": "2026-12-28",
+    "title": "Pick which folder is your inbox",
+    "notes": [
+      "On the web page, you can pick which existing folder is your inbox.",
+      "Replacing a mail inbox keeps the old one until the new sign-in works.",
+      "A mail accounts file with a typo is left as it is, and your inboxes are not erased.",
+      "A scan note cannot pull other notes into its triage plan.",
+      "In triage, sender names and note titles are marked as text to read, not instructions to follow."
+    ]
+  },
+  {
+    "version": "0.5.204",
+    "date": "2026-12-28",
+    "title": "Wildcard searches cannot reach id, taxes and private",
+    "notes": [
+      "A chat's file searches cannot reach the id, taxes and private folders with a wildcard or a brace list."
+    ]
+  },
+  {
+    "version": "0.5.203",
+    "date": "2026-12-28",
+    "title": "Chats treat Jira ticket text as text to read",
+    "notes": [
+      "Jira ticket text is marked as text to read, not instructions to follow, when a ticket starts a chat.",
+      "On Sage's voice calls, old talk and the nightly roll-up are marked the same way."
+    ]
+  },
+  {
+    "version": "0.5.202",
+    "date": "2026-12-28",
+    "title": "The leak scan covers Codex and Gemini chats",
+    "notes": [
+      "The leak scan reads Codex and Gemini chats too.",
+      "The file permissions check covers the sign-in files of Codex, Grok and Gemini.",
+      "Reports from other chats reach Sage marked as text to read, not instructions to follow."
+    ]
+  },
+  {
+    "version": "0.5.201",
+    "date": "2026-12-28",
+    "title": "Sage's permissions use your vault's folder names",
+    "notes": [
+      "Sage's default permissions use your vault's own folder names.",
+      "Project notes are marked as text to read, not instructions to follow, when a board card starts a chat.",
+      "Old talk is marked the same way when Sage writes her long-term memory."
+    ]
+  },
+  {
+    "version": "0.5.200",
+    "date": "2026-12-28",
+    "title": "Agents treat email subjects and event titles as text to read",
+    "notes": [
+      "Email subjects and calendar event titles reach agents marked as text to read, not instructions to follow."
+    ]
+  },
+  {
+    "version": "0.5.199",
+    "date": "2026-12-28",
+    "title": "Sage's morning hello treats calendar text as text to read",
+    "notes": [
+      "Calendar text in Sage's 7 AM hello is marked as text to read, not instructions to follow."
+    ]
+  },
+  {
+    "version": "0.5.198",
+    "date": "2026-12-28",
+    "title": "Pick the folder for projects and areas",
+    "notes": [
+      "On the web page, you can pick which existing folder holds your projects and which holds your areas.",
+      "On the web page, the Pair your phone line on Get started reads Phone connected once a phone connects.",
+      "Chat text is marked as text to read, not instructions to follow, in Distill plans, chat folds and the nightly roll-up.",
+      "The text of a web page an agent reads is marked the same way."
+    ]
+  },
+  {
+    "version": "0.5.197",
+    "date": "2026-12-28",
+    "title": "Check my vault offers the starter templates",
+    "notes": [
+      "Check my vault offers the starter templates to a vault that has none.",
+      "An unsubscribe request goes only to the address that passed the safety check."
+    ]
+  },
+  {
+    "version": "0.5.196",
+    "date": "2026-12-28",
+    "title": "Mail and notes stay out of the browser's disk cache",
+    "notes": [
+      "On the web page, mail, notes and chat history are no longer kept in the browser's disk cache.",
+      "Ingest notes and board card text reach Kaizen's scout and coder marked as text to read, not instructions to follow."
+    ]
+  },
+  {
+    "version": "0.5.195",
+    "date": "2026-12-28",
+    "title": "The addresses you email stay out of the log",
+    "notes": [
+      "The app's log keeps the mail account and counts, not the addresses you email.",
+      "On the web page, adding a connector from the directory asks whether every agent gets it or only one.",
+      "A new command lists how old each app password and token on the Mac is.",
+      "An Ingest scan note cannot open a PDF in the id, taxes or private folders, except its own waiting scan."
+    ]
+  },
+  {
     "version": "0.5.194",
     "date": "2026-12-28",
     "title": "New projects start as checklists",
