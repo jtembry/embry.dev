@@ -26,7 +26,7 @@ import site from '../../data/site.json';
       <h2 id="pair">2. Machine</h2>
       <p>The machine is the computer that runs HomeADE. Pair the phone with it, or <a href="#no-mac">use the phone alone</a>.</p>
       <ol>
-        <li>On the computer, HomeADE's window should show a pairing code. If it does not, click the antenna icon and choose <strong>Pair a phone…</strong>. The <a href="/homeade/setup">HomeADE setup</a> gets you to that window.</li>
+        <li>On the computer, HomeADE's window should show a pairing code. If it does not, click the antenna icon and choose <strong>Pair a phone…</strong>. On Windows, the code is under the tray icon: see <a href="#windows">Windows</a>. The <a href="/homeade/setup">HomeADE setup</a> gets you to that window.</li>
         <li>In FieldADE, open <strong>Settings → Machines</strong> and tap <strong>Scan a pairing code</strong>.</li>
         <li>Point the camera at the code on your computer.</li>
       </ol>
@@ -67,7 +67,12 @@ import site from '../../data/site.json';
       <p>FieldADE can run on its own. In the Machine row, tap <strong>Use the phone alone</strong>. For a vault, tap <strong>Create my phone vault</strong>, and enter an Anthropic API key. Chats then run on the phone and bill that key. To look around first, tap <strong>Try the sample vault</strong> on the Today screen.</p>
 
       <h2 id="windows">Windows</h2>
-      <p>The Windows build is HomeADE, and the beta cannot pair a phone yet. <a href="/homeade/setup#windows">Windows setup</a> covers the installer and the warning Windows shows.</p>
+      <p>The Windows build is HomeADE, and it is a beta. <a href="/homeade/setup#windows">Windows setup</a> covers the installer and the warning Windows shows. To pair a phone with it:</p>
+      <ol>
+        <li>Right-click the HomeADE tray icon and choose <strong>Show pairing code…</strong>. A window opens with the code.</li>
+        <li>The first time, the window says it made an end-to-end key. Press Enter to close the window, and HomeADE restarts. Then choose <strong>Show pairing code…</strong> again.</li>
+        <li>On the phone, open <strong>Settings → Machines</strong>, tap <strong>Scan a pairing code</strong>, and point the camera at the code.</li>
+      </ol>
 
       <h2 id="trouble">If something goes wrong</h2>
       <ul>
