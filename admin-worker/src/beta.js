@@ -7,14 +7,51 @@ export async function beta(env) {
   return results;
 }
 
+// The TestFlight public link, or "" unless it is https on testflight.apple.com (no port, no login part).
+export function testflightLink(v) {
+  let u;
+  try { u = new URL(String(v ?? "").trim()); } catch { return ""; }
+  return u.protocol === "https:" && u.host === "testflight.apple.com" && !u.username && !u.password ? u.href : "";
+}
+
+// The one "you're in" email (card MAR-5). Draft text only: JT pastes it into his mail app, nothing here sends.
+// It claims only what src/pages/fieldade/setup.astro says. /fieldade/beta promises one invite email, so there is no second.
+export const LINK_PLACEHOLDER = "[TestFlight link]";
+export function inviteDraft(link) {
+  return {
+    subject: "You're in the FieldADE beta",
+    body: `Hello,
+
+You're in the FieldADE beta.
+
+Open this link on your iPhone to install the beta:
+${testflightLink(link) || LINK_PLACEHOLDER}
+
+The setup steps are at https://embry.dev/fieldade/setup. Step 1 there points to the App Store. Use the link above for that step.
+
+You need an iPhone with iOS 17 or later. FieldADE pairs with HomeADE, which has to be running on your computer. The setup page covers both, and pairing takes a few minutes once your computer shows a code. HomeADE for Windows cannot pair a phone yet. With no computer, FieldADE can run on its own: see "Without a computer" on the setup page.
+
+One question, after a week of use: what got in your way? Reply to this email with your answer.
+
+Regards,
+Joel
+`,
+  };
+}
+
 export async function betaPage(env) {
   let rows;
   try { rows = await beta(env); } catch (e) { return failed("Beta sign-ups", e.message); }
   const week = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
   const recent = rows.filter((r) => r.created >= week).length;
   const list = rows.map((r) => esc(r.email)).join(", ");
+  const draft = inviteDraft(env.TESTFLIGHT_URL);
+  const linkNote = testflightLink(env.TESTFLIGHT_URL) ? "" : `\n<p class="note" style="margin-top:.5rem"><b>The TestFlight link is not set.</b> The body shows ${esc(LINK_PLACEHOLDER)} in its place. Set TESTFLIGHT_URL in wrangler.toml to the public https://testflight.apple.com link and deploy, or paste the link in by hand.</p>`;
   return `${cards([[num(rows.length), "Signed up"], [num(recent), "Last 7 days"]])}
 <h2>Addresses</h2>${table(rows.map((r) => [esc(r.created), esc(r.email), esc(r.source)]), ["Signed up (UTC)", "Email", "Form"])}
 <h2>Copy all</h2><p class="note">${list || "None yet."}</p>
-<p class="note">Each address appears once. Paste the list into TestFlight's tester invite when the public beta opens.</p>`;
+<p class="note">Each address appears once. Paste the list into TestFlight's tester invite when the public beta opens.</p>
+<h2>Invite email</h2><p><span class="dim">Subject:</span> ${esc(draft.subject)}</p>
+<textarea readonly rows="22" aria-label="Invite email body" style="width:100%;box-sizing:border-box;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:.6rem">${esc(draft.body)}</textarea>${linkNote}
+<p class="note" style="margin-top:.5rem">A draft: nothing is sent from this page. Put the addresses in Bcc, not To, so testers do not see each other. This is the only email before the launch note.</p>`;
 }
