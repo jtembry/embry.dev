@@ -6,6 +6,7 @@
 //                  links down on 2026-11-24; Products and HomeADE Setup link the Mac app again (HomeADE.dmg, 2026-12-12).
 //                  Those button downloads are source 'site' since 2026-12-25.
 // GET /beta        FieldADE beta sign-ups (D1, contact-worker)           beta.js
+// GET /posts       X and Bluesky post drafts from the release notes   posts.js
 // GET /live        the printer camera (live.embry.dev)                live.js
 // GET /api/stats   download numbers as JSON
 // GET /map/        the private LikeC4 system map (static files from map-dist/map, built by build-assets.sh)
@@ -16,6 +17,7 @@ import { esc, num, cards, table, bars, lastDays, failed, shell } from "./layout.
 import { traffic, trafficPage } from "./traffic.js";
 import { prints, printsPage } from "./prints.js";
 import { beta, betaPage } from "./beta.js";
+import { postsPage } from "./posts.js";
 import { livePage, LIVE_JS, LIVE_CSP } from "./live.js";
 
 // Real downloads leave out source 'update' (HomeADE updating itself on a machine that already has it); bySource lists
@@ -71,7 +73,7 @@ async function overviewPage(env) {
 <p class="note">A dash means that source did not answer. Open the card for details.</p>`;
 }
 
-const PAGES = { "/": ["Overview", overviewPage], "/traffic": ["Traffic", trafficPage], "/prints": ["Prints", printsPage], "/downloads": ["Downloads", downloadsPage], "/beta": ["Beta", betaPage], "/live": ["Live", livePage] };
+const PAGES = { "/": ["Overview", overviewPage], "/traffic": ["Traffic", trafficPage], "/prints": ["Prints", printsPage], "/downloads": ["Downloads", downloadsPage], "/beta": ["Beta", betaPage], "/posts": ["Posts", postsPage], "/live": ["Live", livePage] };
 
 export default {
   async fetch(request, env) {
