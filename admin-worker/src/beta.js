@@ -29,7 +29,7 @@ ${testflightLink(link) || LINK_PLACEHOLDER}
 
 The setup steps are at https://embry.dev/fieldade/setup. Step 1 there points to the App Store. Use the link above for that step.
 
-You need an iPhone with iOS 17 or later. FieldADE pairs with HomeADE, which has to be running on your computer. The setup page covers both, and pairing takes a few minutes once your computer shows a code. HomeADE for Windows cannot pair a phone yet. With no computer, FieldADE can run on its own: see "Without a computer" on the setup page.
+You need an iPhone with iOS 17 or later. FieldADE pairs with HomeADE, which has to be running on your computer. The setup page covers both, and pairing takes a few minutes once your computer shows a code. HomeADE for Windows is a beta. To pair with it, right-click the HomeADE tray icon and choose Show pairing code…; the steps are at https://embry.dev/fieldade/setup#windows. With no computer, FieldADE can run on its own: see "Without a computer" on the setup page.
 
 One question, after a week of use: what got in your way? Reply to this email with your answer.
 

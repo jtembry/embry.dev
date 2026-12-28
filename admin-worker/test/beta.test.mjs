@@ -35,6 +35,8 @@ assert.ok(d.body.includes("You're in the FieldADE beta."));
 assert.ok(d.body.includes(`\n${LINK}\n`), "the link on its own line");
 assert.ok(d.body.includes("https://embry.dev/fieldade/setup"));
 assert.ok(d.body.includes("what got in your way?"));
+assert.ok(!/cannot pair/i.test(d.body), "Windows HomeADE can pair a phone");
+assert.ok(d.body.includes("https://embry.dev/fieldade/setup#windows") && d.body.includes("Show pairing code…"), "the Windows pairing steps");
 assert.ok(d.body.endsWith("Regards,\nJoel\n"));
 assert.ok(d.body.includes("your computer") && !/\bMac\b/.test(d.body), "your computer, never your Mac");
 assert.ok(!d.body.includes("[TestFlight link]"));
