@@ -269,6 +269,7 @@ footer.site .social a:hover, footer.site .social a:focus-visible { color: #9be5a
 .contact-actions { margin: 0; }
 .contact-actions .btn { width: 100%; }
 .contact-actions .btn:disabled { opacity: .6; cursor: progress; }
+.contact-privacy { margin: 0; font-size: .85rem; color: var(--ink-2); text-align: center; }
 .book-cal { display: grid; gap: .75rem; justify-items: center; }
 .book-cal-bar { display: grid; grid-template-columns: 2rem 1fr 2rem; align-items: center; width: 100%; max-width: 20rem; }
 .book-cal-month { margin: 0; text-align: center; font-weight: 600; }
