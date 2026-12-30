@@ -5,10 +5,12 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Least privilege (2026-12-30): every job reads only. The build job runs npm install and the Astro build,
+# so its token must not be able to publish; only the deploy job below may, and it runs no repo code.
+# Every `uses:` is pinned to a full commit SHA (a tag can be moved by its owner); the trailing comment
+# names the tag it was read from with `git ls-remote`. scripts/deploy-workflow.test.mjs holds this.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -18,17 +20,29 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: withastro/action@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      # Read at this commit (2026-12-30): a composite action that installs, builds and uploads dist/ with
+      # actions/upload-pages-artifact, which stores a run artifact through the runner's own token and needs
+      # neither pages: write nor id-token: write. The actions it calls inside (pnpm/action-setup@v4,
+      # oven-sh/setup-bun@v2, actions/setup-node@v4, actions/upload-pages-artifact@v3) are named by tag
+      # there and are outside this pin.
+      - uses: withastro/action@56781b97402ce0487b7e61ce2cb960c0e2cc5289 # v3
         with:
           node-version: 22
 
+  # The only job that may publish. It checks out nothing and runs no npm or repo script: it deploys the
+  # artifact the build job uploaded.
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
