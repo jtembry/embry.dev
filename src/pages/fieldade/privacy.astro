@@ -9,7 +9,7 @@ import site from '../../data/site.json';
       <p><em>Last updated December 30, 2026</em></p>
 
       <p>FieldADE is an iPhone app, with an optional desktop app called HomeADE, made by {site.legalName}. This page covers both.</p>
-      <p><strong>The short version:</strong> Embry Development collects nothing. There is no account, no analytics, no advertising, and no tracking. Your notes, chats, and keys stay on your own devices. When the app talks to an AI or voice service (Anthropic, OpenAI, xAI, Google, or ElevenLabs), it talks to that service directly under your own key or login. If you sign in to Google, the app asks for read-only access to your calendars and full access to your Gmail; what it does with each is set out below.</p>
+      <p><strong>The short version:</strong> The apps send Embry Development none of your notes, chats, mail, or keys. There is no account, no analytics, no advertising, and no tracking. The one thing we keep about a person is the email address they type into the beta sign-up form on this site. Your notes, chats, and keys stay on your own devices. When the app talks to an AI or voice service (Anthropic, OpenAI, xAI, Google, or ElevenLabs), it talks to that service directly under your own key or login. If you sign in to Google, the app asks for read-only access to your calendars and full access to your Gmail; what it does with each is set out below.</p>
       <p>The App Store privacy label lists user content (messages, emails and texts, photos, and audio) as "linked to you" because the services you choose to use (Anthropic, OpenAI, xAI, Google, and ElevenLabs) receive what you send them under your own account and may keep it for a time under their own policies. None of it reaches Embry Development, and none of it is used for tracking.</p>
 
       <h2>What stays on your devices</h2>
@@ -37,8 +37,13 @@ import site from '../../data/site.json';
       <h2>The relay</h2>
       <p>To reach your computer away from home, the app can route traffic through relay.embry.dev, a service we run on Cloudflare. Traffic is encrypted end to end with a key that only your phone and your computer hold, so the relay cannot read it. The relay stores two things per HomeADE: a hash of its key and the time it last connected. Cloudflare, as the host, may keep standard connection logs such as IP addresses for a short time.</p>
 
+      <h2>The beta list and downloads</h2>
+      <p>If you join the beta list at <a href="/fieldade/beta">embry.dev/fieldade/beta</a>, we save three things: the email address you typed, which form it came from, and the date and time you signed up. They are stored in a database we run on Cloudflare, and the sign-up also sends us one email with your address in it. We use the address to send you one TestFlight invite and one note at launch, and for nothing else. We do not sell it or share it. To come off the list, write to <a href={`mailto:${site.email}`}>{site.email}</a> and we will delete your address.</p>
+      <p>The form uses your IP address for a moment to limit how often one sender can post. We do not save it with your sign-up.</p>
+      <p>HomeADE installers come from downloads.embry.dev, which we also run on Cloudflare. We count finished downloads by day, by file, and by where they came from (the download button on this site, another web link, Homebrew, or HomeADE's own updater). We store no IP address and no browser details with that count. When HomeADE checks for an update, it reads a small version file from the same address and sends nothing about you. As with the relay, Cloudflare may keep standard connection logs such as IP addresses for a short time.</p>
+
       <h2>Children</h2>
-      <p>FieldADE is not directed at children under 13 and does not knowingly collect data from anyone.</p>
+      <p>FieldADE is not directed at children under 13, and we do not knowingly collect data from children under 13.</p>
 
       <h2>Changes</h2>
       <p>If this policy changes, the new version will appear on this page with a new date.</p>
