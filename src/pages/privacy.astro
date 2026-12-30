@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="embry.dev privacy policy" description="What the embry.dev website collects through its forms and downloads, where it goes, and how to have it deleted.">
+  <section class="section" style="padding-top: calc(var(--header-h) + 2rem)">
+    <div class="wrap">
+      <h1>embry.dev privacy policy</h1>
+      <p>Effective December 30, 2026. This website is run by {site.legalName}. This page says what the site collects, where it goes, and how to have it deleted. The apps have their own pages: <a href="/fieldade/privacy">FieldADE and HomeADE</a> and <a href="/kingdom-guide/privacy">Kingdom Guide</a>.</p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li>The site has no accounts and no ads.</li>
+        <li>What you type into a form is emailed to us so we can answer you. The contact and consultation forms save no copy in a database.</li>
+        <li>The one thing the site saves in a database about a person is the email address typed into the FieldADE beta form.</li>
+      </ul>
+
+      <h2>The contact form</h2>
+      <p>The form asks for your name, your email address, and a message. When you send it, it goes to contact.embry.dev, a service we run on Cloudflare. That service emails us your name, address, and message, along with the address of the page you sent it from, through Cloudflare's email service. The email lands in our mailbox at Apple's iCloud Mail. The service saves no copy in a database.</p>
+
+      <h2>The consultation form</h2>
+      <p>This form goes the same way and adds three things: your phone number, what you want to talk about, and the time you chose. The email to us carries a calendar file with that time, your name, phone number, email address, and topic, so we can put the call on our calendar.</p>
+      <p>The open times shown in the form are worked out in your browser from hours set on this site. The form asks no outside calendar service for them.</p>
+
+      <h2>Your IP address</h2>
+      <p>The form service uses your IP address to limit how often one sender can post: five messages a minute. It is not put in the email and we do not save it. Cloudflare, as the host, may keep standard connection logs such as IP addresses for a short time.</p>
+
+      <h2>The FieldADE beta form</h2>
+      <p>The beta sign-up form at <a href="/fieldade/beta">embry.dev/fieldade/beta</a> saves the email address you type. The <a href="/fieldade/privacy">FieldADE privacy policy</a> says what is kept with it and how to come off the list.</p>
+
+      <h2>Downloads</h2>
+      <p>HomeADE installers come from downloads.embry.dev, which we also run on Cloudflare. We count finished downloads by day, by file, and by where they came from. We store no IP address and no browser details with that count.</p>
+
+      <h2>Visit counts and your browser</h2>
+      <p>Pages on this site load Cloudflare Web Analytics, which counts visits for us. If you switch the site's look, your browser remembers the choice on your own device; it is not sent to us.</p>
+
+      <h2>Other sites</h2>
+      <p>Some buttons open another company's site: Cal.com to book a time, and Stripe to pay for a shop order. What you type there goes to that company under its own privacy policy.</p>
+
+      <h2>What we do with it, and how to delete it</h2>
+      <p>We use what you send to answer you and to hold the call you asked for. We do not sell it or share it. Messages stay in our mailbox until we delete them. To have yours deleted, email <a href={`mailto:${site.email}?subject=${encodeURIComponent('Delete my message')}`}>{site.email}</a> and we will delete it.</p>
+
+      <h2>Children</h2>
+      <p>This site is not directed at children under 13, and we do not knowingly collect data from children under 13.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, this page will show the new version and its date.</p>
+
+      <h2>Contact</h2>
+      <p>{site.legalName}, {site.location}. Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>

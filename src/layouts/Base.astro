@@ -78,6 +78,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Project inqui
         <input type="hidden" name="page" />
         <p class="contact-status" role="status" aria-live="polite"></p>
         <p class="contact-actions"><button class="btn btn-primary" type="submit">Send message</button></p>
+        <p class="contact-privacy">What happens to what you send: <a href="/privacy">privacy policy</a>.</p>
       </form>
     </dialog>
     {site.booking && (
@@ -115,6 +116,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Project inqui
           <input type="hidden" name="slotEnd" />
           <p class="contact-status" role="status" aria-live="polite"></p>
           <p class="contact-actions"><button class="btn btn-primary" type="submit">Request this time</button></p>
+          <p class="contact-privacy">What happens to what you send: <a href="/privacy">privacy policy</a>.</p>
         </form>
       </dialog>
     )}
@@ -124,7 +126,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Project inqui
         <p>{site.ownerName} <SocialIcons /><br />
           {site.location} · <a href={`mailto:${site.email}`}>{site.email}</a><br />
           <a href="/services">Services</a> · <a href="/products">Products</a></p>
-        <p class="muted">© {new Date().getFullYear()} {site.legalName}. All rights reserved. · <a href="https://admin.embry.dev" rel="nofollow">Sign in</a></p>
+        <p class="muted">© {new Date().getFullYear()} {site.legalName}. All rights reserved. · <a href="/privacy">Privacy</a> · <a href="https://admin.embry.dev" rel="nofollow">Sign in</a></p>
       </div>
     </footer>
     <script>
