@@ -37,13 +37,19 @@ assert.ok(d.body.includes("https://embry.dev/fieldade/setup"));
 assert.ok(d.body.includes("what got in your way?"));
 assert.ok(!/cannot pair/i.test(d.body), "Windows HomeADE can pair a phone");
 assert.ok(d.body.includes("https://embry.dev/fieldade/setup#windows") && d.body.includes("Show pairing code…"), "the Windows pairing steps");
-assert.ok(d.body.endsWith("Regards,\nJoel\n"));
+const WHY = "because you signed up for the FieldADE beta at https://embry.dev/fieldade/beta";
+const REMOVE = 'reply with the word "remove"';
+assert.ok(d.body.includes("\nRegards,\nJoel\n\n--\n"), "the sign-off, then the footer");
+assert.ok(d.body.includes(WHY) && d.body.includes(REMOVE) && d.body.includes("no more mail"), "with a link: why they got it and how to leave");
+assert.ok(d.body.indexOf(WHY) > d.body.indexOf("Regards,\nJoel"), "the footer is under the sign-off");
+assert.ok(!/unsubscribe/i.test(d.body), "no automatic unsubscribe is claimed");
 assert.ok(d.body.includes("your computer") && !/\bMac\b/.test(d.body), "your computer, never your Mac");
 assert.ok(!d.body.includes("[TestFlight link]"));
 for (const bad of [undefined, "", "not a url", "http://testflight.apple.com/join/x", "https://testflight.apple.com.evil.example/join/x", "https://evil.example/testflight.apple.com", "https://u:p@testflight.apple.com/join/x", "https://testflight.apple.com:8443/join/x", "javascript:alert(1)"]) {
   assert.equal(testflightLink(bad), "", `rejected: ${bad}`);
   const b = inviteDraft(bad).body;
   assert.ok(b.includes("\n[TestFlight link]\n"), `placeholder for: ${bad}`);
+  assert.ok(b.includes(WHY) && b.includes(REMOVE), `no link: why they got it and how to leave, for: ${bad}`);
   if (bad) assert.ok(!b.includes(bad), `bad link never in the body: ${bad}`);
 }
 
@@ -52,6 +58,8 @@ assert.match(html, /Subject:<\/span> You&#39;re in the FieldADE beta/);
 assert.match(html, /<textarea readonly[^>]*>Hello,/);
 assert.ok(html.includes("[TestFlight link]") && html.includes("The TestFlight link is not set."), "no var: placeholder and a note");
 assert.match(html, /addresses in Bcc/);
+assert.ok(html.includes("reply with the word &quot;remove&quot;") && !html.includes('reply with the word "remove"'), "the body is escaped in the page");
+assert.match(html, /Leave anyone who replied &quot;remove&quot; out of the launch note\./);
 assert.ok(!/<script/i.test(html), "no client script");
 const set = await (await get("/beta", DB, { TESTFLIGHT_URL: LINK })).text();
 assert.ok(set.includes(LINK) && !set.includes("[TestFlight link]") && !set.includes("link is not set"), "var set: the link, no note");
