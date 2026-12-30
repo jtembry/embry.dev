@@ -16,6 +16,7 @@ export function testflightLink(v) {
 
 // The one "you're in" email (card MAR-5). Draft text only: JT pastes it into his mail app, nothing here sends.
 // It claims only what src/pages/fieldade/setup.astro says. /fieldade/beta promises one invite email, so there is no second.
+// The footer under the sign-off is the opt-out (card MAR-17): JT sends by hand, so a reply is how a person leaves the list.
 export const LINK_PLACEHOLDER = "[TestFlight link]";
 export function inviteDraft(link) {
   return {
@@ -35,6 +36,9 @@ One question, after a week of use: what got in your way? Reply to this email wit
 
 Regards,
 Joel
+
+--
+You got this email because you signed up for the FieldADE beta at https://embry.dev/fieldade/beta. To be taken off the list, reply with the word "remove". You will get no more mail.
 `,
   };
 }
@@ -52,6 +56,6 @@ export async function betaPage(env) {
 <h2>Copy all</h2><p class="note">${list || "None yet."}</p>
 <p class="note">Each address appears once. Paste the list into TestFlight's tester invite when the public beta opens.</p>
 <h2>Invite email</h2><p><span class="dim">Subject:</span> ${esc(draft.subject)}</p>
-<textarea readonly rows="22" aria-label="Invite email body" style="width:100%;box-sizing:border-box;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:.6rem">${esc(draft.body)}</textarea>${linkNote}
-<p class="note" style="margin-top:.5rem">A draft: nothing is sent from this page. Put the addresses in Bcc, not To, so testers do not see each other. This is the only email before the launch note.</p>`;
+<textarea readonly rows="26" aria-label="Invite email body" style="width:100%;box-sizing:border-box;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:.6rem">${esc(draft.body)}</textarea>${linkNote}
+<p class="note" style="margin-top:.5rem">A draft: nothing is sent from this page. Put the addresses in Bcc, not To, so testers do not see each other. This is the only email before the launch note. Leave anyone who replied &quot;remove&quot; out of the launch note.</p>`;
 }
