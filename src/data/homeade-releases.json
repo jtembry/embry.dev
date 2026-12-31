@@ -6,7 +6,7 @@
     "notes": [
       "In Settings → Sources → Calendar, a computer with no calendars now says that no calendar from it has reached HomeADE yet, that Add below signs in to Google, and that other calendars come from the calendar app on that computer. Before, it said only No calendars there.",
       "In Settings → Sources → Mail, a computer with no inbox now says that none is connected there and that Add below connects one.",
-      "When no computer in the list reads email, the Mail panel now says so in one line: HomeADE on that computer does not read email. Before, the panel was blank.",
+      "When no computer in the list reads email, the Mail panel now says so in one line: HomeADE does not read email on any of these computers. With one computer in the list, the line names it. Before, the panel was blank.",
       "A read that failed or is still running keeps its old text, so nothing says that none is connected before HomeADE knows."
     ]
   },
