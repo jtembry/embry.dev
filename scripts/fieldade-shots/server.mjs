@@ -55,7 +55,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/commands') return json(res, 200, { commands: [] });
   if (url.pathname === '/skills') return json(res, 200, { skills: [] });
   if (url.pathname === '/folders') return json(res, 200, { folders: [] });
-  if (url.pathname === '/mail/accounts') return json(res, 200, { accounts: [] });
+  if (url.pathname === '/mail/accounts') return json(res, 200, { accounts: [{ name: 'gmail', label: 'Gmail', user: 'office@example.com', kind: 'gmail', imap: 'imap.gmail.com' }] });
   if (url.pathname === '/task-models') return json(res, 200, { models: [] });
   if (url.pathname === '/vault') return json(res, 200, { path: '~/second_brain', vault: '~/second_brain' });
   // What the app asks first: name, features (turn on Mission Control, email, texts, scans), models.

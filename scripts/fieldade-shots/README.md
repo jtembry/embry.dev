@@ -154,3 +154,9 @@ sips -z 814 1200 /tmp/fa-shots/homeade-dos.png --out ../../public/work/homebase-
 ```
 
 The script opens the Agents screen, clicks the FieldADE chat's title (the row's ⋯ button is a menu), waits for the scripted reply and the Allow / Deny card, and shoots each look at 1200×814 in the dark color scheme. The footer version comes from `src/data/homeade-releases.json`. Playwright is the real home base's `node_modules/playwright`.
+
+## Notes from the 1.2 retake (2026-12-30)
+
+- FieldADE 1.2 merges email from every inbox a machine lists, so `server.mjs` answers `/mail/accounts` with one made-up Gmail inbox (office@example.com). With an empty list the Email shots come up blank.
+- The chat does not scroll to the newest message when the Allow card arrives. In the /tmp copy only, add a demo hook that scrolls to the last message for about 20 s after it arrives, or the reply sits hidden below the card.
+- The checked-in `.xcodeproj` can lag `project.yml` (the 1.2 export reported version 1.1). No version shows in these shots, so it does not matter here; run xcodegen in the copy if it ever does.
