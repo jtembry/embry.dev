@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.5.236",
+    "date": "2026-12-31",
+    "title": "Text you select in an Outbox draft pastes as plain text",
+    "notes": [
+      "Text you select and copy from an Outbox draft now goes to the clipboard as plain text. Before, the copy carried the page's colors, so with a dark look a draft pasted into an email could come out white on a white page and seem empty.",
+      "The COPY button already copied plain text and works as before."
+    ]
+  },
+  {
+    "version": "0.5.235",
+    "date": "2026-12-31",
+    "title": "The Email page no longer says there is no account before it has checked",
+    "notes": [
+      "An empty Email page now says Checking mail… while the first read runs, and Inbox is clear. when an inbox is connected or HomeADE can't tell.",
+      "It says that mail shows once an inbox is connected, with an Add an email account button, only when it is sure there is none."
+    ]
+  },
+  {
+    "version": "0.5.234",
+    "date": "2026-12-31",
+    "title": "Chat names follow the Grok first setting, and the folder fence follows the shell",
+    "notes": [
+      "With Small jobs run on set to Grok first, Grok now names every chat, and Claude gets one try if Grok fails. A model you picked for Name chats still wins, and Claude first works as before.",
+      "The fence around private folders now follows a chat's shell. Before, a chat could change folder in one command and reach a fenced folder by its short name in the next. This covers chats that run with the fence, such as night and agent chats."
+    ]
+  },
+  {
     "version": "0.5.233",
     "date": "2026-12-31",
     "title": "The Hooks list hides short keys and passwords",
