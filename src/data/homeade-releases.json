@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.5.227",
+    "date": "2026-12-31",
+    "title": "Pick the model for chat tags and log summaries",
+    "notes": [
+      "Models for actions has a new row, Chat tags and log summaries. It sets which model tags a chat after its first reply and writes the Work Log line when the chat closes.",
+      "Left on Automatic, that job follows Small jobs run on, so Grok first now covers it too. If the picked model cannot answer, the other company's model does.",
+      "On the web page, Today on a new vault says what Due and Next actions will list. A vault that has projects and a clear day reads as before."
+    ]
+  },
+  {
     "version": "0.5.226",
     "date": "2026-12-31",
     "title": "Empty Harness lists and an idle Kaizen say what they are",
