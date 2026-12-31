@@ -6,6 +6,7 @@
 //                  links down on 2026-11-24; Products and HomeADE Setup link the Mac app again (HomeADE.dmg, 2026-12-12).
 //                  Those button downloads are source 'site' since 2026-12-25.
 // GET /beta        FieldADE beta sign-ups (D1, contact-worker)           beta.js
+// POST /beta/remove  takes one address off the beta list (form on /beta; same-origin only)
 // GET /posts       X and Bluesky post drafts from the release notes   posts.js
 // GET /live        the printer camera (live.embry.dev)                live.js
 // GET /api/stats   download numbers as JSON
@@ -16,7 +17,7 @@ import { verifyAccess } from "./access.js";
 import { esc, num, cards, table, bars, lastDays, failed, shell } from "./layout.js";
 import { traffic, trafficPage } from "./traffic.js";
 import { prints, printsPage } from "./prints.js";
-import { beta, betaPage } from "./beta.js";
+import { beta, betaPage, removeSignup } from "./beta.js";
 import { postsPage } from "./posts.js";
 import { livePage, LIVE_JS, LIVE_CSP } from "./live.js";
 
@@ -73,6 +74,41 @@ async function overviewPage(env) {
 <p class="note">A dash means that source did not answer. Open the card for details.</p>`;
 }
 
+// Reads a small form body, counting bytes as they arrive (Content-Length can be missing or wrong). null = over the cap.
+const MAX_FORM = 4096;
+async function smallForm(request) {
+  if (Number(request.headers.get("Content-Length")) > MAX_FORM) return null;
+  const chunks = [];
+  let total = 0;
+  if (request.body) {
+    const reader = request.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_FORM) { await reader.cancel().catch(() => {}); return null; }
+      chunks.push(value);
+    }
+  }
+  const bytes = new Uint8Array(total);
+  let at = 0;
+  for (const c of chunks) { bytes.set(c, at); at += c.byteLength; }
+  return new URLSearchParams(new TextDecoder().decode(bytes));
+}
+
+// POST /beta/remove, already past verifyAccess. The Origin check stops another site from posting through JT's login.
+async function removeBeta(request, env, url, hdr) {
+  const text = (msg, status, more = {}) => new Response(msg, { status, headers: { ...hdr, "Content-Type": "text/plain; charset=utf-8", ...more } });
+  if (request.method !== "POST") return text("Method not allowed", 405, { Allow: "POST" });
+  if (request.headers.get("Origin") !== url.origin) return text("This form can only be sent from the admin site.", 403);
+  const form = await smallForm(request);
+  if (!form) return text("That request is too large.", 413);
+  let gone;
+  try { gone = await removeSignup(env, form.get("email")); } catch { return text("The address could not be removed: the database did not answer. Nothing was changed. Try again.", 502); }
+  if (gone === null) return text("That is not a valid email address.", 400);
+  return new Response(null, { status: 303, headers: { ...hdr, Location: `${url.origin}/beta` } });
+}
+
 const PAGES = { "/": ["Overview", overviewPage], "/traffic": ["Traffic", trafficPage], "/prints": ["Prints", printsPage], "/downloads": ["Downloads", downloadsPage], "/beta": ["Beta", betaPage], "/posts": ["Posts", postsPage], "/live": ["Live", livePage] };
 
 export default {
@@ -96,9 +132,10 @@ export default {
       return new Response(JSON.stringify(body), { status, headers: { ...hdr, "Content-Type": "application/json; charset=utf-8" } });
     }
     if (url.pathname === "/live.js") return new Response(LIVE_JS, { headers: { ...hdr, "Content-Type": "text/javascript; charset=utf-8" } });
+    if (url.pathname === "/beta/remove") return removeBeta(request, env, url, hdr);
     const page = PAGES[url.pathname];
     if (!page) return new Response("Not found", { status: 404, headers: hdr });
     const [title, render] = page;
-    return new Response(shell(url.pathname, title, auth.email, await render(env)), { headers: { ...hdr, "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": url.pathname === "/live" ? LIVE_CSP : "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" } });
+    return new Response(shell(url.pathname, title, auth.email, await render(env)), { headers: { ...hdr, "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": url.pathname === "/live" ? LIVE_CSP : `default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action ${url.pathname === "/beta" ? "'self'" : "'none'"}` } });
   },
 };

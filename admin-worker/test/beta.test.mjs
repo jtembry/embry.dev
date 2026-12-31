@@ -1,6 +1,6 @@
 // node test/beta.test.mjs : /beta lists sign-ups from real SQL, escapes them, drafts the invite email, and survives a failed read.
 import worker from "../src/index.js";
-import { inviteDraft, testflightLink } from "../src/beta.js";
+import { inviteDraft, testflightLink, removeSignup } from "../src/beta.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
@@ -19,7 +19,10 @@ sq.exec(readFileSync(new URL("../../contact-worker/schema.sql", import.meta.url)
 const now = new Date().toISOString().slice(0, 16).replace("T", " ");
 sq.prepare("INSERT INTO beta_signups VALUES (?, ?, ?)").run("a<b>@example.com", "fieldade-beta", now);
 sq.prepare("INSERT INTO beta_signups VALUES (?, ?, ?)").run("old@example.com", "fieldade-beta", "2020-01-01 00:00");
-const DB = { prepare: (sql) => ({ all: async () => ({ results: sq.prepare(sql).all().map((r) => ({ ...r })) }) }) };
+const DB = { prepare: (sql) => ({
+  all: async () => ({ results: sq.prepare(sql).all().map((r) => ({ ...r })) }),
+  bind: (...args) => ({ run: async () => ({ meta: { changes: Number(sq.prepare(sql).run(...args).changes) } }) }),
+}) };
 
 const html = await (await get("/beta", DB)).text();
 assert.match(html, /<b>2<\/b><span>Signed up<\/span>/);
@@ -70,4 +73,51 @@ const down = { prepare: () => ({ all: async () => { throw new Error("D1 down"); 
 const bad = await get("/beta", down);
 assert.equal(bad.status, 200);
 assert.match(await bad.text(), /Beta sign-ups could not load/);
+// Remove: a two-click form per row, no script, and a POST that only this site's own page can send.
+assert.ok(html.includes('<details><summary>Remove</summary><form method="post" action="/beta/remove"><input type="hidden" name="email" value="old@example.com"><button type="submit">Remove old@example.com</button></form></details>'), "each row has a Remove form");
+assert.ok(html.includes('value="a&lt;b&gt;@example.com"') && html.includes("Remove a&lt;b&gt;@example.com</button>"), "the form escapes the address");
+const pageRes = await get("/beta", DB);
+assert.match(pageRes.headers.get("Content-Security-Policy"), /default-src 'none'.*form-action 'self'/, "/beta may post to itself, still no scripts");
+assert.match((await get("/posts", DB)).headers.get("Content-Security-Policy"), /form-action 'none'/, "other pages still allow no forms");
+
+const count = () => sq.prepare("SELECT COUNT(*) AS n FROM beta_signups").get().n;
+const send = (body, { origin = "https://x", method = "POST", token = true, path = "/beta/remove", DB: db = DB } = {}) => worker.fetch(new Request(`https://x${path}`, {
+  method, body: method === "POST" ? body : undefined,
+  headers: { ...(token ? { "Cf-Access-Jwt-Assertion": `${h}.${p}.${sig}` } : {}), ...(origin ? { Origin: origin } : {}), "Content-Type": "application/x-www-form-urlencoded" },
+}), { ...base, DB: db });
+sq.prepare("INSERT INTO beta_signups VALUES (?, ?, ?)").run("gone@example.com", "fieldade-beta", now);
+assert.equal(count(), 3);
+
+assert.equal((await send("email=gone%40example.com", { token: false })).status, 403, "no login: refused");
+assert.equal((await send("email=gone%40example.com", { origin: "https://evil.example" })).status, 403, "another site: refused");
+assert.equal((await send("email=gone%40example.com", { origin: "" })).status, 403, "no Origin: refused");
+const viaGet = await send("", { method: "GET" });
+assert.equal(viaGet.status, 405, "GET does not delete");
+assert.equal(viaGet.headers.get("Allow"), "POST");
+assert.equal((await send("", { method: "DELETE" })).status, 405);
+for (const badAddr of ["", "email=", "email=nope", "email=a%40b", "email=a+b%40example.com", `email=${"a".repeat(200)}%40example.com`, "other=gone%40example.com"]) assert.equal((await send(badAddr)).status, 400, `bad address: ${badAddr.slice(0, 30)}`);
+assert.equal((await send(`email=gone%40example.com&pad=${"x".repeat(5000)}`)).status, 413, "over 4 KB: refused");
+assert.equal(count(), 3, "nothing deleted by any refused request");
+
+const okRes = await send("email=%20Gone%40Example.COM%20");
+assert.equal(okRes.status, 303, "trimmed and lower-cased, then removed");
+assert.equal(okRes.headers.get("Location"), "https://x/beta");
+assert.equal(okRes.headers.get("Cache-Control"), "no-store");
+assert.equal(count(), 2);
+assert.equal(sq.prepare("SELECT COUNT(*) AS n FROM beta_signups WHERE email = ?").get("gone@example.com").n, 0);
+assert.equal((await send("email=gone%40example.com")).status, 303, "already gone: back to the list");
+assert.equal((await send("email=x%40example.com'%20OR%20'1'%3D'1")).status, 400, "a quote trick is not an address (it has spaces)");
+assert.equal((await send("email=x'OR'1'='1%40example.com")).status, 303, "a quote in the value is bound, not run");
+assert.equal(count(), 2, "only the named row went");
+
+assert.equal(await removeSignup({ DB }, "old@example.com "), true);
+assert.equal(await removeSignup({ DB }, "old@example.com"), false, "second time: no row");
+assert.equal(await removeSignup({ DB }, "not an address"), null);
+assert.equal(await removeSignup({ DB }, undefined), null);
+assert.equal(count(), 1);
+
+const downRes = await send("email=a%40example.com", { DB: { prepare: () => ({ bind: () => ({ run: async () => { throw new Error("D1 down"); } }) }) } });
+assert.equal(downRes.status, 502);
+assert.match(await downRes.text(), /could not be removed/);
+assert.equal((await get("/beta/remove/x", DB)).status, 404);
 console.log("beta ok");
