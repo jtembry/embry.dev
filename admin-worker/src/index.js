@@ -124,10 +124,10 @@ export default {
       const res = await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);
       for (const [k, v] of Object.entries(hdr)) out.headers.set(k, v);
-      // Only this site may frame the map and wiki. A second policy is added beside any the file already has (a comma
-      // joins two policies and the browser enforces both); no script or style rule, since these sites run their own.
-      const own = res.headers.get("Content-Security-Policy");
-      out.headers.set("Content-Security-Policy", own ? `${own}, frame-ancestors 'self'` : "frame-ancestors 'self'");
+      // Only this site may frame the map and wiki. The rule goes out as a second Content-Security-Policy header beside
+      // any the file already has: the browser enforces both, where a "; frame-ancestors" tacked onto a policy that
+      // already names frame-ancestors would be ignored. No script or style rule, since these sites run their own.
+      out.headers.append("Content-Security-Policy", "frame-ancestors 'self'");
       out.headers.set("X-Frame-Options", "SAMEORIGIN");
       return out;
     }

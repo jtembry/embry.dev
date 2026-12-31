@@ -96,7 +96,10 @@ for (const path of ["/map/", "/wiki/guide/"]) {
   assert.equal(plain.headers.get("Cache-Control"), "no-store");
   assert.equal(await plain.text(), "<p>map</p>");
   const kept = await get(path, DB, { ASSETS: asset("script-src 'self'") });
+  // A second header, not text glued onto the first: get() shows the two headers joined by ", ".
   assert.equal(kept.headers.get("Content-Security-Policy"), "script-src 'self', frame-ancestors 'self'", `${path}: the file's own policy is kept`);
+  const loose = await get(path, DB, { ASSETS: asset("frame-ancestors *") });
+  assert.equal(loose.headers.get("Content-Security-Policy"), "frame-ancestors *, frame-ancestors 'self'", `${path}: a loose rule in the file does not cancel ours`);
 }
 
 const count = () => sq.prepare("SELECT COUNT(*) AS n FROM beta_signups").get().n;
