@@ -1,5 +1,24 @@
 [
   {
+    "version": "0.5.241",
+    "date": "2026-12-31",
+    "title": "Empty Messages settings say where texts come from",
+    "notes": [
+      "In Settings → Sources → Messages, an empty panel now says that texts come from the Messages app on a Mac running HomeADE, and that none of these computers is sending them. Before, it said only No machine paired here reads Messages.",
+      "A computer that could not be read is now named, with a line that Messages from there may be missing. It shows alone, or under the checkboxes of the computers that did answer. Before, such a computer was counted as one that does not read Messages.",
+      "The help about ticking machines now shows only when there is a checkbox to tick. Before, it showed under an empty panel too."
+    ]
+  },
+  {
+    "version": "0.5.240",
+    "date": "2026-12-31",
+    "title": "The JIRA page says what it is for before Jira is connected",
+    "notes": [
+      "Before Jira is connected, the JIRA page now says in one line what it is for: your Jira tickets show there once Jira is connected, and a ticket's Send to agent button starts a chat on it. Before, the page showed only the form that connects Jira, or a line that the computer has no Jira.",
+      "The line does not show while the page is reading, after a read that failed, or when Jira is connected and the queue is empty, so nothing says Jira is not connected before HomeADE knows."
+    ]
+  },
+  {
     "version": "0.5.239",
     "date": "2026-12-31",
     "title": "Empty Calendar and Mail settings say what to press",
