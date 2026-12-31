@@ -1,5 +1,28 @@
 [
   {
+    "version": "0.5.239",
+    "date": "2026-12-31",
+    "title": "Empty Calendar and Mail settings say what to press",
+    "notes": [
+      "In Settings → Sources → Calendar, a computer with no calendars now says that no calendar from it has reached HomeADE yet, that Add below signs in to Google, and that other calendars come from the calendar app on that computer. Before, it said only No calendars there.",
+      "In Settings → Sources → Mail, a computer with no inbox now says that none is connected there and that Add below connects one.",
+      "When no computer in the list reads email, the Mail panel now says so in one line: HomeADE does not read email on any of these computers. With one computer in the list, the line names it. Before, the panel was blank.",
+      "A read that failed or is still running keeps its old text, so nothing says that none is connected before HomeADE knows."
+    ]
+  },
+  {
+    "version": "0.5.238",
+    "date": "2026-12-31",
+    "title": "Search matches words inside notes when search by meaning cannot run, and the Scheduled list hides keys",
+    "notes": [
+      "Search now lists notes that contain every word you typed when search by meaning is not set up on your computer or is not answering. The newest notes come first, each with the passage around the match, and private notes are left out. A line under the results says that these are notes that contain your words, and why. Before, Search showed an error and matched note titles only.",
+      "The Scheduled list now replaces a key or password in a job's name, timing or command with …. This covers cron, launchd, systemd and Windows jobs. Long script names and file paths stay readable. Your own reminders are not changed.",
+      "An empty Release page now says what it is for: finished changes wait there until you release them, both work your chats landed and fixes Kaizen built.",
+      "When Sage sends an alert to the phone, the service log now records the length of the alert and not her words. The alert on the phone is unchanged.",
+      "The two files that hold the waiting-for-release list and the state of a release are now readable by your account only. A file made earlier is closed the next time HomeADE writes it."
+    ]
+  },
+  {
     "version": "0.5.237",
     "date": "2026-12-31",
     "title": "The Calendar page waits before it says No upcoming events, and the Rules list hides keys",
