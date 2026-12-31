@@ -5,7 +5,7 @@
 const BASE = "https://live.embry.dev";
 const SRC = "p2s";
 
-export const LIVE_CSP = `default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src ${BASE} wss://live.embry.dev; media-src blob: ${BASE}; img-src 'none'; base-uri 'none'; form-action 'none'`;
+export const LIVE_CSP = `default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src ${BASE} wss://live.embry.dev; media-src blob: ${BASE}; img-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
 
 export function livePage() {
   return `<style>
