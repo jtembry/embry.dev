@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.230",
+    "date": "2026-12-31",
+    "title": "Models for actions names Grok when Grok runs first",
+    "notes": [
+      "In Settings, Models for actions, when Small jobs run on is set to Grok first, the six rows that follow it now say Automatic: Grok 4.7. Before, they still said Haiku. The rows are Triage plans, Distill plans, Fold handoffs, Open or done, Chat tags and log summaries, and Sage's notes.",
+      "On the web page those lines change as soon as the menu is saved, with no reload. With Claude first the rows read as before. Which model runs each job did not change, only the text."
+    ]
+  },
+  {
     "version": "0.5.229",
     "date": "2026-12-31",
     "title": "A redirect no longer hides a search of id, taxes and private",
