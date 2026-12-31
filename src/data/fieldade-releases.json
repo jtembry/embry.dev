@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.2",
+    "date": "2026-12-30",
+    "title": "Email from every inbox, and a rebuilt Settings",
+    "notes": [
+      "Email from several inboxes in one list, newest first, including Gmail read straight from the phone.",
+      "Settings rebuilt: Sources holds your vault, calendar, mail and messages; search covers every row; nothing is removed without a confirm.",
+      "Sage: let go of the Action button to send, read its nightly roll-up on the Sage tab, and switch to it without a sound. Sage has a new icon.",
+      "Videos saved on your computer play inside the chat.",
+      "Watch Kaizen jobs as they run. Failed builds show in orange with Push again. Releases have their own screen.",
+      "Work Log and Ingest Log are one Log.",
+      "Long-press a row in More to add it to the toolbar.",
+      "Check my vault lists missing folders and adds them.",
+      "Choose which computer files an Ingest note. The phone warns you if a note changed while you edited it.",
+      "Tickets is now JIRA and holds Jira releases.",
+      "Tighter privacy: private notes stay out of chats, pairing links without an encryption key are refused, and a pasted pairing link is cleared from the clipboard."
+    ]
+  },
+  {
     "version": "1.1",
     "date": "2026-12-25",
     "title": "Sage, a voice companion",
