@@ -1,5 +1,134 @@
 [
   {
+    "version": "0.5.224",
+    "date": "2026-12-31",
+    "title": "Empty Messages and Today calendar say what is missing",
+    "notes": [
+      "On the web page, an empty Messages list or Today calendar says what is missing and offers one button to the right place in Settings.",
+      "When a machine could not be read, the page no longer says that no calendar is connected."
+    ]
+  },
+  {
+    "version": "0.5.223",
+    "date": "2026-12-31",
+    "title": "Settings has an Agents, Models and Permissions block",
+    "notes": [
+      "On the web page, Settings shows Agents, Models and Permissions together. Agents lists the agents you made.",
+      "Claude, Codex and Grok are now called Programs and sit under Machines. Agents for actions is now Models for actions.",
+      "Release lists only what waits on you. Finished builds and past releases are in the Log.",
+      "Sage keeps her own voice on longer replies. When she does fall back to the device voice, one line above the chat box says why."
+    ]
+  },
+  {
+    "version": "0.5.222",
+    "date": "2026-12-30",
+    "title": "Internal work only",
+    "notes": [
+      "This version holds internal work only. Nothing you see in HomeADE changed."
+    ]
+  },
+  {
+    "version": "0.5.221",
+    "date": "2026-12-30",
+    "title": "Search is back, with your vault's folder tree",
+    "notes": [
+      "On the web page, Search is back in the sidebar: one box that searches the vault.",
+      "With the box empty, it shows your vault's folders. Click a folder to open it and a note to read it."
+    ]
+  },
+  {
+    "version": "0.5.220",
+    "date": "2026-12-30",
+    "title": "Work Log hashtags no longer hide a project",
+    "notes": [
+      "A hashtag in a Work Log line no longer counts as a tag on the project or area note, so the line cannot hide that project.",
+      "Hashtags in Work Log lines and in to-dos made by Distill are written as code."
+    ]
+  },
+  {
+    "version": "0.5.219",
+    "date": "2026-12-30",
+    "title": "The security check looks for known package holes",
+    "notes": [
+      "The quarterly security check now looks for known holes in the packages HomeADE uses.",
+      "A networking package is updated past a known memory problem."
+    ]
+  },
+  {
+    "version": "0.5.218",
+    "date": "2026-12-30",
+    "title": "Turn remote access off and keep the desktop app",
+    "notes": [
+      "On the web page, Settings, Machines has a Remote access switch. Off, HomeADE answers only this computer, and the pairing is kept for when you turn it back on.",
+      "On the web page, you can pick which existing folder holds your journal and which holds your resources.",
+      "The speech models are pinned to exact versions when they download.",
+      "The tools that build the Windows app are pinned to exact versions."
+    ]
+  },
+  {
+    "version": "0.5.217",
+    "date": "2026-12-30",
+    "title": "Build downloads are checked before they are used",
+    "notes": [
+      "The copy of ffmpeg that comes with HomeADE is checked against a known checksum in every build.",
+      "The Windows build checks its Node download before unpacking it.",
+      "The Windows build's GitHub Actions are pinned to exact commits."
+    ]
+  },
+  {
+    "version": "0.5.216",
+    "date": "2026-12-30",
+    "title": "The access key stays off the command line",
+    "notes": [
+      "When HomeADE opens its page, the access key is no longer on the command line, where other programs on your computer could read it."
+    ]
+  },
+  {
+    "version": "0.5.215",
+    "date": "2026-12-28",
+    "title": "Log tabs read Done and Agent runs",
+    "notes": [
+      "On the web page, the Log tabs read All, Done and Agent runs, and each row is tagged Done or Agent run."
+    ]
+  },
+  {
+    "version": "0.5.214",
+    "date": "2026-12-28",
+    "title": "Disconnecting a service forgets its tool list",
+    "notes": [
+      "When you disconnect a service, HomeADE forgets that service's old tool list."
+    ]
+  },
+  {
+    "version": "0.5.213",
+    "date": "2026-12-28",
+    "title": "Pick Claude or Grok first for small jobs",
+    "notes": [
+      "On the web page, Settings has a Small jobs run on menu: Claude first or Grok first.",
+      "On the Harness home, a connected service's tile opens that service's page."
+    ]
+  },
+  {
+    "version": "0.5.212",
+    "date": "2026-12-28",
+    "title": "A failing service opens its own page",
+    "notes": [
+      "On the web page, a failing service under Needs attention opens its own page, with the sign-in fix on it.",
+      "The Connect Jira form says what the API token can do.",
+      "One-shot Codex runs return text only. They have no shell and no connectors.",
+      "One chat can no longer take the chat list's lock while another is still using it."
+    ]
+  },
+  {
+    "version": "0.5.211",
+    "date": "2026-12-28",
+    "title": "The Jira ticket reader has no file or web tools",
+    "notes": [
+      "The agent that reads Jira tickets runs with no file, shell or web tools.",
+      "Work Log lines are marked as text to read, not instructions to follow, when they are handed to a new chat."
+    ]
+  },
+  {
     "version": "0.5.210",
     "date": "2026-12-28",
     "title": "Vault text names your own folders",
