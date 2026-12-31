@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.232",
+    "date": "2026-12-31",
+    "title": "Auto-speak's spoken summary has its own row in Models for actions",
+    "notes": [
+      "In Settings, Models for actions has a new row, Spoken summaries. It picks the model that writes the short summary Auto-speak reads aloud when a reply has no spoken line of its own. You can pick a Claude or a Grok model. Automatic is the quick Claude model (Haiku), and if the picked model can't answer, the other company's does.",
+      "Left on Automatic, the row follows Small jobs run on. With Grok first, Grok 4.7 writes the summary and Claude is asked second. On a machine with no Grok, Claude writes it as before."
+    ]
+  },
+  {
     "version": "0.5.231",
     "date": "2026-12-31",
     "title": "The repeat security check also covers the embry.dev site's packages",
