@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.5.231",
+    "date": "2026-12-31",
+    "title": "The repeat security check also covers the embry.dev site's packages",
+    "notes": [
+      "This is a maintenance release. Nothing on the screens changed.",
+      "The repeat security check already looked for known holes in HomeADE's own installed packages. It now does the same for the packages the embry.dev site is built from, as a section of its own. It only reads and reports. It never changes a package.",
+      "On a machine that does not have the site's folder, that section counts 0 and the rest of the check runs as before."
+    ]
+  },
+  {
     "version": "0.5.230",
     "date": "2026-12-31",
     "title": "Models for actions names Grok when Grok runs first",
