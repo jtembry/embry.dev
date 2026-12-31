@@ -79,6 +79,25 @@ assert.ok(html.includes('value="a&lt;b&gt;@example.com"') && html.includes("Remo
 const pageRes = await get("/beta", DB);
 assert.match(pageRes.headers.get("Content-Security-Policy"), /default-src 'none'.*form-action 'self'/, "/beta may post to itself, still no scripts");
 assert.match((await get("/posts", DB)).headers.get("Content-Security-Policy"), /form-action 'none'/, "other pages still allow no forms");
+// No other site may frame the admin pages; the map and wiki may be framed by this site only.
+for (const path of ["/", "/beta", "/posts", "/live"]) {
+  const r = await get(path, DB);
+  assert.match(r.headers.get("Content-Security-Policy"), /default-src 'none'.*frame-ancestors 'none'/, `${path}: no framing`);
+  assert.equal(r.headers.get("X-Frame-Options"), "DENY", `${path}: no framing, older browsers`);
+  assert.equal(r.headers.get("Cache-Control"), "no-store");
+}
+assert.match(pageRes.headers.get("Content-Security-Policy"), /form-action 'self'; frame-ancestors 'none'$/, "/beta keeps its form");
+assert.match((await get("/live", DB)).headers.get("Content-Security-Policy"), /script-src 'self'; connect-src https:\/\/live\.embry\.dev wss:\/\/live\.embry\.dev; media-src blob: https:\/\/live\.embry\.dev; img-src 'none'/, "/live keeps its other rules");
+const asset = (csp) => ({ fetch: async () => new Response("<p>map</p>", { headers: { "Content-Type": "text/html", ...(csp ? { "Content-Security-Policy": csp } : {}) } }) });
+for (const path of ["/map/", "/wiki/guide/"]) {
+  const plain = await get(path, DB, { ASSETS: asset() });
+  assert.equal(plain.headers.get("Content-Security-Policy"), "frame-ancestors 'self'", `${path}: same-origin framing only, no script rule`);
+  assert.equal(plain.headers.get("X-Frame-Options"), "SAMEORIGIN");
+  assert.equal(plain.headers.get("Cache-Control"), "no-store");
+  assert.equal(await plain.text(), "<p>map</p>");
+  const kept = await get(path, DB, { ASSETS: asset("script-src 'self'") });
+  assert.equal(kept.headers.get("Content-Security-Policy"), "script-src 'self', frame-ancestors 'self'", `${path}: the file's own policy is kept`);
+}
 
 const count = () => sq.prepare("SELECT COUNT(*) AS n FROM beta_signups").get().n;
 const send = (body, { origin = "https://x", method = "POST", token = true, path = "/beta/remove", DB: db = DB } = {}) => worker.fetch(new Request(`https://x${path}`, {

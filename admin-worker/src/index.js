@@ -124,6 +124,11 @@ export default {
       const res = await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);
       for (const [k, v] of Object.entries(hdr)) out.headers.set(k, v);
+      // Only this site may frame the map and wiki. A second policy is added beside any the file already has (a comma
+      // joins two policies and the browser enforces both); no script or style rule, since these sites run their own.
+      const own = res.headers.get("Content-Security-Policy");
+      out.headers.set("Content-Security-Policy", own ? `${own}, frame-ancestors 'self'` : "frame-ancestors 'self'");
+      out.headers.set("X-Frame-Options", "SAMEORIGIN");
       return out;
     }
     if (url.pathname === "/api/stats") {
@@ -136,6 +141,8 @@ export default {
     const page = PAGES[url.pathname];
     if (!page) return new Response("Not found", { status: 404, headers: hdr });
     const [title, render] = page;
-    return new Response(shell(url.pathname, title, auth.email, await render(env)), { headers: { ...hdr, "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": url.pathname === "/live" ? LIVE_CSP : `default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action ${url.pathname === "/beta" ? "'self'" : "'none'"}` } });
+    // No other site may frame these pages (a framed /beta could have its Remove button clicked through an overlay).
+    // frame-ancestors does not fall back to default-src, so it is named; X-Frame-Options is for older browsers.
+    return new Response(shell(url.pathname, title, auth.email, await render(env)), { headers: { ...hdr, "Content-Type": "text/html; charset=utf-8", "X-Frame-Options": "DENY", "Content-Security-Policy": url.pathname === "/live" ? LIVE_CSP : `default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action ${url.pathname === "/beta" ? "'self'" : "'none'"}; frame-ancestors 'none'` } });
   },
 };
