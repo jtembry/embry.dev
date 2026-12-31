@@ -4,7 +4,7 @@
     "date": "2026-12-31",
     "title": "The Calendar page waits before it says No upcoming events, and the Rules list hides keys",
     "notes": [
-      "An empty Calendar page now says Reading… while the first read runs, and No upcoming events. only when a calendar is known. When a machine's calendars could not be read, it says that some calendars could not be read, so events may be missing. It offers Add a calendar only when every machine answered with none.",
+      "An empty Calendar page now says Reading… while the first read runs, and No upcoming events. only when a calendar is known, even if another machine could not be read. When no calendar is known and a machine could not be read, it says that some calendars could not be read, so events may be missing. It offers Add a calendar only when every machine answered with none.",
       "The Rules list now replaces a key or password inside a permission rule with …, using the same patterns as the Hooks list. Only shell rules also lose a run of 24 or more letters and digits, so long tool and file names in other rules stay readable.",
       "An agent file whose tools are written as a YAML list, one per line, now reads and saves correctly. Before, such a list read as all tools, and a save left the old list lines in the file. A description written in folded or block form is read too.",
       "Connector errors about a missing program now point to Settings → Machines → Programs, and the WSL one to Settings → Machines → WSL.",
