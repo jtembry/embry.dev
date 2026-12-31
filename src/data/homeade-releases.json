@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.5.228",
+    "date": "2026-12-31",
+    "title": "An empty board says how to start, and a new sidebar is shorter",
+    "notes": [
+      "On the web page, a project with no board says what a board is: each piece of work is a card that moves through lanes until it is done.",
+      "A board with no cards says how to add the first one, and that a card's Start button opens a chat on it. A board that has cards reads as before.",
+      "In a browser that has never opened HomeADE, Kaizen and Release start under More when Kaizen is off on the machine, and JIRA starts there when the machine has no Jira. A sidebar you already use does not change."
+    ]
+  },
+  {
     "version": "0.5.227",
     "date": "2026-12-31",
     "title": "Pick the model for chat tags and log summaries",
