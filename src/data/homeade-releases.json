@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.5.244",
+    "date": "2026-12-31",
+    "title": "A shorter Today screen",
+    "notes": [
+      "The Today screen no longer shows the Session audit section."
+    ]
+  },
+  {
     "version": "0.5.243",
     "date": "2026-12-31",
     "title": "Same as 0.5.241",
