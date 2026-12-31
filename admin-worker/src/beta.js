@@ -43,6 +43,20 @@ You got this email because you signed up for the FieldADE beta at https://embry.
   };
 }
 
+// Takes one address off the list (card MAR-17): the invite email and the privacy pages promise it. Addresses are stored
+// lower-case (contact-worker), so the value is trimmed and lower-cased the same way. Returns true when a row was deleted,
+// false when the address was not on the list, and null when the value is not an address at all.
+const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+export async function removeSignup(env, email) {
+  const v = String(email ?? "").trim().toLowerCase();
+  if (!v || v.length > 200 || !EMAIL_RE.test(v)) return null;
+  const r = await env.DB.prepare("DELETE FROM beta_signups WHERE email = ?").bind(v).run();
+  return (r?.meta?.changes ?? 0) > 0;
+}
+
+// No script runs on this page (CSP), so Remove is a <details> holding a POST form: open it, then press the button.
+const removeCell = (email) => `<details><summary>Remove</summary><form method="post" action="/beta/remove"><input type="hidden" name="email" value="${esc(email)}"><button type="submit">Remove ${esc(email)}</button></form></details>`;
+
 export async function betaPage(env) {
   let rows;
   try { rows = await beta(env); } catch (e) { return failed("Beta sign-ups", e.message); }
@@ -52,7 +66,8 @@ export async function betaPage(env) {
   const draft = inviteDraft(env.TESTFLIGHT_URL);
   const linkNote = testflightLink(env.TESTFLIGHT_URL) ? "" : `\n<p class="note" style="margin-top:.5rem"><b>The TestFlight link is not set.</b> The body shows ${esc(LINK_PLACEHOLDER)} in its place. Set TESTFLIGHT_URL in wrangler.toml to the public https://testflight.apple.com link and deploy, or paste the link in by hand.</p>`;
   return `${cards([[num(rows.length), "Signed up"], [num(recent), "Last 7 days"]])}
-<h2>Addresses</h2>${table(rows.map((r) => [esc(r.created), esc(r.email), esc(r.source)]), ["Signed up (UTC)", "Email", "Form"])}
+<h2>Addresses</h2>${table(rows.map((r) => [esc(r.created), esc(r.email), esc(r.source), removeCell(r.email)]), ["Signed up (UTC)", "Email", "Form", ""])}
+<p class="note" style="margin-top:.5rem">Remove deletes the address from the list for good. Use it when someone replies &quot;remove&quot; or asks to be deleted.</p>
 <h2>Copy all</h2><p class="note">${list || "None yet."}</p>
 <p class="note">Each address appears once. Paste the list into TestFlight's tester invite when the public beta opens.</p>
 <h2>Invite email</h2><p><span class="dim">Subject:</span> ${esc(draft.subject)}</p>
