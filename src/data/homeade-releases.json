@@ -1,5 +1,25 @@
 [
   {
+    "version": "0.5.226",
+    "date": "2026-12-31",
+    "title": "Empty Harness lists and an idle Kaizen say what they are",
+    "notes": [
+      "On the web page, an empty Skills, Hooks, Rules or Commands list in the Harness says what a skill, hook, rule or command is.",
+      "When Kaizen is off, its screen says what Kaizen does and where to turn it on. When it is paused, the screen says why."
+    ]
+  },
+  {
+    "version": "0.5.225",
+    "date": "2026-12-31",
+    "title": "Empty screens say what they are for",
+    "notes": [
+      "On the web page, the Harness with no service connected says what services are for and shows a Connect a service button.",
+      "An empty Ingest or Outbox says what waits there.",
+      "An empty chat list says how to start a chat. An empty Log or Scheduled list says what will be listed there.",
+      "Security: the part that reads your mail is updated, so a crafted email can no longer tie up or crash the mail reader."
+    ]
+  },
+  {
     "version": "0.5.224",
     "date": "2026-12-31",
     "title": "Empty Messages and Today calendar say what is missing",
