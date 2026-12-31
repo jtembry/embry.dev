@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.5.233",
+    "date": "2026-12-31",
+    "title": "The Hooks list hides short keys and passwords",
+    "notes": [
+      "The Hooks list shows the start of a hook's command when the command names no script file. A key or password in that text is now replaced with … before the text is cut to 60 characters, so the cut cannot leave half of one on screen. Before, a short key could show.",
+      "Hidden now: the value of an Authorization header or a key or token header, the login inside a web address, the password after -u or --user, the value after a flag such as --token or --password, and the value of a setting whose name holds token, key, secret, password or auth, in quotes or not. A run of 24 or more letters and digits is hidden as before.",
+      "It leans toward hiding, so a harmless value after a flag such as --author is blanked too. Plain commands read as before, and a hook that names a script still shows only the file name. Not covered yet: a -u password typed with no space after the flag, and a Cookie header."
+    ]
+  },
+  {
     "version": "0.5.232",
     "date": "2026-12-31",
     "title": "Auto-speak's spoken summary has its own row in Models for actions",
