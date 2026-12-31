@@ -2,10 +2,10 @@
   {
     "version": "0.5.229",
     "date": "2026-12-31",
-    "title": "A redirect no longer hides a search of hidden folders",
+    "title": "A redirect no longer hides a search of id, taxes and private",
     "notes": [
-      "A chat's search command that sends its output or errors somewhere else, such as grep -r with 2>/dev/null, is now refused when it starts above folders you have hidden from agents. Before, the redirect let it through.",
-      "The command that find runs with -exec, or fd with -x, is checked the same way. A search that starts beside the hidden folders runs as before. A script file or a loop inside python or node is still not checked."
+      "A chat's search command that sends its output or errors somewhere else, such as grep -r with 2>/dev/null, is now refused when it starts above the id, taxes and private folders in Documents. Before, the redirect let it through.",
+      "The command that find runs with -exec, or fd with -x, is checked the same way. A search that starts beside those folders runs as before. A script file or a loop inside python or node is still not checked."
     ]
   },
   {
