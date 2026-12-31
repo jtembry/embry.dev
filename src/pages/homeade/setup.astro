@@ -35,7 +35,7 @@ import site from '../../data/site.json';
       <p>HomeADE fills the vault with these folders: Ingest, Projects, Areas, Resources, Archive, Zettelkasten, Journal, Outbox, System, and Templates. It adds a Welcome note, a "Getting started" project with three to-dos, and a "Home" area. The vault is plain Markdown, so Obsidian is not needed, and it can open the vault later. To use a folder you already have, click <strong>Choose a folder</strong>.</p>
 
       <h2 id="agents">4. Agents</h2>
-      <p>HomeADE chats with the official Claude Code, Codex, and Grok command-line tools on this computer. Click <strong>Set up agents</strong> on the Get started card, or open <strong>Settings → Harness</strong>. Under <strong>Programs</strong>, each tool shows as installed or not, and signed in or not. Once a tool is installed, <strong>Harness → Agents</strong> lists it under <strong>Installed agents</strong>. At least one must be signed in before chats work.</p>
+      <p>HomeADE chats with the official Claude Code, Codex, and Grok command-line tools on this computer. Click <strong>Set up agents</strong> on the Get started card, or open <strong>Settings → Machines → Programs</strong>. Each tool shows there as installed or not, and signed in or not. At least one must be signed in before chats work. <strong>Settings → Agents</strong> is something else: the roles you make, such as a writer or a filer.</p>
       <ol>
         <li>Click <strong>Install</strong> beside a tool that is missing. Install needs Node.js. On a Mac, install Node from nodejs.org or with Homebrew first, then click <strong>Check again</strong>.</li>
         <li>Click <strong>Sign in</strong>. HomeADE opens a terminal that is already running that tool's own login. Finish the login there.</li>
@@ -55,7 +55,7 @@ import site from '../../data/site.json';
       <h2 id="trouble">If something goes wrong</h2>
       <ul>
         <li><strong>The HomeADE window says it has no token.</strong> Setup is unfinished. Click the antenna icon, then <strong>Set up this Mac…</strong></li>
-        <li><strong>An agent says it is not signed in.</strong> Open <strong>Settings → Harness</strong> and click <strong>Sign in</strong> beside the tool under <strong>Programs</strong>. Finish the login in the terminal, then click <strong>Check again</strong>.</li>
+        <li><strong>An agent says it is not signed in.</strong> Open <strong>Settings → Machines → Programs</strong> and click <strong>Sign in</strong> beside the tool. Finish the login in the terminal, then click <strong>Check again</strong>.</li>
         <li><strong>You have no vault yet.</strong> Click <strong>Create a vault</strong> on the Get started card.</li>
         <li><strong>Chats do not start.</strong> Check that one agent is signed in, then click <strong>Restart HomeADE…</strong> in the menu.</li>
       </ul>
