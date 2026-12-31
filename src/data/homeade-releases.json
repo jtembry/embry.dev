@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.5.243",
+    "date": "2026-12-31",
+    "title": "Same as 0.5.241",
+    "notes": [
+      "No changes you will see. Only the version number moved."
+    ]
+  },
+  {
+    "version": "0.5.242",
+    "date": "2026-12-31",
+    "title": "Same as 0.5.241",
+    "notes": [
+      "No changes you will see. Only the version number moved."
+    ]
+  },
+  {
     "version": "0.5.241",
     "date": "2026-12-31",
     "title": "Empty Messages settings say where texts come from",
