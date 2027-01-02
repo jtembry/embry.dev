@@ -1,5 +1,31 @@
 [
   {
+    "version": "0.5.247",
+    "date": "2027-01-01",
+    "title": "One Log row per Kaizen usage outage, and the Allow card no longer hides the reply",
+    "notes": [
+      "When Kaizen's models run out of usage, the Log now shows one row for the outage, which opens to the tasks it held. Kaizen skips models that are out, pauses after failures in a row, and brings the held ideas back afterwards.",
+      "When an Allow card appears, the chat now scrolls to the newest reply, so the card no longer covers it."
+    ]
+  },
+  {
+    "version": "0.5.246",
+    "date": "2027-01-01",
+    "title": "Auto-release waits after a failed release",
+    "notes": [
+      "After a release starts and fails, auto-release now waits before it tries again: 30 minutes, then 1 hour, 2 hours and 4 hours, counted from the end of the failure."
+    ]
+  },
+  {
+    "version": "0.5.245",
+    "date": "2027-01-01",
+    "title": "Phone notes open in the app's reader, and Kaizen moves past a spent model",
+    "notes": [
+      "On the phone, tapping a MOC, a Log entry, a skill, a hook, a rule or an archived item now opens it in the app's own note reader. Before, it opened Obsidian.",
+      "When a model tells Kaizen its spend limit is reached, Kaizen now tries the next model. Before, it logged that the coder changed nothing."
+    ]
+  },
+  {
     "version": "0.5.244",
     "date": "2026-12-31",
     "title": "A shorter Today screen",
